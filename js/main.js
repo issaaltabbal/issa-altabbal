@@ -54,6 +54,47 @@ const DATA = {
     { img: "p1", name: "Legacy" }, { img: "p2", name: "Sumuw" }, { img: "p3", name: "Toucan Studio" },
     { img: "p4", name: "iWings" }, { img: "p5", name: "Nitro" }, { img: "p6", name: "Dana" },
   ],
+// "The real problem" — three signs a business has outgrown its brand
+problems: [
+  { en: ["Your business evolved. Your identity didn’t.", "You’ve grown, added services and reached bigger clients — but your brand still looks like the day you started."],
+    ar: ["مشروعك تطوّر… وهويتك بقيت كما هي", "كبرت، وأضفت خدمات، ووصلت لعملاء أكبر، لكن علامتك ما زالت تشبه يوم البداية."] },
+  { en: ["Clients compare you on price, not value.", "When your brand doesn’t show your real level, people judge you by the cheapest offer in the market."],
+    ar: ["عملاؤك يقارنونك بالسعر لا بالقيمة", "عندما لا تعكس علامتك مستواك الحقيقي، يقيسك الناس بأرخص عرض في السوق."] },
+  { en: ["Every touchpoint says something different.", "Your page, your store, your profile and your packaging each tell a different story — so none of them builds trust."],
+    ar: ["كل منصة تقول شيئاً مختلفاً", "صفحتك ومحلك وملفك التعريفي وتغليفك… كل واحد يحكي قصة مختلفة، فلا يبني أيٌّ منها الثقة."] },
+],
+// "How I think" chain
+chain: [
+  { en: ["Better Thinking", "Understand the business and the real problem first."], ar: ["تفكير أفضل", "نفهم المشروع والمشكلة الحقيقية أولاً."] },
+  { en: ["Better Decisions", "Positioning, priorities and direction — chosen on purpose."], ar: ["قرارات أفضل", "تموضع وأولويات واتجاه… نختارها عن قصد."] },
+  { en: ["Better Brands", "A clear identity system that reflects your real strength."], ar: ["علامات أقوى", "نظام هوية واضح يعكس قوتك الحقيقية."] },
+  { en: ["Better Businesses", "More trust, better clients and room to grow."], ar: ["أعمال أفضل", "ثقة أكبر، وعملاء أنسب، ومساحة للنمو."] },
+],
+// Main service paths. Prices: Arabic version = Libya (LYD), English version = international (USD).
+paths: [
+  { id: "identity", main: true,
+    en: { k: "Path 01", t: "Build a New Brand", d: "For businesses starting out the right way: strategy, visual identity and a brand system built to grow with you.", price: "From $1,500" },
+    ar: { k: "المسار ٠١", t: "بناء علامة جديدة", d: "لمن يبدأ مشروعه بالطريقة الصحيحة: استراتيجية وهوية بصرية ونظام علامة يكبر معك.", price: "تبدأ من 4,500 د.ل" } },
+  { id: "rebrand", main: true,
+    en: { k: "Path 02", t: "Develop an Existing Brand", d: "For established businesses whose brand no longer reflects their strength: audit, repositioning and a rebuilt identity.", price: "Custom scope & quote" },
+    ar: { k: "المسار ٠٢", t: "تطوير علامة قائمة", d: "لمشروع قائم وناجح لم تعد علامته تعكس قوته: تدقيق، وإعادة تموضع، وإعادة بناء للهوية.", price: "نطاق وسعر مخصّصان" } },
+  { id: "consult",
+    en: { k: "Start here", t: "Consultation & Diagnosis", d: "Not sure what you need? We define the problem and the direction before any design work.", price: "" },
+    ar: { k: "ابدأ من هنا", t: "استشارة وتشخيص", d: "مش متأكد شنو تحتاج؟ نحدد المشكلة والاتجاه قبل أي تصميم.", price: "" } },
+  { id: "campaign",
+    en: { k: "Events", t: "Event & Conference Identity", d: "Complete visual identities for events and conferences, from key visual to every printed and digital asset.", price: "Custom scope & quote" },
+    ar: { k: "الفعاليات", t: "هوية الفعاليات والمؤتمرات", d: "هويات متكاملة للفعاليات والمؤتمرات، من التصميم الرئيسي حتى كل المطبوعات والمواد الرقمية.", price: "نطاق وسعر مخصّصان" } },
+],
+fit: {
+  yes: {
+    en: ["Run an established business whose look doesn’t match its real strength", "Are starting a project and see your brand as an investment, not a cost", "Make decisions and are ready to invest in growth", "Value strategic thinking, not the number of design files"],
+    ar: ["عندك مشروع قائم وناجح، لكن ظهوره ما يعكس قوته الحقيقية", "تبدأ مشروعاً وتعرف أن العلامة استثمار وليست تكلفة", "صاحب قرار ومستعد تستثمر في نمو مشروعك", "تقدّر التفكير الاستراتيجي، لا عدد ملفات التصميم"],
+  },
+  no: {
+    en: ["Just need “a quick logo” and nothing more", "Compare offers by price and file count only", "Aren’t ready to collaborate or make decisions"],
+    ar: ["تحتاج «لوجو وخلاص» فقط", "تقارن العروض بالسعر وعدد الملفات فقط", "مش مستعد للتعاون أو اتخاذ القرار"],
+  },
+},
   services: [
     { id: "strategy", icon: "strategy",
       en: { t: "Brand Strategy", d: "Defining brand positioning, direction, messaging, and personality to create a stronger and more focused brand presence.",
@@ -99,6 +140,7 @@ const DATA = {
         list: ["استشارة فردية", "فحص صحة العلامة", "ورش عمل للفرق", "إرشاد فرق التصميم", "جلسات استراتيجية", "خطة عمل"] } },
   ],
   // cat: identity | rebrand | packaging | campaign
+  // Optional case-study fields inside en/ar: problem, decision, result — shown in the project window when filled.
   projects: [
     { img: "f1", cat: "campaign", tags: ["Visual Identity"], en: { t: "Switch | Brand Identity & Campaign", c: "IWINGS X Issa" }, ar: { t: "Switch | هوية بصرية وحملة", c: "IWINGS X Issa" } },
     { img: "f2", cat: "identity", tags: ["Visual Identity"], en: { t: "Future Wave | Visual Identity", c: "IWINGS X Issa" }, ar: { t: "Future Wave | هوية بصرية", c: "IWINGS X Issa" } },
@@ -154,14 +196,23 @@ const DATA = {
 
 const I18N = {
   en: {
-    "nav.home": "Home", "nav.about": "About", "nav.services": "Services", "nav.work": "My Work", "nav.collab": "Collaborations", "nav.process": "Work Process", "nav.products": "Products",
-    "hero.name": "ISSA  ALTABBAL", "hero.title": "Designing Brands,<br/>Creating Impact.",
-    "hero.lead": "I help businesses build clear strategic, and memorable brand identities through thoughtful design, visual systems, and brand direction.",
-    "hero.available": "Available For Work", "hero.role": "Brand Designer",
-    "cta.start": "Start Your Project", "cta.book": "Book A Consultation",
-    "about.title": "More Than Visuals",
-    "about.p1": "A strong brand is more than aesthetics. It is clarity, positioning, consistency, and the ability to create recognition and trust.",
-    "about.p2": "I work with businesses, founders, and creative teams to build visual identities that communicate purpose, elevate perception, and support long-term growth.",
+    "nav.home": "Home", "nav.about": "How I Think", "nav.services": "Services", "nav.work": "My Work", "nav.collab": "Collaborations", "nav.impact": "Impact", "nav.process": "Work Process", "nav.products": "Products",
+    "hero.name": "ISSA  ALTABBAL", "hero.title": "Your business grew.<br/>Did your brand?",
+    "hero.lead": "I help ambitious businesses build brands that reflect their real strength — through strategy, creative thinking and visual identity. I always start with the problem before the solution.",
+    "hero.available": "Available For Work", "hero.role": "Branding Specialist",
+    "cta.start": "Start Your Project", "cta.book": "Book A Consultation", "cta.diagnose": "Book A Diagnosis Session",
+    "problem.eyebrow": "THE REAL PROBLEM", "problem.title": "Your business grew faster<br/>than your brand.",
+    "problem.lead": "Most strong businesses don’t have a design problem. They have a gap between what they really are and how they look.",
+    "problem.foot": "Recognise your business in one of these? The problem isn’t the logo. Let’s diagnose it first.",
+    "chain.eyebrow": "How I think",
+    "services.detail": "What a project can include",
+    "impact.eyebrow": "IMPACT & TRUST",
+    "fit.eyebrow": "BEFORE WE TALK", "fit.title": "Are we a good fit?", "fit.yesTitle": "We’re a great fit if you…", "fit.noTitle": "We’re probably not a fit if you…",
+    "case.problem": "The problem", "case.decision": "The decision", "case.result": "The result",
+    "form.b1": "< $1,500", "form.b2": "$1,500 – $3,000", "form.b3": "$3,000 – $6,000", "form.b4": "$6,000+",
+    "about.title": "Good Design Is the Result of Good Decisions",
+    "about.p1": "A brand is not a logo. It is clarity, positioning and consistency — the reasons people recognise you, trust you and choose you.",
+    "about.p2": "That’s why I don’t start with design. I start by understanding your business and the real problem, then build the brand on clear decisions. Design is the tool, not the goal.",
     "about.more": "More About me",
     "stats.years": "Years of<br/>Experience", "stats.projects": "Completed<br/>project", "stats.industries": "Industries<br/>Served", "stats.collabs": "Creative<br/>Collaborations",
     "borders.title": "Beyond<br/>Borders",
@@ -171,11 +222,11 @@ const I18N = {
     "map.total": "projects",
     "map.world": "World view",
     "borders.p": "From local businesses to regional collaborations, every project is built with the goal of creating stronger visual communication and more meaningful brand experiences.",
-    "services.eyebrow": "Services", "services.title": "What I Do",
-    "services.lead": "I provide branding-focused creative services designed to help businesses communicate clearly, look professional, and stand out in competitive markets.",
+    "services.eyebrow": "Services", "services.title": "Two Clear Paths",
+    "services.lead": "Whether you’re building a brand from scratch or developing one that no longer fits, the work starts with understanding — and every level gets the same design quality.",
     "learn": "Learn More", "view": "View", "drag": "Drag",
     "work.eyebrow": "Selected Work", "work.title": "Featured Projects",
-    "work.lead": "I provide branding-focused creative services designed to help businesses communicate clearly, look professional, and stand out in competitive markets.",
+    "work.lead": "Every project here started with a problem, not a logo. Open any project to see the thinking behind it.",
     "work.viewAll": "View All Work",
     "filter.all": "All", "filter.identity": "Visual Identity", "filter.rebrand": "Rebrand", "filter.packaging": "Packaging", "filter.campaign": "Campaign",
     "collab.eyebrow": "Selected Collaboration", "collab.title": "Creative<br/>Partnerships",
@@ -193,7 +244,7 @@ const I18N = {
     "products.lead": "Ready-made resources to help founders and teams build stronger brands. Launching soon — join the list to get early access.",
     "products.ph": "Your email address", "products.notify": "Notify Me", "products.soon": "Coming Soon",
     "products.thanks": "You’re on the list! I’ll let you know when it launches.", "products.click": "Coming soon — leave your email below to get early access.",
-    "cta.title": "Let’s Build<br/>a Brand", "cta.lead": "Whether you’re starting something new or evolving an existing brand, I’m here to help make it unforgettable.",
+    "cta.title": "Let’s Start<br/>With the Problem", "cta.lead": "Tell me where your business is today and where you want it to go. We’ll find the real gap first — then build the brand that closes it.",
     "footer.rights": "All rights reserved.", "footer.top": "Back to top",
     "form.titleProject": "Tell me about your project", "form.titleConsult": "Book a consultation session",
     "form.name": "Full name", "form.email": "Email", "form.phone": "Phone / WhatsApp", "form.company": "Company / Brand",
@@ -208,19 +259,29 @@ const I18N = {
     "pm.similar": "Start a similar project",
     "info.request": "Request this service",
     "about.modalTitle": "About Issa Altabbal",
-    "about.modalP1": "I’m a brand designer with 8+ years of experience helping businesses, founders, and creative teams turn ideas into clear, strategic, and memorable brands.",
-    "about.modalP2": "My work sits between strategy and design: I start by understanding the business, then build visual systems that communicate purpose and stay consistent as the brand grows. I’ve worked across 13+ industries and collaborated with agencies across the region.",
-    "about.modalList": ["Brand strategy & positioning", "Visual identity systems", "Rebranding", "Packaging & campaigns", "Consulting & workshops", "Arabic & English branding"],
+    "about.modalP1": "Issa Altabbal is a Libyan branding specialist who builds, designs and develops brands. He began his design career in 2017 and combines strategic thinking, business understanding, creative direction and visual identity design.",
+    "about.modalP2": "He has worked on local and international projects across many industries, helping companies and entrepreneurs build brands that reflect their real value and support their growth. His approach is understanding before execution: strong brands don’t start with design, but with a clear vision, a real understanding of the problem and the right decisions. He also cares deeply about sharing knowledge and helping founders think clearly and decide better.",
+    "about.valuesTitle": "Core values",
+    "about.modalList": ["Awareness", "Clarity", "Professionalism", "Integrity", "Excellence", "Growth", "Impact"],
   },
   ar: {
-    "nav.home": "الرئيسية", "nav.about": "من أنا", "nav.services": "الخدمات", "nav.work": "أعمالي", "nav.collab": "الشراكات", "nav.process": "مراحل العمل", "nav.products": "المنتجات",
-    "hero.name": "عيسى الطبال", "hero.title": "أصمّم العلامات،<br/>وأصنع الأثر.",
-    "hero.lead": "أساعد الشركات على بناء هويات واضحة واستراتيجية لا تُنسى، من خلال تصميم مدروس وأنظمة بصرية وتوجيه للعلامة.",
-    "hero.available": "متاح للعمل", "hero.role": "مصمم علامات تجارية",
-    "cta.start": "ابدأ مشروعك", "cta.book": "احجز استشارة",
-    "about.title": "أكثر من مجرد تصميم",
-    "about.p1": "العلامة القوية أكثر من مجرد جمال بصري؛ إنها وضوح وتموضع واتساق وقدرة على صنع التميّز وبناء الثقة.",
-    "about.p2": "أعمل مع الشركات والمؤسسين والفرق الإبداعية لبناء هويات بصرية تعبّر عن الهدف، وترتقي بالانطباع، وتدعم النمو على المدى الطويل.",
+    "nav.home": "الرئيسية", "nav.about": "طريقتي", "nav.services": "الخدمات", "nav.work": "أعمالي", "nav.collab": "الشراكات", "nav.impact": "الأثر", "nav.process": "مراحل العمل", "nav.products": "المنتجات",
+    "hero.name": "عيسى الطبال", "hero.title": "مشروعك كبر…<br/>هل كبرت علامتك معه؟",
+    "hero.lead": "أساعد أصحاب المشاريع الطموحة على بناء علامات تعكس قوتهم الحقيقية، من خلال الاستراتيجية والتفكير الإبداعي والهوية البصرية. وأبدأ دائماً بالمشكلة قبل الحل.",
+    "hero.available": "متاح للعمل", "hero.role": "متخصص في بناء وتطوير العلامات التجارية",
+    "cta.start": "ابدأ مشروعك", "cta.book": "احجز استشارة", "cta.diagnose": "احجز جلسة تشخيص",
+    "problem.eyebrow": "المشكلة الحقيقية", "problem.title": "مشروعك كبر أسرع<br/>من علامته.",
+    "problem.lead": "أغلب المشاريع القوية ما عندها مشكلة تصميم. عندها فجوة بين حقيقتها وبين الطريقة التي تظهر بها.",
+    "problem.foot": "عرفت مشروعك في واحدة منها؟ المشكلة مش في الشعار. خلّينا نشخّصها أولاً.",
+    "chain.eyebrow": "طريقتي في التفكير",
+    "services.detail": "ماذا يمكن أن يشمل المشروع",
+    "impact.eyebrow": "أثر وثقة",
+    "fit.eyebrow": "قبل أن نتحدث", "fit.title": "هل نحن مناسبان لبعض؟", "fit.yesTitle": "نحن مناسبان إذا كنت…", "fit.noTitle": "غالباً لسنا مناسبين إذا كنت…",
+    "case.problem": "المشكلة", "case.decision": "القرار", "case.result": "النتيجة",
+    "form.b1": "أقل من 4,500 د.ل", "form.b2": "4,500 – 8,000 د.ل", "form.b3": "8,000 – 15,000 د.ل", "form.b4": "أكثر من 15,000 د.ل",
+    "about.title": "التصميم الجيد نتيجة لقرارات جيدة",
+    "about.p1": "العلامة ليست الشعار. العلامة هي الوضوح والتموضع والاتساق… الأسباب التي تجعل الناس يعرفونك ويثقون بك ويختارونك.",
+    "about.p2": "لهذا لا أبدأ بالتصميم. أبدأ بفهم مشروعك ومشكلته الحقيقية، ثم أبني العلامة على قرارات واضحة. التصميم وسيلة، وليس الهدف.",
     "about.more": "المزيد عني",
     "stats.years": "سنوات<br/>من الخبرة", "stats.projects": "مشروع<br/>منجز", "stats.industries": "قطاعات<br/>مختلفة", "stats.collabs": "شراكات<br/>إبداعية",
     "borders.title": "بلا<br/>حدود",
@@ -230,11 +291,11 @@ const I18N = {
     "map.total": "مشروع",
     "map.world": "عرض العالم",
     "borders.p": "من المشاريع المحلية إلى الشراكات الإقليمية، يُبنى كل مشروع بهدف تواصل بصري أقوى وتجارب علامة أكثر عمقاً.",
-    "services.eyebrow": "الخدمات", "services.title": "ماذا أقدّم",
-    "services.lead": "أقدّم خدمات إبداعية متخصصة في بناء العلامات لمساعدة الشركات على التواصل بوضوح والظهور باحترافية والتميّز في الأسواق التنافسية.",
+    "services.eyebrow": "الخدمات", "services.title": "مساران واضحان",
+    "services.lead": "سواء كنت تبني علامة من الصفر أو تطوّر علامة لم تعد تناسبك، العمل يبدأ بالفهم، وجودة التصميم واحدة في كل المستويات.",
     "learn": "اعرف المزيد", "view": "عرض", "drag": "اسحب",
     "work.eyebrow": "أعمال مختارة", "work.title": "مشاريع مميزة",
-    "work.lead": "مجموعة من المشاريع التي ساعدت فيها علامات على التواصل بوضوح والظهور باحترافية والتميّز في أسواقها.",
+    "work.lead": "كل مشروع هنا بدأ بمشكلة، لا بشعار. افتح أي مشروع لترى التفكير الذي وراءه.",
     "work.viewAll": "عرض كل الأعمال",
     "filter.all": "الكل", "filter.identity": "هوية بصرية", "filter.rebrand": "إعادة بناء", "filter.packaging": "تغليف", "filter.campaign": "حملات",
     "collab.eyebrow": "شراكات مختارة", "collab.title": "شراكات<br/>إبداعية",
@@ -252,7 +313,7 @@ const I18N = {
     "products.lead": "موارد جاهزة تساعد المؤسسين والفرق على بناء علامات أقوى. قريباً — سجّل لتحصل على وصول مبكر.",
     "products.ph": "بريدك الإلكتروني", "products.notify": "أبلغني", "products.soon": "قريباً",
     "products.thanks": "تم تسجيلك! سأبلغك عند الإطلاق.", "products.click": "قريباً — اترك بريدك بالأسفل لتحصل على وصول مبكر.",
-    "cta.title": "لنبنِ<br/>علامتك", "cta.lead": "سواء كنت تبدأ مشروعاً جديداً أو تطوّر علامة قائمة، أنا هنا لأجعلها لا تُنسى.",
+    "cta.title": "خلّينا نبدأ<br/>بالمشكلة", "cta.lead": "احكِ لي وين مشروعك اليوم ووين تبيه يوصل. نلقى الفجوة الحقيقية أولاً، وبعدها نبني العلامة التي تسدّها.",
     "footer.rights": "جميع الحقوق محفوظة.", "footer.top": "للأعلى",
     "form.titleProject": "حدّثني عن مشروعك", "form.titleConsult": "احجز جلسة استشارية",
     "form.name": "الاسم الكامل", "form.email": "البريد الإلكتروني", "form.phone": "الهاتف / واتساب", "form.company": "الشركة / العلامة",
@@ -267,9 +328,10 @@ const I18N = {
     "pm.similar": "ابدأ مشروعاً مشابهاً",
     "info.request": "اطلب هذه الخدمة",
     "about.modalTitle": "عن عيسى الطبال",
-    "about.modalP1": "مصمم علامات تجارية بخبرة تزيد عن ٨ سنوات، أساعد الشركات والمؤسسين والفرق الإبداعية على تحويل أفكارهم إلى علامات واضحة واستراتيجية لا تُنسى.",
-    "about.modalP2": "يقع عملي بين الاستراتيجية والتصميم: أبدأ بفهم النشاط، ثم أبني أنظمة بصرية تعبّر عن الهدف وتبقى متسقة مع نمو العلامة. عملت في أكثر من ١٣ قطاعاً وتعاونت مع وكالات في المنطقة.",
-    "about.modalList": ["استراتيجية وتموضع العلامة", "أنظمة الهوية البصرية", "إعادة بناء العلامات", "التغليف والحملات", "الاستشارات وورش العمل", "علامات بالعربية والإنجليزية"],
+    "about.modalP1": "عيسى الطبال، متخصص ليبي في بناء وتصميم وتطوير العلامات التجارية، بدأ مسيرته المهنية في التصميم عام 2017، ويجمع في نهجه بين التفكير الاستراتيجي وفهم الأعمال والتوجيه الإبداعي وتصميم الهوية البصرية.",
+    "about.modalP2": "عمل على مشاريع محلية ودولية في قطاعات مختلفة، وتعاون مع شركات ورواد أعمال لبناء علامات تعكس قيمتها الحقيقية وتواكب طموحاتها للنمو. يتبنى منهجية الفهم قبل التنفيذ، لأن العلامات القوية لا تبدأ بالتصميم، بل بوضوح الرؤية وفهم المشكلة واتخاذ القرارات الصحيحة. ويهتم بنشر المعرفة وتمكين رواد الأعمال من التفكير بوضوح واتخاذ قرارات أفضل.",
+    "about.valuesTitle": "القيم الأساسية",
+    "about.modalList": ["الوعي", "الوضوح", "الاحترافية", "المصداقية", "التميز", "التطور", "الأثر"],
   },
 };
 
@@ -280,8 +342,8 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-let lang = "en";
-try { lang = localStorage.getItem("lang") || "en"; } catch (_) {}
+let lang = "ar"; // default language: Arabic
+try { lang = localStorage.getItem("lang") || "ar"; } catch (_) {}
 const t = (k) => (I18N[lang][k] ?? I18N.en[k] ?? k);
 const isRTL = () => lang === "ar";
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -473,6 +535,41 @@ function renderPartners() {
     .join("");
 }
 
+function renderProblems() {
+  $("#problemGrid").innerHTML = DATA.problems
+    .map((p, i) => `<article class="pcard" data-reveal data-delay="${i}">
+        <span class="pcard__num">0${i + 1}</span>
+        <h3>${esc(p[lang][0])}</h3><p>${esc(p[lang][1])}</p>
+      </article>`)
+    .join("");
+}
+
+function renderChain() {
+  $("#chain").innerHTML = DATA.chain
+    .map((c, i) => `<li class="chain__step" data-reveal data-delay="${i}"><b>${esc(c[lang][0])}</b><span>${esc(c[lang][1])}</span></li>`)
+    .join("");
+}
+
+function renderPaths() {
+  $("#pathsGrid").innerHTML = DATA.paths
+    .map((p, i) => {
+      const c = p[lang];
+      return `<article class="path${p.main ? " path--main" : ""}" data-reveal data-delay="${i}">
+        <span class="path__k">${esc(c.k)}</span>
+        <h3>${esc(c.t)}</h3>
+        <p>${esc(c.d)}</p>
+        ${c.price ? `<strong class="path__price">${esc(c.price)}</strong>` : ""}
+        <button class="btn ${p.main ? "btn--primary" : "btn--ghost"} btn--sm" data-open-contact="${p.id === "consult" ? "consult" : "project"}" data-preselect="${p.id}">${p.id === "consult" ? t("cta.diagnose") : t("info.request")} <i class="arr">↗</i></button>
+      </article>`;
+    })
+    .join("");
+}
+
+function renderFit() {
+  $("#fitYes").innerHTML = DATA.fit.yes[lang].map((x) => `<li>${esc(x)}</li>`).join("");
+  $("#fitNo").innerHTML = DATA.fit.no[lang].map((x) => `<li>${esc(x)}</li>`).join("");
+}
+
 function renderServices() {
   $("#servicesTrack").innerHTML = DATA.services
     .map((s, i) => {
@@ -618,6 +715,10 @@ function applyLang(next, first = false) {
   $$(".js-lang-label").forEach((el) => (el.textContent = lang.toUpperCase()));
   $$(".lang__menu button").forEach((b) => b.classList.toggle("is-active", b.dataset.lang === lang));
   splitHeroTitle();
+  renderProblems();
+  renderChain();
+  renderPaths();
+  renderFit();
   renderServices();
   renderWork();
   renderProcess();
@@ -706,7 +807,7 @@ function setActiveNav(id) {
   $$(".nav__link, .mobile-menu__nav a, .footer__nav a").forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + id));
   moveNavIndicator();
 }
-const sectionMap = { home: "home", about: "about", services: "services", work: "work", collaborations: "collaborations", process: "process", consulting: null, testimonials: null, products: "products", contact: "products" };
+const sectionMap = { home: "home", problem: "about", about: "about", services: "services", work: "work", impact: "impact", collaborations: "impact", process: "process", consulting: null, testimonials: null, fit: null, products: "products", contact: "products" };
 const navIO = new IntersectionObserver(
   (entries) => entries.forEach((e) => e.isIntersecting && sectionMap[e.target.id] && setActiveNav(sectionMap[e.target.id])),
   { rootMargin: "-45% 0px -50% 0px" }
@@ -947,6 +1048,10 @@ function showProject(i, animate = true) {
   $("#pmTags").innerHTML = [t("filter." + p.cat), ...p.tags].map((x) => `<span class="tag">${esc(x)}</span>`).join("");
   const svc = DATA.services.find((s) => s.id === p.cat) || DATA.services[1];
   $("#pmDesc").textContent = svc[lang].long;
+  $("#pmCase").innerHTML = ["problem", "decision", "result"]
+    .filter((k) => c[k])
+    .map((k) => `<dt>${t("case." + k)}</dt><dd>${esc(c[k])}</dd>`)
+    .join("");
   $("#pmCount").textContent = `${String(pmIndex + 1).padStart(2, "0")} / ${String(list.length).padStart(2, "0")}`;
 }
 
@@ -963,6 +1068,7 @@ function openService(id) {
 function openAbout() {
   $("#infoBody").innerHTML = `<img src="assets/img/badge.png" alt="" style="width:84px;filter:invert(1) hue-rotate(180deg)" />
     <h3>${t("about.modalTitle")}</h3><p>${t("about.modalP1")}</p><p style="margin-top:12px">${t("about.modalP2")}</p>
+    <h4 style="margin-top:22px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--yellow-deep)">${t("about.valuesTitle")}</h4>
     <ul>${t("about.modalList").map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
     <button class="btn btn--primary" data-open-contact="consult">${t("cta.book")} <i class="arr">↗</i></button>`;
   openModal("infoModal");
