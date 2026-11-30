@@ -80,7 +80,7 @@ paths: [
     ar: { k: "المسار ٠٢", t: "تطوير علامة قائمة", d: "لمشروع قائم وناجح لم تعد علامته تعكس قوته: تدقيق، وإعادة تموضع، وإعادة بناء للهوية.", price: "نطاق وسعر مخصّصان" } },
   { id: "consult",
     en: { k: "Start here", t: "Consultation & Diagnosis", d: "Not sure what you need? We define the problem and the direction before any design work.", price: "" },
-    ar: { k: "ابدأ من هنا", t: "استشارة وتشخيص", d: "مش متأكد شنو تحتاج؟ نحدد المشكلة والاتجاه قبل أي تصميم.", price: "" } },
+    ar: { k: "ابدأ من هنا", t: "استشارة وتشخيص", d: "لست متأكداً مما تحتاجه؟ نحدد المشكلة والاتجاه قبل أي عمل تصميمي.", price: "" } },
   { id: "campaign",
     en: { k: "Events", t: "Event & Conference Identity", d: "Complete visual identities for events and conferences, from key visual to every printed and digital asset.", price: "Custom scope & quote" },
     ar: { k: "الفعاليات", t: "هوية الفعاليات والمؤتمرات", d: "هويات متكاملة للفعاليات والمؤتمرات، من التصميم الرئيسي حتى كل المطبوعات والمواد الرقمية.", price: "نطاق وسعر مخصّصان" } },
@@ -88,11 +88,11 @@ paths: [
 fit: {
   yes: {
     en: ["Run an established business whose look doesn’t match its real strength", "Are starting a project and see your brand as an investment, not a cost", "Make decisions and are ready to invest in growth", "Value strategic thinking, not the number of design files"],
-    ar: ["عندك مشروع قائم وناجح، لكن ظهوره ما يعكس قوته الحقيقية", "تبدأ مشروعاً وتعرف أن العلامة استثمار وليست تكلفة", "صاحب قرار ومستعد تستثمر في نمو مشروعك", "تقدّر التفكير الاستراتيجي، لا عدد ملفات التصميم"],
+    ar: ["لديك مشروع قائم وناجح، لكن ظهوره لا يعكس قوته الحقيقية", "تبدأ مشروعاً وتعرف أن العلامة استثمار وليست تكلفة", "صاحب قرار ومستعد للاستثمار في نمو مشروعك", "تقدّر التفكير الاستراتيجي، لا عدد ملفات التصميم"],
   },
   no: {
     en: ["Just need “a quick logo” and nothing more", "Compare offers by price and file count only", "Aren’t ready to collaborate or make decisions"],
-    ar: ["تحتاج «لوجو وخلاص» فقط", "تقارن العروض بالسعر وعدد الملفات فقط", "مش مستعد للتعاون أو اتخاذ القرار"],
+    ar: ["تحتاج «لوجو وخلاص» فقط", "تقارن العروض بالسعر وعدد الملفات فقط", "غير مستعد للتعاون أو لاتخاذ القرار"],
   },
 },
   services: [
@@ -111,10 +111,10 @@ fit: {
         long: "نظام بصري متكامل يسهل تذكّره وقابل للتوسع — من الشعار حتى أصغر نقطة تواصل، وفق دليل استخدام واضح.",
         list: ["الشعار ونسخه", "نظام الألوان", "الخطوط", "العناصر الجرافيكية والأنماط", "دليل الهوية", "المطبوعات والتطبيقات"] } },
     { id: "rebrand", icon: "rebrand",
-      en: { t: "Rebranding", d: "Refreshing and repositioning existing brands to better align with modern audiences, business growth, and market evolution.",
+      en: { t: "Rebranding", d: "Repositioning and rebuilding existing brands so they match where the business is today, not where it started.",
         long: "When a business outgrows its brand, a rebrand closes the gap. We keep the equity that matters and modernise everything that holds the brand back.",
         list: ["Brand audit", "Repositioning", "Identity refresh or redesign", "Transition plan", "Updated guidelines", "Launch assets"] },
-      ar: { t: "إعادة بناء العلامة", d: "تجديد العلامات القائمة وإعادة تموضعها لتتوافق مع الجمهور الحديث ونمو الأعمال وتطور السوق.",
+      ar: { t: "إعادة بناء العلامة", d: "إعادة تموضع العلامات القائمة وبنائها لتعكس ما وصل إليه المشروع اليوم، لا ما كان عليه في البداية.",
         long: "عندما يتجاوز النشاط علامته، تأتي إعادة البناء لسد الفجوة؛ نحافظ على ما له قيمة ونطوّر كل ما يعيق العلامة.",
         list: ["تدقيق العلامة", "إعادة التموضع", "تحديث أو إعادة تصميم الهوية", "خطة الانتقال", "دليل هوية محدّث", "مواد الإطلاق"] } },
     { id: "packaging", icon: "packaging",
@@ -125,10 +125,10 @@ fit: {
         long: "التغليف غالباً أول لقاء ملموس مع العلامة. أصمم أنظمة تبرز على الرف وتبقى متسقة عبر خط المنتجات كاملاً.",
         list: ["نظام التغليف", "تصميم الملصقات", "هيكلة خط المنتجات", "نماذج ومعاينات ثلاثية الأبعاد", "ملفات جاهزة للطباعة", "التنسيق مع المورّدين"] } },
     { id: "campaign", icon: "campaign",
-      en: { t: "Campaign Design", d: "Creating visually unified campaigns that communicate clearly and leave a memorable impact across digital and print platforms.",
+      en: { t: "Campaign Design", d: "Unified campaigns that carry one clear idea across digital and print.",
         long: "One idea, expressed consistently across every channel — campaigns that look like the brand and are built to be remembered.",
         list: ["Campaign concept", "Key visual", "Social media kit", "Outdoor & print", "Motion-ready assets", "Launch rollout"] },
-      ar: { t: "تصميم الحملات", d: "ابتكار حملات بصرية موحدة تتواصل بوضوح وتترك أثراً لا يُنسى عبر المنصات الرقمية والمطبوعة.",
+      ar: { t: "تصميم الحملات", d: "حملات موحّدة تحمل فكرة واحدة واضحة عبر المنصات الرقمية والمطبوعة.",
         long: "فكرة واحدة تُقدَّم باتساق عبر كل القنوات — حملات تشبه العلامة ومصممة لتبقى في الذاكرة.",
         list: ["فكرة الحملة", "التصميم الرئيسي", "حزمة السوشال ميديا", "اللوحات الخارجية والمطبوعات", "مواد جاهزة للموشن", "خطة الإطلاق"] } },
     { id: "consult", icon: "consult",
@@ -198,12 +198,12 @@ const I18N = {
   en: {
     "nav.home": "Home", "nav.about": "How I Think", "nav.services": "Services", "nav.work": "My Work", "nav.collab": "Collaborations", "nav.impact": "Impact", "nav.process": "Work Process", "nav.products": "Products",
     "hero.name": "ISSA  ALTABBAL", "hero.title": "Your business grew.<br/>Did your brand?",
-    "hero.lead": "I help ambitious businesses build brands that reflect their real strength — through strategy, creative thinking and visual identity. I always start with the problem before the solution.",
+    "hero.lead": "I help ambitious businesses build brands that reflect their real strength, through strategy, creative thinking and visual identity. The work starts with the problem, not the logo.",
     "hero.available": "Available For Work", "hero.role": "Branding Specialist",
     "cta.start": "Start Your Project", "cta.book": "Book A Consultation", "cta.diagnose": "Book A Diagnosis Session",
     "problem.eyebrow": "THE REAL PROBLEM", "problem.title": "Your business grew faster<br/>than your brand.",
     "problem.lead": "Most strong businesses don’t have a design problem. They have a gap between what they really are and how they look.",
-    "problem.foot": "Recognise your business in one of these? The problem isn’t the logo. Let’s diagnose it first.",
+    "problem.foot": "Recognise your business in one of these? The logo isn’t the problem. Start with a diagnosis.",
     "chain.eyebrow": "How I think",
     "services.detail": "What a project can include",
     "impact.eyebrow": "IMPACT & TRUST",
@@ -211,37 +211,37 @@ const I18N = {
     "case.problem": "The problem", "case.decision": "The decision", "case.result": "The result",
     "form.b1": "< $1,500", "form.b2": "$1,500 – $3,000", "form.b3": "$3,000 – $6,000", "form.b4": "$6,000+",
     "about.title": "Good Design Is the Result of Good Decisions",
-    "about.p1": "A brand is not a logo. It is clarity, positioning and consistency — the reasons people recognise you, trust you and choose you.",
+    "about.p1": "A brand is not a logo. It is clarity, positioning and consistency: the reasons people recognise you, trust you and choose you.",
     "about.p2": "That’s why I don’t start with design. I start by understanding your business and the real problem, then build the brand on clear decisions. Design is the tool, not the goal.",
     "about.more": "More About me",
     "stats.years": "Years of<br/>Experience", "stats.projects": "Completed<br/>project", "stats.industries": "Industries<br/>Served", "stats.collabs": "Creative<br/>Collaborations",
     "borders.title": "Beyond<br/>Borders",
-    "map.hint": "Pick a country to fly there",
+    "map.hint": "Pick a country to see its projects",
     "map.projects": "Projects delivered",
     "map.countries": "countries",
     "map.total": "projects",
     "map.world": "World view",
-    "borders.p": "From local businesses to regional collaborations, every project is built with the goal of creating stronger visual communication and more meaningful brand experiences.",
+    "borders.p": "From Libya to the Gulf, Europe and North America, the method stays the same: understand the business first, then build the brand.",
     "services.eyebrow": "Services", "services.title": "Two Clear Paths",
-    "services.lead": "Whether you’re building a brand from scratch or developing one that no longer fits, the work starts with understanding — and every level gets the same design quality.",
+    "services.lead": "Whether you are building a brand from scratch or developing one that no longer fits, the work starts with understanding. Every level gets the same design quality; only the depth of work changes.",
     "learn": "Learn More", "view": "View", "drag": "Drag",
     "work.eyebrow": "Selected Work", "work.title": "Featured Projects",
-    "work.lead": "Every project here started with a problem, not a logo. Open any project to see the thinking behind it.",
+    "work.lead": "Each project here started with a problem, not a logo. Open any project to see the thinking behind it.",
     "work.viewAll": "View All Work",
     "filter.all": "All", "filter.identity": "Visual Identity", "filter.rebrand": "Rebrand", "filter.packaging": "Packaging", "filter.campaign": "Campaign",
     "collab.eyebrow": "Selected Collaboration", "collab.title": "Creative<br/>Partnerships",
-    "collab.lead": "Selected collaborations with agencies, and creative teams focused on building stronger visual identities and strategic brand experiences.",
+    "collab.lead": "Selected projects delivered with agencies and creative teams across the region.",
     "collab.s1": "Creative<br/>Collaboration", "collab.s2": "Collaboration<br/>project", "collab.s3": "Industries<br/>Served", "collab.more": "View more Projects",
-    "process.eyebrow": "MY PROCESS", "process.title": "A Clear Process.<br/>Designed For Better Brands<em>.</em>",
-    "process.lead": "Every project follows a strategic and structured workflow focused on clarity, consistency, and impactful visual communication.",
-    "receive.title": "What You Receive", "receive.sub": "More than design — a complete branding experience.",
+    "process.eyebrow": "MY PROCESS", "process.title": "Understand first.<br/>Then design<em>.</em>",
+    "process.lead": "Every project follows the same order: understand, decide, then design. That order keeps the work focused and the result consistent.",
+    "receive.title": "What You Receive", "receive.sub": "A brand system you can use and build on, not just a folder of files.",
     "consult.eyebrow": "CONSULTING & STRATEGY", "consult.title": "Brand Consulting&nbsp;&amp;<br/>Strategy",
     "consult.p1": "Not every business problem needs a new design.<br/>Sometimes what a brand truly needs is clarity, positioning, and strategic direction.",
-    "consult.p2": "I help businesses and entrepreneurs understand their brands, refine their positioning, and build stronger visual and strategic consistency.",
-    "testi.eyebrow": "Selected Work", "testi.title": "What Clients Say",
-    "testi.lead": "Strong branding is not only seen in visuals, but also experienced through clarity, process, and communication.",
+    "consult.p2": "In a consultation we define the real problem, review your positioning and agree on a clear direction before any design work starts.",
+    "testi.eyebrow": "Client Words", "testi.title": "What Clients Say",
+    "testi.lead": "What clients say about working together: the thinking, the process and the communication.",
     "products.eyebrow": "Products", "products.title": "Branding Tools & Resources",
-    "products.lead": "Ready-made resources to help founders and teams build stronger brands. Launching soon — join the list to get early access.",
+    "products.lead": "Practical tools for founders who want to think clearly about their brand before hiring anyone. Launching soon. Leave your email for early access.",
     "products.ph": "Your email address", "products.notify": "Notify Me", "products.soon": "Coming Soon",
     "products.thanks": "You’re on the list! I’ll let you know when it launches.", "products.click": "Coming soon — leave your email below to get early access.",
     "cta.title": "Let’s Start<br/>With the Problem", "cta.lead": "Tell me where your business is today and where you want it to go. We’ll find the real gap first — then build the brand that closes it.",
@@ -266,13 +266,13 @@ const I18N = {
   },
   ar: {
     "nav.home": "الرئيسية", "nav.about": "طريقتي", "nav.services": "الخدمات", "nav.work": "أعمالي", "nav.collab": "الشراكات", "nav.impact": "الأثر", "nav.process": "مراحل العمل", "nav.products": "المنتجات",
-    "hero.name": "عيسى الطبال", "hero.title": "مشروعك كبر…<br/>هل كبرت علامتك معه؟",
-    "hero.lead": "أساعد أصحاب المشاريع الطموحة على بناء علامات تعكس قوتهم الحقيقية، من خلال الاستراتيجية والتفكير الإبداعي والهوية البصرية. وأبدأ دائماً بالمشكلة قبل الحل.",
+    "hero.name": "عيسى الطبال", "hero.title": "مشروعك كَبُر…<br/>هل كبرت علامتك معه؟",
+    "hero.lead": "أساعد المشاريع الطموحة على بناء علامات تعكس قوتها الحقيقية، عبر الاستراتيجية والتفكير الإبداعي والهوية البصرية. يبدأ العمل من المشكلة، لا من الشعار.",
     "hero.available": "متاح للعمل", "hero.role": "متخصص في بناء وتطوير العلامات التجارية",
     "cta.start": "ابدأ مشروعك", "cta.book": "احجز استشارة", "cta.diagnose": "احجز جلسة تشخيص",
     "problem.eyebrow": "المشكلة الحقيقية", "problem.title": "مشروعك كبر أسرع<br/>من علامته.",
-    "problem.lead": "أغلب المشاريع القوية ما عندها مشكلة تصميم. عندها فجوة بين حقيقتها وبين الطريقة التي تظهر بها.",
-    "problem.foot": "عرفت مشروعك في واحدة منها؟ المشكلة مش في الشعار. خلّينا نشخّصها أولاً.",
+    "problem.lead": "أغلب المشاريع القوية لا تعاني من مشكلة في التصميم، بل من فجوة بين حقيقتها والطريقة التي تظهر بها.",
+    "problem.foot": "هل وجدت مشروعك في إحدى هذه العلامات؟ المشكلة ليست في الشعار. لنبدأ بتشخيصها.",
     "chain.eyebrow": "طريقتي في التفكير",
     "services.detail": "ماذا يمكن أن يشمل المشروع",
     "impact.eyebrow": "أثر وثقة",
@@ -280,40 +280,40 @@ const I18N = {
     "case.problem": "المشكلة", "case.decision": "القرار", "case.result": "النتيجة",
     "form.b1": "أقل من 4,500 د.ل", "form.b2": "4,500 – 8,000 د.ل", "form.b3": "8,000 – 15,000 د.ل", "form.b4": "أكثر من 15,000 د.ل",
     "about.title": "التصميم الجيد نتيجة لقرارات جيدة",
-    "about.p1": "العلامة ليست الشعار. العلامة هي الوضوح والتموضع والاتساق… الأسباب التي تجعل الناس يعرفونك ويثقون بك ويختارونك.",
+    "about.p1": "العلامة ليست الشعار. العلامة هي الوضوح والتموضع والاتساق؛ الأسباب التي تجعل الناس يعرفونك ويثقون بك ويختارونك.",
     "about.p2": "لهذا لا أبدأ بالتصميم. أبدأ بفهم مشروعك ومشكلته الحقيقية، ثم أبني العلامة على قرارات واضحة. التصميم وسيلة، وليس الهدف.",
     "about.more": "المزيد عني",
     "stats.years": "سنوات<br/>من الخبرة", "stats.projects": "مشروع<br/>منجز", "stats.industries": "قطاعات<br/>مختلفة", "stats.collabs": "شراكات<br/>إبداعية",
     "borders.title": "بلا<br/>حدود",
-    "map.hint": "اختر دولة لتنتقل إليها",
+    "map.hint": "اختر دولة لعرض مشاريعها",
     "map.projects": "مشروع منجز",
     "map.countries": "دول",
     "map.total": "مشروع",
     "map.world": "عرض العالم",
-    "borders.p": "من المشاريع المحلية إلى الشراكات الإقليمية، يُبنى كل مشروع بهدف تواصل بصري أقوى وتجارب علامة أكثر عمقاً.",
+    "borders.p": "من ليبيا إلى الخليج وأوروبا وأمريكا الشمالية، يبقى المنهج واحداً: نفهم المشروع أولاً، ثم نبني العلامة.",
     "services.eyebrow": "الخدمات", "services.title": "مساران واضحان",
-    "services.lead": "سواء كنت تبني علامة من الصفر أو تطوّر علامة لم تعد تناسبك، العمل يبدأ بالفهم، وجودة التصميم واحدة في كل المستويات.",
+    "services.lead": "سواء كنت تبني علامة من الصفر أو تطوّر علامة لم تعد تناسب مشروعك، يبدأ العمل بالفهم. وجودة التصميم واحدة في كل المستويات، والذي يختلف هو عمق العمل فقط.",
     "learn": "اعرف المزيد", "view": "عرض", "drag": "اسحب",
     "work.eyebrow": "أعمال مختارة", "work.title": "مشاريع مميزة",
-    "work.lead": "كل مشروع هنا بدأ بمشكلة، لا بشعار. افتح أي مشروع لترى التفكير الذي وراءه.",
+    "work.lead": "كل مشروع هنا بدأ بمشكلة، لا بشعار. افتح أي مشروع لترى التفكير الذي يقف خلفه.",
     "work.viewAll": "عرض كل الأعمال",
     "filter.all": "الكل", "filter.identity": "هوية بصرية", "filter.rebrand": "إعادة بناء", "filter.packaging": "تغليف", "filter.campaign": "حملات",
     "collab.eyebrow": "شراكات مختارة", "collab.title": "شراكات<br/>إبداعية",
-    "collab.lead": "تعاونات مختارة مع وكالات وفرق إبداعية لبناء هويات بصرية أقوى وتجارب علامات استراتيجية.",
+    "collab.lead": "مشاريع مختارة أنجزتها بالتعاون مع وكالات وفرق إبداعية في المنطقة.",
     "collab.s1": "شراكة<br/>إبداعية", "collab.s2": "مشروع<br/>مشترك", "collab.s3": "قطاعات<br/>مختلفة", "collab.more": "مشاريع أكثر",
-    "process.eyebrow": "مراحل العمل", "process.title": "منهجية واضحة.<br/>لعلامات أفضل<em>.</em>",
-    "process.lead": "يمر كل مشروع بمنهجية استراتيجية ومنظمة تركّز على الوضوح والاتساق والتواصل البصري المؤثر.",
-    "receive.title": "ماذا ستحصل", "receive.sub": "أكثر من تصميم — تجربة متكاملة لبناء العلامة.",
+    "process.eyebrow": "مراحل العمل", "process.title": "الفهم أولاً.<br/>ثم التصميم<em>.</em>",
+    "process.lead": "يسير كل مشروع بالترتيب نفسه: نفهم، ثم نقرر، ثم نصمم. هذا الترتيب هو ما يُبقي العمل مركّزاً والنتيجة متسقة.",
+    "receive.title": "ماذا ستحصل", "receive.sub": "نظام علامة تستخدمه وتبني عليه، لا مجرد مجلد ملفات.",
     "consult.eyebrow": "الاستشارات والاستراتيجية", "consult.title": "استشارات العلامة<br/>والاستراتيجية",
     "consult.p1": "ليست كل مشكلة في العمل تحتاج إلى تصميم جديد.<br/>أحياناً ما تحتاجه العلامة فعلاً هو الوضوح والتموضع والتوجيه الاستراتيجي.",
-    "consult.p2": "أساعد الشركات ورواد الأعمال على فهم علاماتهم، وصقل تموضعها، وبناء اتساق بصري واستراتيجي أقوى.",
+    "consult.p2": "في جلسة الاستشارة نحدد المشكلة الحقيقية، ونراجع تموضعك، ونتفق على اتجاه واضح قبل أن يبدأ أي تصميم.",
     "testi.eyebrow": "آراء العملاء", "testi.title": "ماذا يقول العملاء",
-    "testi.lead": "العلامة القوية لا تُرى في التصميم فقط، بل تُعاش من خلال الوضوح والمنهجية والتواصل.",
+    "testi.lead": "ما يقوله العملاء عن تجربة العمل: التفكير، والمنهجية، والتواصل.",
     "products.eyebrow": "المنتجات", "products.title": "أدوات وموارد لبناء العلامات",
-    "products.lead": "موارد جاهزة تساعد المؤسسين والفرق على بناء علامات أقوى. قريباً — سجّل لتحصل على وصول مبكر.",
+    "products.lead": "أدوات عملية لأصحاب المشاريع الذين يريدون التفكير في علامتهم بوضوح قبل التعاقد مع أي مصمم. قريباً، اترك بريدك لتحصل على وصول مبكر.",
     "products.ph": "بريدك الإلكتروني", "products.notify": "أبلغني", "products.soon": "قريباً",
     "products.thanks": "تم تسجيلك! سأبلغك عند الإطلاق.", "products.click": "قريباً — اترك بريدك بالأسفل لتحصل على وصول مبكر.",
-    "cta.title": "خلّينا نبدأ<br/>بالمشكلة", "cta.lead": "احكِ لي وين مشروعك اليوم ووين تبيه يوصل. نلقى الفجوة الحقيقية أولاً، وبعدها نبني العلامة التي تسدّها.",
+    "cta.title": "لنبدأ<br/>بالمشكلة", "cta.lead": "أخبرني أين يقف مشروعك اليوم، وإلى أين تريد أن يصل. نحدد الفجوة الحقيقية أولاً، ثم نبني العلامة التي تسدّها.",
     "footer.rights": "جميع الحقوق محفوظة.", "footer.top": "للأعلى",
     "form.titleProject": "حدّثني عن مشروعك", "form.titleConsult": "احجز جلسة استشارية",
     "form.name": "الاسم الكامل", "form.email": "البريد الإلكتروني", "form.phone": "الهاتف / واتساب", "form.company": "الشركة / العلامة",
@@ -438,7 +438,7 @@ function flyMap(to, instant, done) {
 }
 
 function markMapActive(i) {
-  $("#map").classList.toggle("is-zoomed", i >= 0);
+  $("#map").classList.toggle("has-pick", i >= 0);
   $$("#mapPins .map__pin").forEach((b) => b.classList.toggle("is-active", +b.dataset.i === i));
   $$("#mapArcs path").forEach((p) => p.classList.toggle("is-active", +p.dataset.i === i));
   $$("#mapLegend .map__chips button").forEach((b) => b.classList.toggle("is-active", +b.dataset.i === i));
@@ -474,8 +474,8 @@ function goMap(i, fromUser) {
   markMapActive(i);
   $("#mapCard").classList.remove("is-on");
   const m = DATA.map[i];
-  const target = m ? { s: mapZoom(), cx: m.x / 100, cy: m.y / 100 } : { ...MAP_WORLD };
-  flyMap(target, false, () => { if (mapState.active === i && m) showMapCard(i); });
+  // Full map always (no zoom): show the country card in place.
+  flyMap({ ...MAP_WORLD }, true, () => { if (mapState.active === i && m) showMapCard(i); });
   const chip = $(`#mapLegend .map__chips button[data-i="${i}"]`);
   if (chip && (fromUser || mapState.inView)) {
     const row = chip.parentElement;
@@ -485,6 +485,7 @@ function goMap(i, fromUser) {
 
 function mapTour(on) {
   clearInterval(mapState.timer);
+  return; // auto tour disabled: the map moves only when the visitor picks a country
   if (!on || reduced) return;
   mapState.timer = setInterval(() => goMap(mapState.active + 1, false), 4600);
 }
@@ -504,7 +505,7 @@ function initMap() {
     if (e.target.closest("#map") && mapState.active >= 0) userPick(-1);
   });
   addEventListener("resize", () => {
-    if (mapState.active >= 0) mapState.view = { s: mapZoom(), cx: DATA.map[mapState.active].x / 100, cy: DATA.map[mapState.active].y / 100 };
+    mapState.view = { ...MAP_WORLD };
     applyMapView(mapState.view);
     if (mapState.active >= 0) showMapCard(mapState.active, true);
   });
@@ -515,7 +516,7 @@ function initMap() {
         wrap.classList.add("is-drawn");
         if (!mapState.started) {
           mapState.started = true;
-          setTimeout(() => mapState.active < 0 && goMap(0, false), 900);
+          // no automatic fly-in
         }
       }
       mapTour(en.isIntersecting);
@@ -846,7 +847,7 @@ function onScroll() {
     $$(".step", tl).forEach((s, i, arr) => s.classList.toggle("is-active", prog >= i / arr.length + 0.02 || prog === 1));
 
     // parallax
-    if (!reduced) {
+    if (false) {
       $$("[data-parallax]").forEach((el) => {
         const rr = el.parentElement.getBoundingClientRect();
         if (rr.bottom < 0 || rr.top > innerHeight) return;
@@ -999,7 +1000,7 @@ function initRails() {
   let hover = false;
   tr.addEventListener("pointerenter", () => (hover = true));
   tr.addEventListener("pointerleave", () => (hover = false));
-  if (!reduced) setInterval(() => {
+  if (false) setInterval(() => {
     if (hover || document.hidden) return;
     const r = tr.getBoundingClientRect();
     if (r.bottom < 0 || r.top > innerHeight) return;
@@ -1301,7 +1302,7 @@ function runPreloader() {
   let loaded = document.readyState === "complete";
   addEventListener("load", () => (loaded = true));
   const t0 = performance.now();
-  const minDur = reduced ? 0 : 1300;
+  const minDur = 0; // no loading screen
   let shown = 0;
   const step = (now) => {
     const elapsed = Math.max(0, now - t0);
@@ -1311,7 +1312,7 @@ function runPreloader() {
     if (loaded && elapsed > minDur && shown > 99.4) shown = 100;
     bar.style.width = shown + "%";
     count.textContent = Math.round(shown);
-    if (shown >= 100 || elapsed > 4500) return finish();
+    return finish();
     requestAnimationFrame(step);
   };
   const finish = () => {
@@ -1334,10 +1335,7 @@ function init() {
   $$("main section[id]").forEach((s) => navIO.observe(s));
   bindEvents();
   initRails();
-  initCursor();
-  initMagnetic();
-  initHeroPointer();
-  initTilt();
+  // Pointer effects (custom cursor, magnetic buttons, tilt, hero follow) are off by design: calm, serious feel.
   initMap();
   onScroll();
   moveNavIndicator();
