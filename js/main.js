@@ -10,12 +10,14 @@ const CONFIG = {
   // (e.g. "https://formspree.io/f/xxxxxxx") to receive submissions by email automatically.
   // If left empty, the visitor gets buttons to send the request by Email or WhatsApp instead.
   formEndpoint: "",
+  // Web3Forms access key (free, from web3forms.com). When set, every request is emailed to you automatically.
+  web3formsKey: "",
   // Latest Instagram posts: paste the JSON feed URL from behold.so here (e.g. "https://feeds.behold.so/XXXX").
   // Empty = the section shows a "Follow on Instagram" link instead of posts.
   instagramFeed: "https://feeds.behold.so/Ymdl2LqyLMOvfrWDpQab",
   instagramProfile: "https://www.instagram.com/issa.altabbal/",
   email: "",              // e.g. "hello@yourdomain.com"
-  whatsapp: "",           // international format, digits only, e.g. "9627XXXXXXXX"
+  whatsapp: "218918667616",           // international format, digits only, e.g. "9627XXXXXXXX"
   socials: {
     instagram: "https://www.instagram.com/issa.altabbal/",
     behance: "https://www.behance.net/issaaltabbal",
@@ -301,7 +303,7 @@ const I18N = {
     "form.t1": "As soon as possible", "form.t2": "1 – 2 months", "form.t3": "3+ months",
     "form.date": "Preferred date", "form.format": "Session format", "form.online": "Online (video call)", "form.inperson": "In person",
     "form.message": "Message", "form.send": "Send Request", "form.req": "This field is required", "form.emailErr": "Please enter a valid email",
-    "form.thanks": "Thank you!", "form.thanksP": "Your request is ready. I’ll get back to you within 24–48 hours.",
+    "form.thanks": "Thank you!", "form.thanksP": "Your request is ready. Tap the button below to send it, and I’ll get back to you within 24–48 hours.",
     "form.thanksSent": "Your request has been sent. I’ll get back to you within 24–48 hours.",
     "form.viaEmail": "Send via Email", "form.viaWa": "Send via WhatsApp", "form.error": "Something went wrong. Please try again.",
     "form.noContact": "Contact details aren’t set up yet — please add an email or WhatsApp in CONFIG (js/main.js).",
@@ -372,7 +374,7 @@ const I18N = {
     "form.t1": "بأسرع وقت", "form.t2": "١ – ٢ شهر", "form.t3": "٣ أشهر أو أكثر",
     "form.date": "التاريخ المفضل", "form.format": "نوع الجلسة", "form.online": "أونلاين (مكالمة فيديو)", "form.inperson": "حضورياً",
     "form.message": "رسالتك", "form.send": "إرسال الطلب", "form.req": "هذا الحقل مطلوب", "form.emailErr": "يرجى إدخال بريد صحيح",
-    "form.thanks": "شكراً لك!", "form.thanksP": "طلبك جاهز. سأتواصل معك خلال ٢٤–٤٨ ساعة.",
+    "form.thanks": "شكراً لك!", "form.thanksP": "طلبك جاهز. اضغط الزر بالأسفل لإرساله، وسأتواصل معك خلال ٢٤–٤٨ ساعة.",
     "form.thanksSent": "تم إرسال طلبك. سأتواصل معك خلال ٢٤–٤٨ ساعة.",
     "form.viaEmail": "إرسال عبر البريد", "form.viaWa": "إرسال عبر واتساب", "form.error": "حدث خطأ، حاول مرة أخرى.",
     "form.noContact": "لم تُضبط بيانات التواصل بعد — أضف البريد أو واتساب في CONFIG داخل js/main.js.",
@@ -1217,15 +1219,17 @@ async function submitContact(e) {
   const actions = $("#successActions");
   actions.innerHTML = "";
 
-  if (CONFIG.formEndpoint) {
+  const endpoint = CONFIG.web3formsKey ? "https://api.web3forms.com/submit" : CONFIG.formEndpoint;
+  if (endpoint) {
     btn.classList.add("is-loading"); btn.disabled = true;
     try {
-      const res = await fetch(CONFIG.formEndpoint, {
+      const res = await fetch(endpoint, {
         method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...d, _subject: subject, summary: msg }),
+        body: JSON.stringify({ ...d, _subject: subject, subject, from_name: "Issa Altabbal website", summary: msg, ...(CONFIG.web3formsKey ? { access_key: CONFIG.web3formsKey } : {}) }),
       });
       if (!res.ok) throw new Error(res.status);
       $("#formSuccess p").textContent = t("form.thanksSent");
+      if (CONFIG.whatsapp) actions.innerHTML = `<a class="btn btn--primary" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}">${t("form.viaWa")} <i class="arr">↗</i></a>`;
       $("#contactModal").classList.add("is-success");
       form.reset(); selectedServices.clear(); renderChips();
     } catch (err) {
@@ -1239,7 +1243,7 @@ async function submitContact(e) {
   // No endpoint: hand off to the visitor's email app / WhatsApp
   if (!CONFIG.email && !CONFIG.whatsapp) return toast(t("form.noContact"), 6000);
   if (CONFIG.email) actions.innerHTML += `<a class="btn btn--primary" href="mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}">${t("form.viaEmail")} <i class="arr">↗</i></a>`;
-  if (CONFIG.whatsapp) actions.innerHTML += `<a class="btn btn--outline-dark" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}">${t("form.viaWa")} <i class="arr">↗</i></a>`;
+  if (CONFIG.whatsapp) actions.innerHTML += `<a class="btn ${CONFIG.email ? "btn--outline-dark" : "btn--primary"}" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}">${t("form.viaWa")} <i class="arr">↗</i></a>`;
   $("#formSuccess p").textContent = t("form.thanksP");
   $("#contactModal").classList.add("is-success");
 }
@@ -1254,9 +1258,10 @@ async function submitNotify(e) {
     return;
   }
   form.classList.remove("is-error");
-  if (CONFIG.formEndpoint) {
+  const ep = CONFIG.web3formsKey ? "https://api.web3forms.com/submit" : CONFIG.formEndpoint;
+  if (ep) {
     try {
-      await fetch(CONFIG.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ email: v, type: "products-waitlist", _subject: "Products waitlist" }) });
+      await fetch(ep, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ email: v, type: "products-waitlist", _subject: "Products waitlist", subject: "Products waitlist", ...(CONFIG.web3formsKey ? { access_key: CONFIG.web3formsKey } : {}) }) });
     } catch (_) { return toast(t("form.error")); }
   } else if (CONFIG.email) {
     location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Products waitlist")}&body=${encodeURIComponent("Please notify me when products launch: " + v)}`;
