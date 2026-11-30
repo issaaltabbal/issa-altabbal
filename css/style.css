@@ -730,3 +730,43 @@ html[dir="rtl"] .chain__step:not(:last-child)::after { content: "←"; }
   .path, .path--main { padding: 26px 22px; }
   .fit__col { padding: 24px 20px; }
 }
+
+/* =========================================================
+   Calm & serious direction (2026-11-30): sharp corners, minimal, purposeful motion
+   ========================================================= */
+:root { --radius: 2px; }
+.btn, .btn::before, .lang__menu, .lang__menu button, .map, .map__chips button, .map__chips button em, .map__badge, .map__world, .map__card,
+.svc, .filter, .card, .tag, .partner, .receive, .quote, .product, .product__badge, .notify input, .modal__panel, .tabs, .tabs__btn, .tabs__pill,
+.field input, .field select, .field textarea, .chip, .pcard, .pcard__num, .problem__foot, .path, .fit__col, .dots button, .modal__close,
+.socials a, .arrow, .avatar, :focus-visible { border-radius: 2px !important; }
+
+/* no decorative or looping motion */
+.preloader, .cursor, .cursor-dot, .scroll-cue { display: none !important; }
+body.is-loading { overflow: auto; }
+.hero__glow, .hero__badge, .spark, .cta, .status__dot::after, .map__pin i::before, .map__pin i::after { animation: none !important; }
+.map__pin i::before, .map__pin i::after, .status__dot::after { display: none; }
+.svc::before, .svc::after, .product::before { display: none !important; }
+
+/* hover = colour change only, no jumping or zooming */
+.header__logo:hover img, .marquee__track img:hover, .svc:hover .svc__icon, .card:hover, .card:hover .card__media img, .partner:hover,
+.partner:hover img, .ritem:hover svg, .quote:hover, .product:hover, .socials a:hover, .modal__close:hover, .pcard:hover, .arrow:hover {
+  transform: none !important;
+}
+.card:hover { box-shadow: none; }
+.marquee__track img:hover, .partner:hover img { filter: none; }
+
+/* entrance: a short, quiet fade */
+[data-reveal] { transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+[data-reveal="scale"], [data-reveal="left"] { transform: translateY(14px); }
+[data-reveal="clip"] > img { clip-path: none !important; }
+.hero__title .w > span { transform: none; opacity: 0; transition: opacity .8s ease; }
+body.is-ready .hero__title .w > span { opacity: 1; }
+[data-anim="hero"] { transform: none; transition: opacity .8s ease; }
+
+/* Map: full view always; country markers glow softly from black to yellow */
+.map__world, .map__chips button.is-world { display: none !important; }
+.map__pin i, .map__pin--home i { background: #111; box-shadow: none; animation: pinGlow 3.2s ease-in-out infinite; animation-delay: var(--d); }
+.map__pin--home i { box-shadow: 0 0 0 3px var(--yellow); }
+.map__pin.is-active i { animation: none; background: var(--yellow); transform: scale(1.3); box-shadow: 0 0 0 5px rgba(249,198,47,.3); }
+@keyframes pinGlow { 0%, 100% { background: #111; } 50% { background: var(--yellow); } }
+@media (prefers-reduced-motion: reduce) { .map__pin i { animation: none; background: var(--yellow); } }
