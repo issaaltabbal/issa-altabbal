@@ -169,6 +169,37 @@
       </div>
     </section>
 
+<!-- CASE STUDIES -->
+<section class="cases section" id="cases">
+  <div class="container">
+    <p class="eyebrow eyebrow--sm" data-reveal data-i18n="cases.eyebrow">CASE STUDIES</p>
+    <h2 class="h-lg" data-reveal data-i18n="cases.title">Three projects, up close.</h2>
+    <p class="lead lead--dark cases__lead" data-reveal data-delay="1" data-i18n="cases.lead">The situation, the decision and why.</p>
+    <div class="cases__list" id="casesList"></div>
+  </div>
+</section>
+
+    <!-- 8. TESTIMONIALS -->
+    <section class="testimonials section section--grey" id="testimonials">
+      <div class="container">
+        <div class="testimonials__head">
+          <div>
+            <p class="eyebrow" data-reveal data-i18n="testi.eyebrow">Client Words</p>
+            <h2 class="h-xl" data-reveal data-i18n="testi.title">What Clients Say</h2>
+          </div>
+          <p class="lead lead--dark" data-reveal data-delay="1" data-i18n="testi.lead">What clients say about working together.</p>
+        </div>
+      </div>
+      <div class="rail rail--testi" id="testiTrack"></div>
+      <div class="container testimonials__foot">
+        <div class="arrows arrows--dark">
+          <button class="arrow" data-scroll-prev="testiTrack" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button class="arrow" data-scroll-next="testiTrack" aria-label="Next"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+        <div class="dots" id="testiDots"></div>
+      </div>
+    </section>
+
     <!-- 4. PROBLEM -->
     <section class="problem section section--grey" id="problem">
       <div class="container">
@@ -196,14 +227,14 @@
       <div class="container">
         <div class="paths" id="pathsGrid"></div>
         <div class="paths__row">
-          <p class="paths__more" data-reveal data-i18n="services.detail">What a project can include</p>
-          <div class="arrows">
+          <button type="button" class="paths__more paths__toggle" id="pathsToggle" aria-expanded="false" data-reveal><span data-i18n="services.detail">What a project can include</span> <i>+</i></button>
+          <div class="arrows" id="pathsArrows" hidden>
             <button class="arrow" data-scroll-prev="servicesTrack" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
             <button class="arrow" data-scroll-next="servicesTrack" aria-label="Next"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
           </div>
         </div>
       </div>
-      <div class="rail" id="servicesTrack"></div>
+      <div class="rail rail--collapsed" id="servicesTrack"></div>
     </section>
 
     <!-- 6. METHOD -->
@@ -243,27 +274,6 @@
       </div>
       <div class="consult__media" data-reveal="clip">
         <img src="assets/img/office.jpg" alt="Issa Altabbal's studio" loading="lazy" />
-      </div>
-    </section>
-
-    <!-- 8. TESTIMONIALS -->
-    <section class="testimonials section section--grey" id="testimonials">
-      <div class="container">
-        <div class="testimonials__head">
-          <div>
-            <p class="eyebrow" data-reveal data-i18n="testi.eyebrow">Client Words</p>
-            <h2 class="h-xl" data-reveal data-i18n="testi.title">What Clients Say</h2>
-          </div>
-          <p class="lead lead--dark" data-reveal data-delay="1" data-i18n="testi.lead">What clients say about working together.</p>
-        </div>
-      </div>
-      <div class="rail rail--testi" id="testiTrack"></div>
-      <div class="container testimonials__foot">
-        <div class="arrows arrows--dark">
-          <button class="arrow" data-scroll-prev="testiTrack" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
-          <button class="arrow" data-scroll-next="testiTrack" aria-label="Next"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
-        </div>
-        <div class="dots" id="testiDots"></div>
       </div>
     </section>
 
