@@ -10,10 +10,14 @@ const CONFIG = {
   // (e.g. "https://formspree.io/f/xxxxxxx") to receive submissions by email automatically.
   // If left empty, the visitor gets buttons to send the request by Email or WhatsApp instead.
   formEndpoint: "",
+  // Latest Instagram posts: paste the JSON feed URL from behold.so here (e.g. "https://feeds.behold.so/XXXX").
+  // Empty = the section shows a "Follow on Instagram" link instead of posts.
+  instagramFeed: "",
+  instagramProfile: "https://www.instagram.com/issa.altabbal/",
   email: "",              // e.g. "hello@yourdomain.com"
   whatsapp: "",           // international format, digits only, e.g. "9627XXXXXXXX"
   socials: {
-    instagram: "",        // full URLs — empty ones are hidden
+    instagram: "https://www.instagram.com/issa.altabbal/",
     behance: "https://www.behance.net/issaaltabbal",
     linkedin: "",
     whatsapp: "",         // auto-filled from CONFIG.whatsapp if empty
@@ -284,6 +288,7 @@ const I18N = {
     "consult.p2": "In a consultation we define the real problem, review your positioning and agree on a clear direction before any design work starts.",
     "testi.eyebrow": "Client Words", "testi.title": "What Clients Say",
     "testi.lead": "What clients say about working together: the thinking, the process and the communication.",
+    "ig.eyebrow": "INSTAGRAM", "ig.title": "Thinking Out Loud", "ig.lead": "Short notes on brands, business and better decisions. The latest from Instagram.", "ig.follow": "Follow on Instagram", "ig.empty": "I share thoughts on branding and business on Instagram.",
     "products.eyebrow": "Products", "products.title": "Branding Tools & Resources",
     "products.lead": "Practical tools for founders who want to think clearly about their brand before hiring anyone. Launching soon. Leave your email for early access.",
     "products.ph": "Your email address", "products.notify": "Notify Me", "products.soon": "Coming Soon",
@@ -354,6 +359,7 @@ const I18N = {
     "consult.p2": "في جلسة الاستشارة نحدد المشكلة الحقيقية، ونراجع تموضعك، ونتفق على اتجاه واضح قبل أن يبدأ أي تصميم.",
     "testi.eyebrow": "آراء العملاء", "testi.title": "ماذا يقول العملاء",
     "testi.lead": "ما يقوله العملاء عن تجربة العمل: التفكير، والمنهجية، والتواصل.",
+    "ig.eyebrow": "إنستغرام", "ig.title": "أفكار بصوت عالٍ", "ig.lead": "ملاحظات قصيرة عن العلامات والأعمال والقرارات الأفضل. آخر ما نشرته على إنستغرام.", "ig.follow": "تابعني على إنستغرام", "ig.empty": "أشارك أفكاري عن العلامات التجارية والأعمال على إنستغرام.",
     "products.eyebrow": "المنتجات", "products.title": "أدوات وموارد لبناء العلامات",
     "products.lead": "أدوات عملية لأصحاب المشاريع الذين يريدون التفكير في علامتهم بوضوح قبل التعاقد مع أي مصمم. قريباً، اترك بريدك لتحصل على وصول مبكر.",
     "products.ph": "بريدك الإلكتروني", "products.notify": "أبلغني", "products.soon": "قريباً",
@@ -614,6 +620,27 @@ function renderPaths() {
 function renderFit() {
   $("#fitYes").innerHTML = DATA.fit.yes[lang].map((x) => `<li>${esc(x)}</li>`).join("");
   $("#fitNo").innerHTML = DATA.fit.no[lang].map((x) => `<li>${esc(x)}</li>`).join("");
+}
+
+async function renderInstagram() {
+  const grid = $("#igGrid");
+  if (!grid) return;
+  const fallback = () => { grid.innerHTML = ""; grid.hidden = true; $("#igEmpty").hidden = false; };
+  if (!CONFIG.instagramFeed) return fallback();
+  try {
+    const j = await (await fetch(CONFIG.instagramFeed)).json();
+    const posts = (Array.isArray(j) ? j : j.posts || []).slice(0, 6);
+    if (!posts.length) return fallback();
+    grid.innerHTML = posts
+      .map((q) => {
+        const img = (q.sizes && q.sizes.medium && q.sizes.medium.mediaUrl) || q.thumbnailUrl || q.mediaUrl;
+        const cap = (q.prunedCaption || q.caption || "").slice(0, 140);
+        return `<a class="ig__item" href="${esc(q.permalink)}" target="_blank" rel="noopener"><img src="${esc(img)}" alt="${esc(cap)}" loading="lazy" /></a>`;
+      })
+      .join("");
+    grid.hidden = false;
+    $("#igEmpty").hidden = true;
+  } catch (_) { fallback(); }
 }
 
 function renderServices() {
@@ -1379,6 +1406,7 @@ function init() {
   renderClients();
   renderPartners();
   renderSocials();
+  renderInstagram();
   applyLang(lang, true);
   $$("[data-count]").forEach((el) => countIO.observe(el));
   $$("main section[id]").forEach((s) => navIO.observe(s));
