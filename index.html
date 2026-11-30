@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Issa Altabbal — Brand Designer</title>
+  <meta name="description" content="Issa Altabbal — Brand designer helping businesses build clear, strategic and memorable brand identities." />
+  <meta name="theme-color" content="#000000" />
+  <meta property="og:title" content="Issa Altabbal — Brand Designer" />
+  <meta property="og:description" content="Designing Brands, Creating Impact." />
+  <meta property="og:image" content="assets/img/hero.webp" />
+  <link rel="icon" href="assets/img/badge.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-loading">
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <img src="assets/img/logo.png" alt="" class="preloader__logo" />
+    <div class="preloader__bar"><span></span></div>
+    <div class="preloader__count" id="preloaderCount">0</div>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__label" id="cursorLabel"></span></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#home" class="header__logo" aria-label="Issa Altabbal — Home"><img src="assets/img/logo.png" alt="Issa Altabbal" /></a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="#home" class="nav__link is-active" data-i18n="nav.home">Home</a>
+        <a href="#about" class="nav__link" data-i18n="nav.about">About</a>
+        <a href="#services" class="nav__link" data-i18n="nav.services">Services</a>
+        <a href="#work" class="nav__link" data-i18n="nav.work">My Work</a>
+        <a href="#collaborations" class="nav__link" data-i18n="nav.collab">Collaborations</a>
+        <a href="#process" class="nav__link" data-i18n="nav.process">Work Process</a>
+        <a href="#products" class="nav__link" data-i18n="nav.products">Products</a>
+        <span class="nav__indicator" id="navIndicator"></span>
+      </nav>
+      <div class="header__right">
+        <div class="lang" id="lang">
+          <button class="lang__btn" id="langBtn" aria-haspopup="true" aria-expanded="false">
+            <span id="langCurrent">EN</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lang__menu" role="menu">
+            <button role="menuitem" data-lang="en">English</button>
+            <button role="menuitem" data-lang="ar">العربية</button>
+          </div>
+        </div>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <nav class="mobile-menu__nav">
+      <a href="#home" data-i18n="nav.home">Home</a>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#work" data-i18n="nav.work">My Work</a>
+      <a href="#collaborations" data-i18n="nav.collab">Collaborations</a>
+      <a href="#process" data-i18n="nav.process">Work Process</a>
+      <a href="#products" data-i18n="nav.products">Products</a>
+    </nav>
+    <button class="btn btn--primary" data-open-contact="project"><span data-i18n="cta.start">Start Your Project</span> <i class="arr">↗</i></button>
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero__glow" id="heroGlow"></div>
+      <div class="hero__grain"></div>
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="hero__eyebrow" data-anim="hero"><span data-i18n="hero.name">ISSA&nbsp; ALTABBAL</span></p>
+          <h1 class="hero__title" data-split data-i18n-html="hero.title">Designing Brands,<br/>Creating Impact.</h1>
+          <p class="hero__lead" data-anim="hero" data-i18n="hero.lead">I help businesses build clear strategic, and memorable brand identities through thoughtful design, visual systems, and brand direction.</p>
+          <div class="hero__actions" data-anim="hero">
+            <button class="btn btn--primary magnetic" data-open-contact="project"><span data-i18n="cta.start">Start Your Project</span> <i class="arr">↗</i></button>
+            <button class="btn btn--ghost magnetic" data-open-contact="consult"><span data-i18n="cta.book">Book A Consultation</span> <i class="arr">↗</i></button>
+          </div>
+        </div>
+        <div class="hero__visual" id="heroVisual">
+          <img class="hero__photo" src="assets/img/hero.webp" alt="Issa Altabbal, brand designer" fetchpriority="high" />
+          <img class="hero__badge" src="assets/img/badge.png" alt="" />
+        </div>
+        <div class="hero__bottom">
+          <span class="status" data-anim="hero"><i class="status__dot"></i><span data-i18n="hero.available">Available For Work</span></span>
+          <span class="hero__role" data-anim="hero" data-i18n="hero.role">Brand Designer</span>
+        </div>
+      </div>
+      <a href="#about" class="scroll-cue" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- CLIENT LOGOS -->
+    <section class="clients" aria-label="Clients">
+      <div class="marquee" id="clientsMarquee"><div class="marquee__track" id="clientsTrack"></div></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about section" id="about">
+      <div class="container">
+        <h2 class="h-xl" data-reveal data-i18n="about.title">More Than Visuals</h2>
+        <div class="about__text" data-reveal data-delay="1">
+          <p data-i18n="about.p1">A strong brand is more than aesthetics. It is clarity, positioning, consistency, and the ability to create recognition and trust.</p>
+          <p data-i18n="about.p2">I work with businesses, founders, and creative teams to build visual identities that communicate purpose, elevate perception, and support long-term growth.</p>
+          <button class="link-more" data-open-about><span data-i18n="about.more">More About me</span> <i class="chev">›</i></button>
+        </div>
+
+        <div class="stats">
+          <div class="stat" data-reveal data-delay="0"><div class="stat__num"><b>+</b><span data-count="8">0</span></div><p data-i18n-html="stats.years">Years of<br/>Experience</p></div>
+          <div class="stat" data-reveal data-delay="1"><div class="stat__num"><b>+</b><span data-count="137">0</span></div><p data-i18n-html="stats.projects">Completed<br/>project</p></div>
+          <div class="stat" data-reveal data-delay="2"><div class="stat__num"><b>+</b><span data-count="13">0</span></div><p data-i18n-html="stats.industries">Industries<br/>Served</p></div>
+          <div class="stat" data-reveal data-delay="3"><div class="stat__num"><b>+</b><span data-count="6">0</span></div><p data-i18n-html="stats.collabs">Creative<br/>Collaborations</p></div>
+        </div>
+
+        <div class="borders">
+          <div class="map-wrap" data-reveal="scale">
+            <div class="map" id="map">
+              <div class="map__stage" id="mapStage">
+                <img src="assets/img/map.png" alt="World map showing countries served" />
+                <svg class="map__arcs" id="mapArcs" viewBox="0 0 2148 870" aria-hidden="true"></svg>
+                <div id="mapPins"></div>
+              </div>
+              <div class="map__badge" id="mapBadge"></div>
+              <button type="button" class="map__world" id="mapWorld" data-i="-1"></button>
+              <div class="map__card" id="mapCard" role="status" aria-live="polite"></div>
+            </div>
+            <div class="map__legend" id="mapLegend"></div>
+          </div>
+          <div class="borders__text">
+            <h2 class="h-lg" data-reveal data-i18n-html="borders.title">Beyond<br/>Borders</h2>
+            <p data-reveal data-delay="1" data-i18n="borders.p">From local businesses to regional collaborations, every project is built with the goal of creating stronger visual communication and more meaningful brand experiences.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services section section--dark" id="services">
+      <div class="services__glow"></div>
+      <div class="container">
+        <p class="eyebrow" data-reveal data-i18n="services.eyebrow">Services</p>
+        <h2 class="h-xl" data-reveal data-i18n="services.title">What I Do</h2>
+        <div class="services__head">
+          <p class="lead" data-reveal data-delay="1" data-i18n="services.lead">I provide branding-focused creative services designed to help businesses communicate clearly, look professional, and stand out in competitive markets.</p>
+          <div class="arrows" data-reveal data-delay="2">
+            <button class="arrow" data-scroll-prev="servicesTrack" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button class="arrow" data-scroll-next="servicesTrack" aria-label="Next"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="rail" id="servicesTrack"></div>
+    </section>
+
+    <!-- FEATURED WORK -->
+    <section class="work section" id="work">
+      <div class="container">
+        <p class="eyebrow" data-reveal data-i18n="work.eyebrow">Selected Work</p>
+        <h2 class="h-xl" data-reveal data-i18n="work.title">Featured Projects</h2>
+        <div class="work__head">
+          <p class="lead lead--dark" data-reveal data-delay="1" data-i18n="work.lead">I provide branding-focused creative services designed to help businesses communicate clearly, look professional, and stand out in competitive markets.</p>
+        </div>
+        <div class="filters" id="workFilters" data-reveal data-delay="2" role="tablist"></div>
+        <div class="work__grid" id="workGrid"></div>
+        <div class="work__foot" data-reveal>
+          <button class="btn btn--outline-dark magnetic" id="viewAllWork"><span data-i18n="work.viewAll">View All Work</span> <i class="arr">↗</i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLLABORATIONS -->
+    <section class="collab section section--dark" id="collaborations">
+      <div class="container collab__top">
+        <div class="collab__intro">
+          <p class="eyebrow" data-reveal data-i18n="collab.eyebrow">Selected Collaboration</p>
+          <h2 class="h-xl" data-reveal data-i18n-html="collab.title">Creative<br/>Partnerships</h2>
+          <p class="lead" data-reveal data-delay="1" data-i18n="collab.lead">Selected collaborations with agencies, and creative teams focused on building stronger visual identities and strategic brand experiences.</p>
+          <div class="mini-stats" data-reveal data-delay="2">
+            <div><strong>+<span data-count="6">0</span></strong><span data-i18n-html="collab.s1">Creative<br/>Collaboration</span></div>
+            <div><strong>+<span data-count="28">0</span></strong><span data-i18n-html="collab.s2">Collaboration<br/>project</span></div>
+            <div><strong>+<span data-count="7">0</span></strong><span data-i18n-html="collab.s3">Industries<br/>Served</span></div>
+          </div>
+        </div>
+        <div class="partners" id="partners"></div>
+      </div>
+      <div class="rail rail--work" id="collabTrack"></div>
+      <div class="container collab__foot">
+        <button class="btn btn--ghost magnetic" id="viewMoreProjects"><span data-i18n="collab.more">View more Projects</span> <i class="arr">↗</i></button>
+        <div class="arrows">
+          <button class="arrow" data-scroll-prev="collabTrack" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button class="arrow" data-scroll-next="collabTrack" aria-label="Next"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="process section" id="process">
+      <div class="container">
+        <p class="eyebrow eyebrow--sm" data-reveal data-i18n="process.eyebrow">MY PROCESS</p>
+        <h2 class="h-lg process__title" data-reveal data-i18n-html="process.title">A Clear Process.<br/>Designed For Better Brands<em>.</em></h2>
+        <p class="process__lead" data-reveal data-delay="1" data-i18n="process.lead">Every project follows a strategic and structured workflow focused on clarity, consistency, and impactful visual communication.</p>
+        <div class="timeline" id="timeline">
+          <div class="timeline__line"><span id="timelineFill"></span></div>
+          <div class="timeline__steps" id="timelineSteps"></div>
+        </div>
+        <div class="receive" data-reveal>
+          <div class="receive__head">
+            <h3><svg class="spark" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/></svg> <span data-i18n="receive.title">What You Receive</span></h3>
+            <p data-i18n="receive.sub">More than design — a complete branding experience.</p>
+          </div>
+          <div class="receive__items" id="receiveItems"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONSULTING -->
+    <section class="consult" id="consulting">
+      <div class="consult__content">
+        <p class="eyebrow" data-reveal data-i18n="consult.eyebrow">CONSULTING &amp; STRATEGY</p>
+        <h2 class="h-xl" data-reveal data-i18n-html="consult.title">Brand Consulting&nbsp;&amp;<br/>Strategy</h2>
+        <div data-reveal data-delay="1">
+          <p data-i18n-html="consult.p1">Not every business problem needs a new design.<br/>Sometimes what a brand truly needs is clarity, positioning, and strategic direction.</p>
+          <p data-i18n="consult.p2">I help businesses and entrepreneurs understand their brands, refine their positioning, and build stronger visual and strategic consistency.</p>
+        </div>
+        <button class="btn btn--outline-dark magnetic" data-reveal data-delay="2" data-open-contact="consult"><span data-i18n="cta.book">Book A Consultation</span> <i class="arr">↗</i></button>
+      </div>
+      <div class="consult__media" data-reveal="clip">
+        <img src="assets/img/office.jpg" alt="Issa Altabbal's studio" loading="lazy" data-parallax="0.12" />
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials section section--grey" id="testimonials">
+      <div class="container">
+        <div class="testimonials__head">
+          <div>
+            <p class="eyebrow" data-reveal data-i18n="testi.eyebrow">Selected Work</p>
+            <h2 class="h-xl" data-reveal data-i18n="testi.title">What Clients Say</h2>
+          </div>
+          <p class="lead lead--dark" data-reveal data-delay="1" data-i18n="testi.lead">Strong branding is not only seen in visuals, but also experienced through clarity, process, and communication.</p>
+        </div>
+      </div>
+      <div class="rail rail--testi" id="testiTrack"></div>
+      <div class="container testimonials__foot">
+        <div class="arrows arrows--dark">
+          <button class="arrow" data-scroll-prev="testiTrack" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button class="arrow" data-scroll-next="testiTrack" aria-label="Next"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+        <div class="dots" id="testiDots"></div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="products section" id="products">
+      <div class="container">
+        <p class="eyebrow" data-reveal data-i18n="products.eyebrow">Products</p>
+        <h2 class="h-xl" data-reveal data-i18n="products.title">Branding Tools &amp; Resources</h2>
+        <p class="lead lead--dark" data-reveal data-delay="1" data-i18n="products.lead">Ready-made resources to help founders and teams build stronger brands. Launching soon — join the list to get early access.</p>
+        <div class="products__grid" id="productsGrid"></div>
+        <form class="notify" id="notifyForm" data-reveal novalidate>
+          <input type="email" name="email" required data-i18n-ph="products.ph" placeholder="Your email address" aria-label="Email" />
+          <button class="btn btn--primary" type="submit"><span data-i18n="products.notify">Notify Me</span> <i class="arr">↗</i></button>
+        </form>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="contact">
+      <div class="container cta__inner">
+        <h2 class="h-xl" data-reveal data-i18n-html="cta.title">Let’s Build<br/>a Brand</h2>
+        <div>
+          <p class="lead" data-reveal data-delay="1" data-i18n="cta.lead">Whether you’re starting something new or evolving an existing brand, I’m here to help make it unforgettable.</p>
+          <div class="hero__actions" data-reveal data-delay="2">
+            <button class="btn btn--primary magnetic" data-open-contact="project"><span data-i18n="cta.start">Start Your Project</span> <i class="arr">↗</i></button>
+            <button class="btn btn--ghost magnetic" data-open-contact="consult"><span data-i18n="cta.book">Book A Consultation</span> <i class="arr">↗</i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__top">
+      <a href="#home" class="header__logo"><img src="assets/img/logo.png" alt="Issa Altabbal" /></a>
+      <nav class="footer__nav">
+        <a href="#home" data-i18n="nav.home">Home</a>
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#services" data-i18n="nav.services">Services</a>
+        <a href="#work" data-i18n="nav.work">My Work</a>
+        <a href="#collaborations" data-i18n="nav.collab">Collaborations</a>
+        <a href="#process" data-i18n="nav.process">Work Process</a>
+        <a href="#products" data-i18n="nav.products">Products</a>
+      </nav>
+      <button class="lang__btn" data-toggle-lang><span class="js-lang-label">EN</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></button>
+    </div>
+    <div class="footer__big" aria-hidden="true">ISSA ALTABBAL</div>
+    <div class="container footer__bottom">
+      <p>© <span id="year"></span> Issa Altabbal. <span data-i18n="footer.rights">All rights reserved.</span></p>
+      <div class="socials" id="socials"></div>
+      <a href="#home" class="to-top-link"><span data-i18n="footer.top">Back to top</span> ↑</a>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">
+    <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" class="to-top__track"/><circle cx="24" cy="24" r="22" class="to-top__bar" id="toTopBar"/></svg>
+    <span>↑</span>
+  </button>
+
+  <!-- MODALS -->
+  <div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel modal__panel--form">
+      <button class="modal__close" data-close aria-label="Close">✕</button>
+      <div class="tabs" role="tablist">
+        <button class="tabs__btn is-active" data-mode="project" data-i18n="cta.start">Start Your Project</button>
+        <button class="tabs__btn" data-mode="consult" data-i18n="cta.book">Book A Consultation</button>
+        <span class="tabs__pill"></span>
+      </div>
+      <h3 id="contactTitle" class="modal__title" data-i18n="form.titleProject">Tell me about your project</h3>
+      <form id="contactForm" class="form" novalidate>
+        <div class="form__row">
+          <label class="field"><span data-i18n="form.name">Full name</span><input name="name" required autocomplete="name" /><em class="field__err" data-i18n="form.req">This field is required</em></label>
+          <label class="field"><span data-i18n="form.email">Email</span><input name="email" type="email" required autocomplete="email" /><em class="field__err" data-i18n="form.emailErr">Please enter a valid email</em></label>
+        </div>
+        <div class="form__row">
+          <label class="field"><span data-i18n="form.phone">Phone / WhatsApp</span><input name="phone" type="tel" autocomplete="tel" /></label>
+          <label class="field"><span data-i18n="form.company">Company / Brand</span><input name="company" autocomplete="organization" /></label>
+        </div>
+        <div class="field">
+          <span data-i18n="form.service">What do you need?</span>
+          <div class="chips" id="serviceChips"></div>
+        </div>
+        <div class="form__row only-project">
+          <label class="field"><span data-i18n="form.budget">Estimated budget</span>
+            <select name="budget">
+              <option value="" data-i18n="form.choose">Select…</option>
+              <option>&lt; $1,000</option><option>$1,000 – $3,000</option><option>$3,000 – $7,000</option><option>$7,000+</option>
+            </select>
+          </label>
+          <label class="field"><span data-i18n="form.timeline">Timeline</span>
+            <select name="timeline">
+              <option value="" data-i18n="form.choose">Select…</option>
+              <option data-i18n="form.t1">As soon as possible</option><option data-i18n="form.t2">1 – 2 months</option><option data-i18n="form.t3">3+ months</option>
+            </select>
+          </label>
+        </div>
+        <div class="form__row only-consult">
+          <label class="field"><span data-i18n="form.date">Preferred date</span><input name="date" type="date" /></label>
+          <label class="field"><span data-i18n="form.format">Session format</span>
+            <select name="format"><option data-i18n="form.online">Online (video call)</option><option data-i18n="form.inperson">In person</option></select>
+          </label>
+        </div>
+        <label class="field"><span data-i18n="form.message">Message</span><textarea name="message" rows="4" required></textarea><em class="field__err" data-i18n="form.req">This field is required</em></label>
+        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" />
+        <button class="btn btn--primary btn--block" type="submit"><span class="btn__label" data-i18n="form.send">Send Request</span> <i class="arr">↗</i><span class="spinner"></span></button>
+      </form>
+      <div class="form__success" id="formSuccess">
+        <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="m15 27 7 7 15-15"/></svg>
+        <h3 data-i18n="form.thanks">Thank you!</h3>
+        <p data-i18n="form.thanksP">Your request is ready. I’ll get back to you within 24–48 hours.</p>
+        <div class="form__success-actions" id="successActions"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="projectModal" role="dialog" aria-modal="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel modal__panel--project">
+      <button class="modal__close" data-close aria-label="Close">✕</button>
+      <div class="pm__media"><img id="pmImg" alt="" /></div>
+      <div class="pm__body">
+        <div class="pm__tags" id="pmTags"></div>
+        <h3 id="pmTitle"></h3>
+        <p class="pm__client" id="pmClient"></p>
+        <p id="pmDesc"></p>
+        <div class="pm__nav">
+          <button class="arrow arrow--dark" id="pmPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+          <span id="pmCount"></span>
+          <button class="arrow arrow--dark" id="pmNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+          <button class="btn btn--primary btn--sm" data-open-contact="project"><span data-i18n="pm.similar">Start a similar project</span> <i class="arr">↗</i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="infoModal" role="dialog" aria-modal="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel modal__panel--info">
+      <button class="modal__close" data-close aria-label="Close">✕</button>
+      <div id="infoBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
