@@ -770,3 +770,9 @@ body.is-ready .hero__title .w > span { opacity: 1; }
 .map__pin.is-active i { animation: none; background: var(--yellow); transform: scale(1.3); box-shadow: 0 0 0 5px rgba(249,198,47,.3); }
 @keyframes pinGlow { 0%, 100% { background: #111; } 50% { background: var(--yellow); } }
 @media (prefers-reduced-motion: reduce) { .map__pin i { animation: none; background: var(--yellow); } }
+
+/* Behance links */
+.pm__behance { display: inline-block; margin-top: 16px; font-weight: 700; font-size: .92rem; border-bottom: 2px solid var(--yellow); padding-bottom: 2px; }
+.pm__behance[hidden] { display: none; }
+.work__foot { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.card__media img { object-fit: cover; }
