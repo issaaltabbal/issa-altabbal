@@ -1098,7 +1098,17 @@ function bindEvents() {
     const svc = e.target.closest("[data-service]");
     if (svc) { openService(svc.dataset.service); return; }
     if (e.target.closest("[data-open-about]")) { openAbout(); return; }
-    if (e.target.closest("[data-product]")) { toast(t("products.click")); $("#notifyForm input").focus({ preventScroll: true }); return; }
+    if (e.target.closest("[data-product]")) {
+      toast(t("products.click"));
+      const form = $("#notifyForm");
+      // don't focus on touch devices: that pops the keyboard open
+      if (finePointer) form.querySelector("input").focus({ preventScroll: true });
+      else {
+        form.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+        form.classList.remove("is-pulse"); void form.offsetWidth; form.classList.add("is-pulse");
+      }
+      return;
+    }
     const close = e.target.closest("[data-close]");
     if (close) { closeModal(close.closest(".modal")); return; }
     const f = e.target.closest("[data-filter]");
