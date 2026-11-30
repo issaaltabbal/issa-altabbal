@@ -79,17 +79,17 @@ chain: [
 // Main service paths. Prices: Arabic version = Libya (LYD), English version = international (USD).
 paths: [
   { id: "identity", main: true,
-    en: { k: "Path 01", t: "Build a New Brand", d: "For businesses starting out the right way: strategy, visual identity and a brand system built to grow with you.", price: "From $1,500" },
-    ar: { k: "المسار ٠١", t: "بناء علامة جديدة", d: "لمن يبدأ مشروعه بالطريقة الصحيحة: استراتيجية وهوية بصرية ونظام علامة يكبر معك.", price: "تبدأ من 4,500 د.ل" } },
+    en: { k: "You’re starting something new", t: "Build a New Brand", d: "Start with a brand built on clear decisions: strategy, visual identity and a system that grows with you.", price: "From $1,500" },
+    ar: { k: "تبدأ مشروعاً جديداً", t: "بناء علامة جديدة", d: "ابدأ بعلامة مبنية على قرارات واضحة: استراتيجية، وهوية بصرية، ونظام يكبر مع مشروعك.", price: "تبدأ من 4,500 د.ل" } },
   { id: "rebrand", main: true,
-    en: { k: "Path 02", t: "Develop an Existing Brand", d: "For established businesses whose brand no longer reflects their strength: audit, repositioning and a rebuilt identity.", price: "Custom scope & quote" },
-    ar: { k: "المسار ٠٢", t: "تطوير علامة قائمة", d: "لمشروع قائم وناجح لم تعد علامته تعكس قوته: تدقيق، وإعادة تموضع، وإعادة بناء للهوية.", price: "نطاق وسعر مخصّصان" } },
+    en: { k: "Your business outgrew its brand", t: "Develop an Existing Brand", d: "Keep what people already recognise and fix what holds you back: audit, repositioning and a rebuilt identity.", price: "Custom scope & quote" },
+    ar: { k: "مشروعك سبق علامته", t: "تطوير علامة قائمة", d: "نحافظ على ما يعرفه الناس عنك، ونصلح ما يعيقك: تدقيق، وإعادة تموضع، وإعادة بناء للهوية.", price: "نطاق وسعر مخصّصان" } },
   { id: "consult",
-    en: { k: "Start here", t: "Consultation & Diagnosis", d: "Not sure what you need? We define the problem and the direction before any design work.", price: "" },
-    ar: { k: "ابدأ من هنا", t: "استشارة وتشخيص", d: "لست متأكداً مما تحتاجه؟ نحدد المشكلة والاتجاه قبل أي عمل تصميمي.", price: "" } },
+    en: { k: "You’re not sure yet", t: "Diagnosis Session", d: "Not every problem needs a new design. We define the real problem and the right direction before anything is designed.", price: "" },
+    ar: { k: "لست متأكداً بعد", t: "جلسة تشخيص", d: "ليست كل مشكلة تحتاج تصميماً جديداً. نحدد المشكلة الحقيقية والاتجاه الصحيح قبل أي تصميم.", price: "" } },
   { id: "campaign",
-    en: { k: "Events", t: "Event & Conference Identity", d: "Complete visual identities for events and conferences, from key visual to every printed and digital asset.", price: "Custom scope & quote" },
-    ar: { k: "الفعاليات", t: "هوية الفعاليات والمؤتمرات", d: "هويات متكاملة للفعاليات والمؤتمرات، من التصميم الرئيسي حتى كل المطبوعات والمواد الرقمية.", price: "نطاق وسعر مخصّصان" } },
+    en: { k: "You have an event coming", t: "Event & Conference Identity", d: "Complete visual identities for events and conferences, from key visual to every printed and digital asset.", price: "Custom scope & quote" },
+    ar: { k: "لديك فعالية قادمة", t: "هوية الفعاليات والمؤتمرات", d: "هويات متكاملة للفعاليات والمؤتمرات، من التصميم الرئيسي حتى كل المطبوعات والمواد الرقمية.", price: "نطاق وسعر مخصّصان" } },
 ],
 fit: {
   yes: {
@@ -245,12 +245,16 @@ collab: [7, 8, 4, 12, 6, 2],
 
 const I18N = {
   en: {
-    "nav.home": "Home", "nav.about": "How I Think", "nav.services": "Services", "nav.work": "My Work", "nav.collab": "Collaborations", "nav.impact": "Impact", "nav.process": "Work Process", "nav.products": "Products",
+    "about.eyebrow": "ABOUT",
+    "impact.title": "Nine years of building brands, across four countries.",
+    "cta.seeWork": "See the work",
+    "nav.contact": "Contact",
+    "nav.home": "Home", "nav.about": "About", "nav.services": "Services", "nav.work": "My Work", "nav.collab": "Collaborations", "nav.impact": "Impact", "nav.process": "Method", "nav.products": "Products",
     "hero.name": "ISSA  ALTABBAL", "hero.title": "Your business grew.<br/>Did your brand?",
     "hero.lead": "I help ambitious businesses build brands that reflect their real strength, through strategy, creative thinking and visual identity. The work starts with the problem, not the logo.",
     "hero.available": "Available For Work", "hero.role": "Branding Specialist",
     "cta.start": "Start Your Project", "cta.book": "Book A Consultation", "cta.diagnose": "Book A Diagnosis Session",
-    "problem.eyebrow": "THE REAL PROBLEM", "problem.title": "Your business grew faster<br/>than your brand.",
+    "problem.eyebrow": "THE REAL PROBLEM", "problem.title": "Sound familiar?",
     "problem.lead": "Most strong businesses don’t have a design problem. They have a gap between what they really are and how they look.",
     "problem.foot": "Recognise your business in one of these? The logo isn’t the problem. Start with a diagnosis.",
     "chain.eyebrow": "How I think",
@@ -259,9 +263,9 @@ const I18N = {
     "fit.eyebrow": "BEFORE WE TALK", "fit.title": "Are we a good fit?", "fit.yesTitle": "We’re a great fit if you…", "fit.noTitle": "We’re probably not a fit if you…",
     "case.problem": "The problem", "case.decision": "The decision", "case.result": "The result",
     "form.b1": "< $1,500", "form.b2": "$1,500 – $3,000", "form.b3": "$3,000 – $6,000", "form.b4": "$6,000+",
-    "about.title": "Good Design Is the Result of Good Decisions",
-    "about.p1": "A brand is not a logo. It is clarity, positioning and consistency: the reasons people recognise you, trust you and choose you.",
-    "about.p2": "That’s why I don’t start with design. I start by understanding your business and the real problem, then build the brand on clear decisions. Design is the tool, not the goal.",
+    "about.title": "I’m Issa. I start where the problem starts.",
+    "about.p1": "A Libyan branding specialist, designing since 2017. I combine strategic thinking, business understanding and visual identity design to help businesses build brands that reflect their real value.",
+    "about.p2": "A brand is not a logo. So I don’t start with design: I start by understanding your business and its real problem, then build the brand on clear decisions.",
     "about.more": "More About me",
     "stats.years": "Years of<br/>Experience", "stats.projects": "Completed<br/>project", "stats.industries": "Industries<br/>Served", "stats.collabs": "Creative<br/>Collaborations",
     "borders.title": "Beyond<br/>Borders",
@@ -271,18 +275,18 @@ const I18N = {
     "map.total": "projects",
     "map.world": "World view",
     "borders.p": "From Libya to the Gulf, Europe and North America, the method stays the same: understand the business first, then build the brand.",
-    "services.eyebrow": "Services", "services.title": "Two Clear Paths",
-    "services.lead": "Whether you are building a brand from scratch or developing one that no longer fits, the work starts with understanding. Every level gets the same design quality; only the depth of work changes.",
+    "services.eyebrow": "Services", "services.title": "Where is your business today?",
+    "services.lead": "Pick the situation closest to yours. Every path starts with understanding, and every level gets the same design quality.",
     "learn": "Learn More", "view": "View", "drag": "Drag",
-    "work.eyebrow": "Selected Work", "work.title": "Featured Projects",
-    "work.lead": "Each project here started with a problem, not a logo. Open any project to see the thinking behind it.",
+    "work.eyebrow": "Selected Work", "work.title": "Work that started with a question, not a logo.",
+    "work.lead": "A selection from my Behance portfolio. Open any project to see the thinking behind it.",
     "work.viewAll": "View All Work",
     "filter.all": "All", "filter.identity": "Visual Identity", "filter.rebrand": "Rebrand & Refresh", "filter.logos": "Logo Design", "filter.type": "Typography", "filter.packaging": "Packaging", "filter.campaign": "Campaign",
     "pm.behance": "View on Behance", "work.behance": "Full portfolio on Behance",
     "collab.eyebrow": "Selected Collaboration", "collab.title": "Creative<br/>Partnerships",
     "collab.lead": "Selected projects delivered with agencies and creative teams across the region.",
     "collab.s1": "Creative<br/>Collaboration", "collab.s2": "Collaboration<br/>project", "collab.s3": "Industries<br/>Served", "collab.more": "View more Projects",
-    "process.eyebrow": "MY PROCESS", "process.title": "Understand first.<br/>Then design<em>.</em>",
+    "process.eyebrow": "METHOD", "process.title": "Understand. Decide.<br/>Then design<em>.</em>",
     "process.lead": "Every project follows the same order: understand, decide, then design. That order keeps the work focused and the result consistent.",
     "receive.title": "What You Receive", "receive.sub": "A brand system you can use and build on, not just a folder of files.",
     "consult.eyebrow": "CONSULTING & STRATEGY", "consult.title": "Brand Consulting&nbsp;&amp;<br/>Strategy",
@@ -295,7 +299,7 @@ const I18N = {
     "products.lead": "Practical tools for founders who want to think clearly about their brand before hiring anyone. Launching soon. Leave your email for early access.",
     "products.ph": "Your email address", "products.notify": "Notify Me", "products.soon": "Coming Soon",
     "products.thanks": "You’re on the list! I’ll let you know when it launches.", "products.click": "Coming soon — leave your email below to get early access.",
-    "cta.title": "Let’s Start<br/>With the Problem", "cta.lead": "Tell me where your business is today and where you want it to go. We’ll find the real gap first — then build the brand that closes it.",
+    "cta.title": "Step one:<br/>a diagnosis session.", "cta.lead": "Tell me where your business is today and where you want it to go. We’ll find the real gap first — then build the brand that closes it.",
     "footer.rights": "All rights reserved.", "footer.top": "Back to top",
     "form.titleProject": "Tell me about your project", "form.titleConsult": "Book a consultation session",
     "form.name": "Full name", "form.email": "Email", "form.phone": "Phone / WhatsApp", "form.company": "Company / Brand",
@@ -316,12 +320,16 @@ const I18N = {
     "about.modalList": ["Awareness", "Clarity", "Professionalism", "Integrity", "Excellence", "Growth", "Impact"],
   },
   ar: {
-    "nav.home": "الرئيسية", "nav.about": "طريقتي", "nav.services": "الخدمات", "nav.work": "أعمالي", "nav.collab": "الشراكات", "nav.impact": "الأثر", "nav.process": "مراحل العمل", "nav.products": "المنتجات",
+    "about.eyebrow": "عن عيسى",
+    "impact.title": "تسع سنوات في بناء العلامات، عبر أربع دول.",
+    "cta.seeWork": "شاهد الأعمال",
+    "nav.contact": "تواصل",
+    "nav.home": "الرئيسية", "nav.about": "عن عيسى", "nav.services": "الخدمات", "nav.work": "أعمالي", "nav.collab": "الشراكات", "nav.impact": "الأثر", "nav.process": "المنهج", "nav.products": "المنتجات",
     "hero.name": "عيسى الطبال", "hero.title": "مشروعك كَبُر…<br/>هل كبرت علامتك معه؟",
     "hero.lead": "أساعد المشاريع الطموحة على بناء علامات تعكس قوتها الحقيقية، عبر الاستراتيجية والتفكير الإبداعي والهوية البصرية. يبدأ العمل من المشكلة، لا من الشعار.",
     "hero.available": "متاح للعمل", "hero.role": "متخصص في بناء وتطوير العلامات التجارية",
     "cta.start": "ابدأ مشروعك", "cta.book": "احجز استشارة", "cta.diagnose": "احجز جلسة تشخيص",
-    "problem.eyebrow": "المشكلة الحقيقية", "problem.title": "مشروعك كبر أسرع<br/>من علامته.",
+    "problem.eyebrow": "المشكلة الحقيقية", "problem.title": "هل يبدو هذا مألوفاً؟",
     "problem.lead": "أغلب المشاريع القوية لا تعاني من مشكلة في التصميم، بل من فجوة بين حقيقتها والطريقة التي تظهر بها.",
     "problem.foot": "هل وجدت مشروعك في إحدى هذه العلامات؟ المشكلة ليست في الشعار. لنبدأ بتشخيصها.",
     "chain.eyebrow": "طريقتي في التفكير",
@@ -330,9 +338,9 @@ const I18N = {
     "fit.eyebrow": "قبل أن نتحدث", "fit.title": "هل نحن مناسبان لبعض؟", "fit.yesTitle": "نحن مناسبان إذا كنت…", "fit.noTitle": "غالباً لسنا مناسبين إذا كنت…",
     "case.problem": "المشكلة", "case.decision": "القرار", "case.result": "النتيجة",
     "form.b1": "أقل من 4,500 د.ل", "form.b2": "4,500 – 8,000 د.ل", "form.b3": "8,000 – 15,000 د.ل", "form.b4": "أكثر من 15,000 د.ل",
-    "about.title": "التصميم الجيد نتيجة لقرارات جيدة",
-    "about.p1": "العلامة ليست الشعار. العلامة هي الوضوح والتموضع والاتساق؛ الأسباب التي تجعل الناس يعرفونك ويثقون بك ويختارونك.",
-    "about.p2": "لهذا لا أبدأ بالتصميم. أبدأ بفهم مشروعك ومشكلته الحقيقية، ثم أبني العلامة على قرارات واضحة. التصميم وسيلة، وليس الهدف.",
+    "about.title": "أنا عيسى. أبدأ من حيث تبدأ المشكلة.",
+    "about.p1": "متخصص ليبي في بناء وتطوير العلامات التجارية، أصمم منذ 2017. أجمع بين التفكير الاستراتيجي وفهم الأعمال وتصميم الهوية البصرية، لأساعد المشاريع على بناء علامات تعكس قيمتها الحقيقية.",
+    "about.p2": "العلامة ليست الشعار. لذلك لا أبدأ بالتصميم، بل بفهم مشروعك ومشكلته الحقيقية، ثم أبني العلامة على قرارات واضحة.",
     "about.more": "المزيد عني",
     "stats.years": "سنوات<br/>من الخبرة", "stats.projects": "مشروع<br/>منجز", "stats.industries": "قطاعات<br/>مختلفة", "stats.collabs": "شراكات<br/>إبداعية",
     "borders.title": "بلا<br/>حدود",
@@ -342,18 +350,18 @@ const I18N = {
     "map.total": "مشروع",
     "map.world": "عرض العالم",
     "borders.p": "من ليبيا إلى الخليج وأوروبا وأمريكا الشمالية، يبقى المنهج واحداً: نفهم المشروع أولاً، ثم نبني العلامة.",
-    "services.eyebrow": "الخدمات", "services.title": "مساران واضحان",
-    "services.lead": "سواء كنت تبني علامة من الصفر أو تطوّر علامة لم تعد تناسب مشروعك، يبدأ العمل بالفهم. وجودة التصميم واحدة في كل المستويات، والذي يختلف هو عمق العمل فقط.",
+    "services.eyebrow": "الخدمات", "services.title": "أين يقف مشروعك اليوم؟",
+    "services.lead": "اختر الحالة الأقرب لمشروعك. كل مسار يبدأ بالفهم، وجودة التصميم واحدة في كل المستويات.",
     "learn": "اعرف المزيد", "view": "عرض", "drag": "اسحب",
-    "work.eyebrow": "أعمال مختارة", "work.title": "مشاريع مميزة",
-    "work.lead": "كل مشروع هنا بدأ بمشكلة، لا بشعار. افتح أي مشروع لترى التفكير الذي يقف خلفه.",
+    "work.eyebrow": "أعمال مختارة", "work.title": "أعمال بدأت بسؤال، لا بشعار.",
+    "work.lead": "مختارات من أعمالي على بيهانس. افتح أي مشروع لترى التفكير الذي يقف خلفه.",
     "work.viewAll": "عرض كل الأعمال",
     "filter.all": "الكل", "filter.identity": "هوية بصرية", "filter.rebrand": "إعادة بناء وتحديث", "filter.logos": "تصميم شعارات", "filter.type": "تايبوغرافي", "filter.packaging": "تغليف", "filter.campaign": "حملات",
     "pm.behance": "شاهد المشروع على بيهانس", "work.behance": "كل الأعمال على بيهانس",
     "collab.eyebrow": "شراكات مختارة", "collab.title": "شراكات<br/>إبداعية",
     "collab.lead": "مشاريع مختارة أنجزتها بالتعاون مع وكالات وفرق إبداعية في المنطقة.",
     "collab.s1": "شراكة<br/>إبداعية", "collab.s2": "مشروع<br/>مشترك", "collab.s3": "قطاعات<br/>مختلفة", "collab.more": "مشاريع أكثر",
-    "process.eyebrow": "مراحل العمل", "process.title": "الفهم أولاً.<br/>ثم التصميم<em>.</em>",
+    "process.eyebrow": "المنهج", "process.title": "نفهم. نقرر.<br/>ثم نصمم<em>.</em>",
     "process.lead": "يسير كل مشروع بالترتيب نفسه: نفهم، ثم نقرر، ثم نصمم. هذا الترتيب هو ما يُبقي العمل مركّزاً والنتيجة متسقة.",
     "receive.title": "ماذا ستحصل", "receive.sub": "نظام علامة تستخدمه وتبني عليه، لا مجرد مجلد ملفات.",
     "consult.eyebrow": "الاستشارات والاستراتيجية", "consult.title": "استشارات العلامة<br/>والاستراتيجية",
@@ -366,7 +374,7 @@ const I18N = {
     "products.lead": "أدوات عملية لأصحاب المشاريع الذين يريدون التفكير في علامتهم بوضوح قبل التعاقد مع أي مصمم. قريباً، اترك بريدك لتحصل على وصول مبكر.",
     "products.ph": "بريدك الإلكتروني", "products.notify": "أبلغني", "products.soon": "قريباً",
     "products.thanks": "تم تسجيلك! سأبلغك عند الإطلاق.", "products.click": "قريباً — اترك بريدك بالأسفل لتحصل على وصول مبكر.",
-    "cta.title": "لنبدأ<br/>بالمشكلة", "cta.lead": "أخبرني أين يقف مشروعك اليوم، وإلى أين تريد أن يصل. نحدد الفجوة الحقيقية أولاً، ثم نبني العلامة التي تسدّها.",
+    "cta.title": "الخطوة الأولى:<br/>جلسة تشخيص.", "cta.lead": "أخبرني أين يقف مشروعك اليوم، وإلى أين تريد أن يصل. نحدد الفجوة الحقيقية أولاً، ثم نبني العلامة التي تسدّها.",
     "footer.rights": "جميع الحقوق محفوظة.", "footer.top": "للأعلى",
     "form.titleProject": "حدّثني عن مشروعك", "form.titleConsult": "احجز جلسة استشارية",
     "form.name": "الاسم الكامل", "form.email": "البريد الإلكتروني", "form.phone": "الهاتف / واتساب", "form.company": "الشركة / العلامة",
@@ -599,6 +607,7 @@ function renderProblems() {
 }
 
 function renderChain() {
+  if (!$("#chain")) return;
   $("#chain").innerHTML = DATA.chain
     .map((c, i) => `<li class="chain__step" data-reveal data-delay="${i}"><b>${esc(c[lang][0])}</b><span>${esc(c[lang][1])}</span></li>`)
     .join("");
@@ -617,6 +626,11 @@ function renderPaths() {
       </article>`;
     })
     .join("");
+}
+
+function renderValues() {
+  const el = $("#values");
+  if (el) el.innerHTML = t("about.modalList").map((v) => `<li>${esc(v)}</li>`).join("");
 }
 
 function renderFit() {
@@ -685,7 +699,7 @@ function renderWork() {
   // Featured grid shows all projects; first 8 visible under "All"
   $("#workGrid").innerHTML = DATA.projects.map((p, i) => projectCard(p, i, false, i % 4)).join("");
   applyFilter(currentFilter, false);
-  $("#collabTrack").innerHTML = DATA.collab.map((i, k) => projectCard(DATA.projects[i], i, true, k)).join("");
+  // (project rail in the partners section removed on request — partners show logos only)
 }
 
 function applyFilter(cat, animate = true) {
@@ -729,8 +743,13 @@ function renderProcess() {
     .join("");
 }
 
+function uniqueTestimonials() {
+  const seen = new Set();
+  return DATA.testimonials.filter((q) => { const k = q.name + q.en; if (seen.has(k)) return false; seen.add(k); return true; });
+}
 function renderTestimonials() {
-  $("#testiTrack").innerHTML = DATA.testimonials
+  const list = uniqueTestimonials();
+  $("#testiTrack").innerHTML = list
     .map((q) => {
       const initials = q.name.split(" ").map((w) => w[0]).slice(0, 2).join("");
       return `<figure class="quote" data-reveal>
@@ -741,7 +760,7 @@ function renderTestimonials() {
       </figure>`;
     })
     .join("");
-  $("#testiDots").innerHTML = DATA.testimonials.map((_, i) => `<button aria-label="Go to review ${i + 1}" data-dot="${i}"${i === 0 ? ' class="is-active"' : ""}></button>`).join("");
+  $("#testiDots").innerHTML = (list.length > 1 ? list : []).map((_, i) => `<button aria-label="Go to review ${i + 1}" data-dot="${i}"${i === 0 ? ' class="is-active"' : ""}></button>`).join("");
 }
 
 function renderProducts() {
@@ -796,6 +815,7 @@ function applyLang(next, first = false) {
   renderChain();
   renderPaths();
   renderFit();
+  renderValues();
   renderServices();
   renderWork();
   renderProcess();
@@ -884,7 +904,7 @@ function setActiveNav(id) {
   $$(".nav__link, .mobile-menu__nav a, .footer__nav a").forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + id));
   moveNavIndicator();
 }
-const sectionMap = { home: "home", problem: "about", about: "about", services: "services", work: "work", impact: "impact", collaborations: "impact", process: "process", consulting: null, testimonials: null, fit: null, products: "products", contact: "products" };
+const sectionMap = { home: "home", impact: "home", collaborations: "home", work: "work", problem: "services", services: "services", process: "process", about: "about", testimonials: "about", fit: "contact", instagram: "contact", products: "contact", contact: "contact" };
 const navIO = new IntersectionObserver(
   (entries) => entries.forEach((e) => e.isIntersecting && sectionMap[e.target.id] && setActiveNav(sectionMap[e.target.id])),
   { rootMargin: "-45% 0px -50% 0px" }
@@ -1028,7 +1048,7 @@ function railsUpdate() {
     $$(`[data-scroll-next="${rail.id}"]`).forEach((b) => (b.disabled = pos >= max));
     if (rail.id === "testiTrack") {
       const step = rail.firstElementChild ? rail.firstElementChild.offsetWidth + 14 : 1;
-      const idx = pos >= max ? DATA.testimonials.length - 1 : Math.round(pos / step);
+      const idx = pos >= max ? uniqueTestimonials().length - 1 : Math.round(pos / step);
       $$("#testiDots button").forEach((d, i) => d.classList.toggle("is-active", i === idx));
     }
   });
@@ -1357,7 +1377,7 @@ function bindEvents() {
   $("#pmPrev").addEventListener("click", () => showProject(pmIndex - 1));
   $("#pmNext").addEventListener("click", () => showProject(pmIndex + 1));
   $("#viewAllWork").addEventListener("click", () => { applyFilter("all"); showProject(0, false); openModal("projectModal"); });
-  $("#viewMoreProjects").addEventListener("click", () => { applyFilter("all"); $("#work").scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); });
+
   $("#toTop").addEventListener("click", () => scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }));
   $("#contactForm").addEventListener("submit", submitContact);
   $("#contactForm").addEventListener("input", (e) => e.target.closest(".field")?.classList.remove("is-invalid"));
