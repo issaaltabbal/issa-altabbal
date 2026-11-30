@@ -11,7 +11,7 @@ const CONFIG = {
   // If left empty, the visitor gets buttons to send the request by Email or WhatsApp instead.
   formEndpoint: "",
   // Web3Forms access key (free, from web3forms.com). When set, every request is emailed to you automatically.
-  web3formsKey: "",
+  web3formsKey: "6799771b-2e85-4d53-b710-5b24639f64cb",
   // Latest Instagram posts: paste the JSON feed URL from behold.so here (e.g. "https://feeds.behold.so/XXXX").
   // Empty = the section shows a "Follow on Instagram" link instead of posts.
   instagramFeed: "https://feeds.behold.so/Ymdl2LqyLMOvfrWDpQab",
