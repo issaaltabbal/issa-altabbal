@@ -1101,12 +1101,22 @@ function bindEvents() {
     if (e.target.closest("[data-product]")) {
       toast(t("products.click"));
       const form = $("#notifyForm");
-      // don't focus on touch devices: that pops the keyboard open
-      if (finePointer) form.querySelector("input").focus({ preventScroll: true });
-      else {
-        form.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
-        form.classList.remove("is-pulse"); void form.offsetWidth; form.classList.add("is-pulse");
-      }
+      // Always scroll to the email field. Only put the cursor in it for a real mouse click —
+      // focusing after a finger tap pops the phone keyboard open (some phone browsers claim
+      // to have a mouse, so judge by the tap itself, not by the device).
+      const byMouse = e.pointerType ? e.pointerType === "mouse" : finePointer && innerWidth > 900;
+      const targetY = () => {
+        const r = form.getBoundingClientRect();
+        return Math.max(0, r.top + scrollY - (innerHeight - r.height) / 2);
+      };
+      window.scrollTo({ top: targetY(), behavior: reduced ? "auto" : "smooth" });
+      // some Android browsers drop a smooth scroll if another scroll starts — make sure we arrive
+      setTimeout(() => {
+        const r = form.getBoundingClientRect();
+        if (r.top < 0 || r.bottom > innerHeight) window.scrollTo({ top: targetY(), behavior: "auto" });
+        if (byMouse) form.querySelector("input").focus({ preventScroll: true });
+      }, 900);
+      form.classList.remove("is-pulse"); void form.offsetWidth; form.classList.add("is-pulse");
       return;
     }
     const close = e.target.closest("[data-close]");
