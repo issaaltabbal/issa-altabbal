@@ -12,7 +12,7 @@ const CONFIG = {
   formEndpoint: "",
   // Latest Instagram posts: paste the JSON feed URL from behold.so here (e.g. "https://feeds.behold.so/XXXX").
   // Empty = the section shows a "Follow on Instagram" link instead of posts.
-  instagramFeed: "",
+  instagramFeed: "https://feeds.behold.so/Ymdl2LqyLMOvfrWDpQab",
   instagramProfile: "https://www.instagram.com/issa.altabbal/",
   email: "",              // e.g. "hello@yourdomain.com"
   whatsapp: "",           // international format, digits only, e.g. "9627XXXXXXXX"
