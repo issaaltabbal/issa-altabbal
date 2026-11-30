@@ -810,3 +810,6 @@ body.is-ready .hero__title .w > span { opacity: 1; }
 .products--compact .product { padding: 22px; }
 .products--compact .product h3 { font-size: 1.1rem; margin-top: 14px; }
 .products--compact .product svg { margin-top: 16px; width: 30px; height: 30px; }
+
+.avatar--photo { width: 46px; height: 46px; object-fit: cover; flex: none; }
+.quote blockquote p { font-size: .95rem; }
