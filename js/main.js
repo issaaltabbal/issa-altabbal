@@ -215,21 +215,24 @@ collab: [7, 8, 4, 12, 6, 2],
     en: ["Strategic\nBrand Direction", "Professional\nVisual Identity", "Organized\nDesign System", "Ready-To-Use\nFinal Files", "Long-Term\nVisual Consistency"],
     ar: ["اتجاه استراتيجي\nللعلامة", "هوية بصرية\nاحترافية", "نظام تصميم\nمنظّم", "ملفات نهائية\nجاهزة للاستخدام", "اتساق بصري\nطويل الأمد"],
   },
-  // Replace with real client reviews.
-  testimonials: [
-    { name: "Sanad Alghnemi", role: { en: "CEO, Tawajah", ar: "الرئيس التنفيذي، توجه" },
-      en: "Professional work! Creatively, it exceeded our expectations, and in terms of execution, everything was ready ahead of time and with complete ease.",
-      ar: "عمل احترافي! إبداعياً فاق توقعاتنا، ومن ناحية التنفيذ كان كل شيء جاهزاً قبل الموعد وبكل سهولة." },
-    { name: "Sanad Alghnemi", role: { en: "CEO, Tawajah", ar: "الرئيس التنفيذي، توجه" },
-      en: "Professional work! Creatively, it exceeded our expectations, and in terms of execution, everything was ready ahead of time and with complete ease.",
-      ar: "عمل احترافي! إبداعياً فاق توقعاتنا، ومن ناحية التنفيذ كان كل شيء جاهزاً قبل الموعد وبكل سهولة." },
-    { name: "Sanad Alghnemi", role: { en: "CEO, Tawajah", ar: "الرئيس التنفيذي، توجه" },
-      en: "Professional work! Creatively, it exceeded our expectations, and in terms of execution, everything was ready ahead of time and with complete ease.",
-      ar: "عمل احترافي! إبداعياً فاق توقعاتنا، ومن ناحية التنفيذ كان كل شيء جاهزاً قبل الموعد وبكل سهولة." },
-    { name: "Sanad Alghnemi", role: { en: "CEO, Tawajah", ar: "الرئيس التنفيذي، توجه" },
-      en: "Professional work! Creatively, it exceeded our expectations, and in terms of execution, everything was ready ahead of time and with complete ease.",
-      ar: "عمل احترافي! إبداعياً فاق توقعاتنا، ومن ناحية التنفيذ كان كل شيء جاهزاً قبل الموعد وبكل سهولة." },
-  ],
+// Real client reviews. name/role can be plain text or { en, ar }. Optional photo: "assets/clients/xx.jpg".
+testimonials: [
+  { name: "Sanad Alghnemi", role: { en: "CEO, Tawajah", ar: "الرئيس التنفيذي، توجه" },
+    ar: "شغل احترافي! من الناحية الإبداعية فاق توقعاتنا، ومن ناحية التنفيذ كان كل شيء جاهزاً قبل الوقت وبأريحية تامة.",
+    en: "Professional work! Creatively, it exceeded our expectations, and in terms of execution everything was ready ahead of time and with complete ease." },
+  { name: "Ali Netfa", role: { en: "Digital Marketing Director, Switch Store", ar: "مدير التسويق الرقمي، Switch Store" },
+    en: "Issa’s creativity and professionalism played a pivotal role in creating a cohesive identity for our brand. From the initial concept to the final design, his ability to translate our ideas into visually striking graphics exceeded our expectations. He also demonstrated great responsiveness and was always open to feedback, ensuring the final product aligned with our goals.",
+    ar: "كان لإبداع عيسى واحترافيته دور محوري في بناء هوية متكاملة لعلامتنا. من الفكرة الأولى حتى التصميم النهائي، فاقت قدرته على تحويل أفكارنا إلى تصاميم لافتة توقعاتنا. كما كان سريع الاستجابة ومنفتحاً دائماً على الملاحظات، ما ضمن أن يتوافق العمل النهائي مع أهدافنا." },
+  { name: { en: "Mohammed Alnajem", ar: "محمد الناجم" }, role: { en: "Editor-in-Chief, Falso Check", ar: "رئيس تحرير منصة فالصو تشيك" },
+    ar: "لقد كان العمل مع المبدع عيسى الطبال مثيراً للاهتمام والإعجاب، حيث يساعدك في التفكير الجماعي للوصول إلى أفضل الحلول، من العصف الذهني وصولاً إلى الإخراج البصري الفريد، مع مهارات التواصل الفعّال والاقتراحات البصرية والمساعدة في التعديلات الفنية، لتقديم هوية بصرية متكاملة ومبتكرة لشركتك ومنتجك.",
+    en: "Working with Issa Altabbal was engaging and impressive. He helps you think together to reach the best solutions, from brainstorming to a distinctive visual result, with effective communication, visual suggestions and help with design revisions, delivering a complete and innovative visual identity for your company and product." },
+  { name: "Future Wave", role: { en: "CCO, Future Wave", ar: "CCO، Future Wave" },
+    en: "Issa did a great job designing Future Wave’s brand identity. The visuals are clean, professional, and align well with what we had in mind. He took the time to understand our vision and translated it into a cohesive design. We appreciate the effort and creativity he put into the project, and we’re happy with the result.",
+    ar: "قام عيسى بعمل رائع في تصميم الهوية البصرية لـ Future Wave. التصاميم نظيفة واحترافية وتتماشى مع ما كان في ذهننا. أخذ وقته ليفهم رؤيتنا وترجمها إلى تصميم متكامل. نقدّر الجهد والإبداع الذي وضعه في المشروع، ونحن سعداء بالنتيجة." },
+  { name: { en: "Itizan Team", ar: "فريق اتزان" }, role: { en: "Team Manager", ar: "مدير الفريق" },
+    ar: "تصميم الهوية البصرية لمنصة اتزان كان انعكاساً حقيقياً لرسالتنا في التوعية بالصحة النفسية. التصميم نجح في تجسيد رؤيتنا وأفكارنا بأسلوب احترافي يعبّر عن المشاعر وتأثيرها على الإنسان. كما أضاف اختيار الألوان واللمسات الإبداعية طابعاً خاصاً يعكس روح اتزان، مما عزّز تواصلنا مع جمهورنا بشكل أفضل وأكثر تأثيراً. ممتنون جداً لجهودك وإبداعك في صنع فارق كبير في هويتنا البصرية.",
+    en: "The visual identity for Itizan was a true reflection of our mission to raise awareness about mental health. The design captured our vision and ideas professionally, expressing emotions and their effect on people. The choice of colours and the creative touches added a special character that reflects the spirit of Itizan and strengthened our connection with our audience. We are very grateful for your effort and creativity in making a real difference to our visual identity." },
+],
   products: [
     { icon: '<svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5M16 4v4h4"/></svg>',
       en: ["Brand Guidelines Template", "A ready-to-fill guidelines template to document your logo, colors, and typography professionally."],
@@ -745,18 +748,20 @@ function renderProcess() {
 
 function uniqueTestimonials() {
   const seen = new Set();
-  return DATA.testimonials.filter((q) => { const k = q.name + q.en; if (seen.has(k)) return false; seen.add(k); return true; });
+  return DATA.testimonials.filter((q) => { const k = JSON.stringify(q.name) + q.en; if (seen.has(k)) return false; seen.add(k); return true; });
 }
 function renderTestimonials() {
   const list = uniqueTestimonials();
   $("#testiTrack").innerHTML = list
     .map((q) => {
-      const initials = q.name.split(" ").map((w) => w[0]).slice(0, 2).join("");
+      const nm = typeof q.name === "string" ? q.name : q.name[lang] || q.name.en;
+      const initials = nm.split(" ").map((w) => w[0]).slice(0, 2).join("");
+      const rl = typeof q.role === "string" ? q.role : q.role[lang];
       return `<figure class="quote" data-reveal>
         <div class="quote__mark">“</div>
         <blockquote><p>${esc(q[lang])}</p></blockquote>
         <div class="quote__mark quote__mark--end">”</div>
-        <figcaption class="quote__author"><span class="avatar">${esc(initials)}</span><div><strong>${esc(q.name)}</strong><span>${esc(q.role[lang])}</span></div></figcaption>
+        <figcaption class="quote__author">${q.photo ? `<img class="avatar avatar--photo" src="${esc(q.photo)}" alt="${esc(nm)}" loading="lazy" />` : `<span class="avatar">${esc(initials)}</span>`}<div><strong>${esc(nm)}</strong><span>${esc(rl)}</span></div></figcaption>
       </figure>`;
     })
     .join("");
