@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Issa Altabbal — Brand Designer</title>
-  <meta name="description" content="Issa Altabbal — Brand designer helping businesses build clear, strategic and memorable brand identities." />
+  <title>Issa Altabbal — Brand Designer &amp; Strategic Creative Partner</title>
+  <meta name="description" content="Issa Altabbal — Brand designer and strategic creative partner. I help ambitious businesses build brands that reflect their real strength. Start with the problem before the solution." />
   <meta name="theme-color" content="#000000" />
   <meta property="og:title" content="Issa Altabbal — Brand Designer" />
   <meta property="og:description" content="Designing Brands, Creating Impact." />
@@ -37,7 +37,7 @@
         <a href="#about" class="nav__link" data-i18n="nav.about">About</a>
         <a href="#services" class="nav__link" data-i18n="nav.services">Services</a>
         <a href="#work" class="nav__link" data-i18n="nav.work">My Work</a>
-        <a href="#collaborations" class="nav__link" data-i18n="nav.collab">Collaborations</a>
+        <a href="#impact" class="nav__link" data-i18n="nav.impact">Impact</a>
         <a href="#process" class="nav__link" data-i18n="nav.process">Work Process</a>
         <a href="#products" class="nav__link" data-i18n="nav.products">Products</a>
         <span class="nav__indicator" id="navIndicator"></span>
@@ -65,7 +65,7 @@
       <a href="#about" data-i18n="nav.about">About</a>
       <a href="#services" data-i18n="nav.services">Services</a>
       <a href="#work" data-i18n="nav.work">My Work</a>
-      <a href="#collaborations" data-i18n="nav.collab">Collaborations</a>
+      <a href="#impact" data-i18n="nav.impact">Impact</a>
       <a href="#process" data-i18n="nav.process">Work Process</a>
       <a href="#products" data-i18n="nav.products">Products</a>
     </nav>
@@ -84,7 +84,7 @@
           <p class="hero__lead" data-anim="hero" data-i18n="hero.lead">I help businesses build clear strategic, and memorable brand identities through thoughtful design, visual systems, and brand direction.</p>
           <div class="hero__actions" data-anim="hero">
             <button class="btn btn--primary magnetic" data-open-contact="project"><span data-i18n="cta.start">Start Your Project</span> <i class="arr">↗</i></button>
-            <button class="btn btn--ghost magnetic" data-open-contact="consult"><span data-i18n="cta.book">Book A Consultation</span> <i class="arr">↗</i></button>
+            <button class="btn btn--ghost magnetic" data-open-contact="consult"><span data-i18n="cta.diagnose">Book A Diagnosis Session</span> <i class="arr">↗</i></button>
           </div>
         </div>
         <div class="hero__visual" id="heroVisual">
@@ -104,6 +104,20 @@
       <div class="marquee" id="clientsMarquee"><div class="marquee__track" id="clientsTrack"></div></div>
     </section>
 
+    <!-- PROBLEM -->
+    <section class="problem section section--grey" id="problem">
+      <div class="container">
+        <p class="eyebrow eyebrow--sm" data-reveal data-i18n="problem.eyebrow">THE REAL PROBLEM</p>
+        <h2 class="h-lg" data-reveal data-i18n-html="problem.title">Your business grew faster<br/>than your brand.</h2>
+        <p class="lead lead--dark problem__lead" data-reveal data-delay="1" data-i18n="problem.lead">Most strong businesses don’t have a design problem.</p>
+        <div class="problem__grid" id="problemGrid"></div>
+        <div class="problem__foot" data-reveal>
+          <p data-i18n="problem.foot">Recognise your business in one of these?</p>
+          <button class="btn btn--primary magnetic" data-open-contact="consult"><span data-i18n="cta.diagnose">Book A Diagnosis Session</span> <i class="arr">↗</i></button>
+        </div>
+      </div>
+    </section>
+    
     <!-- ABOUT -->
     <section class="about section" id="about">
       <div class="container">
@@ -113,7 +127,54 @@
           <p data-i18n="about.p2">I work with businesses, founders, and creative teams to build visual identities that communicate purpose, elevate perception, and support long-term growth.</p>
           <button class="link-more" data-open-about><span data-i18n="about.more">More About me</span> <i class="chev">›</i></button>
         </div>
+        <ol class="chain" id="chain"></ol>
 
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services section section--dark" id="services">
+      <div class="services__glow"></div>
+      <div class="container">
+        <p class="eyebrow" data-reveal data-i18n="services.eyebrow">Services</p>
+        <h2 class="h-xl" data-reveal data-i18n="services.title">What I Do</h2>
+        <div class="services__head">
+          <p class="lead" data-reveal data-delay="1" data-i18n="services.lead">I provide branding-focused creative services designed to help businesses communicate clearly, look professional, and stand out in competitive markets.</p>
+        </div>
+      </div>
+      <div class="container">
+        <div class="paths" id="pathsGrid"></div>
+        <div class="paths__row">
+          <p class="paths__more" data-reveal data-i18n="services.detail">What each project can include</p>
+          <div class="arrows">
+            <button class="arrow" data-scroll-prev="servicesTrack" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button class="arrow" data-scroll-next="servicesTrack" aria-label="Next"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="rail" id="servicesTrack"></div>
+    </section>
+
+    <!-- FEATURED WORK -->
+    <section class="work section" id="work">
+      <div class="container">
+        <p class="eyebrow" data-reveal data-i18n="work.eyebrow">Selected Work</p>
+        <h2 class="h-xl" data-reveal data-i18n="work.title">Featured Projects</h2>
+        <div class="work__head">
+          <p class="lead lead--dark" data-reveal data-delay="1" data-i18n="work.lead">I provide branding-focused creative services designed to help businesses communicate clearly, look professional, and stand out in competitive markets.</p>
+        </div>
+        <div class="filters" id="workFilters" data-reveal data-delay="2" role="tablist"></div>
+        <div class="work__grid" id="workGrid"></div>
+        <div class="work__foot" data-reveal>
+          <button class="btn btn--outline-dark magnetic" id="viewAllWork"><span data-i18n="work.viewAll">View All Work</span> <i class="arr">↗</i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPACT -->
+    <section class="impact section" id="impact">
+      <div class="container">
+        <p class="eyebrow eyebrow--sm" data-reveal data-i18n="impact.eyebrow">IMPACT &amp; TRUST</p>
         <div class="stats">
           <div class="stat" data-reveal data-delay="0"><div class="stat__num"><b>+</b><span data-count="8">0</span></div><p data-i18n-html="stats.years">Years of<br/>Experience</p></div>
           <div class="stat" data-reveal data-delay="1"><div class="stat__num"><b>+</b><span data-count="137">0</span></div><p data-i18n-html="stats.projects">Completed<br/>project</p></div>
@@ -139,39 +200,6 @@
             <h2 class="h-lg" data-reveal data-i18n-html="borders.title">Beyond<br/>Borders</h2>
             <p data-reveal data-delay="1" data-i18n="borders.p">From local businesses to regional collaborations, every project is built with the goal of creating stronger visual communication and more meaningful brand experiences.</p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SERVICES -->
-    <section class="services section section--dark" id="services">
-      <div class="services__glow"></div>
-      <div class="container">
-        <p class="eyebrow" data-reveal data-i18n="services.eyebrow">Services</p>
-        <h2 class="h-xl" data-reveal data-i18n="services.title">What I Do</h2>
-        <div class="services__head">
-          <p class="lead" data-reveal data-delay="1" data-i18n="services.lead">I provide branding-focused creative services designed to help businesses communicate clearly, look professional, and stand out in competitive markets.</p>
-          <div class="arrows" data-reveal data-delay="2">
-            <button class="arrow" data-scroll-prev="servicesTrack" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
-            <button class="arrow" data-scroll-next="servicesTrack" aria-label="Next"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
-          </div>
-        </div>
-      </div>
-      <div class="rail" id="servicesTrack"></div>
-    </section>
-
-    <!-- FEATURED WORK -->
-    <section class="work section" id="work">
-      <div class="container">
-        <p class="eyebrow" data-reveal data-i18n="work.eyebrow">Selected Work</p>
-        <h2 class="h-xl" data-reveal data-i18n="work.title">Featured Projects</h2>
-        <div class="work__head">
-          <p class="lead lead--dark" data-reveal data-delay="1" data-i18n="work.lead">I provide branding-focused creative services designed to help businesses communicate clearly, look professional, and stand out in competitive markets.</p>
-        </div>
-        <div class="filters" id="workFilters" data-reveal data-delay="2" role="tablist"></div>
-        <div class="work__grid" id="workGrid"></div>
-        <div class="work__foot" data-reveal>
-          <button class="btn btn--outline-dark magnetic" id="viewAllWork"><span data-i18n="work.viewAll">View All Work</span> <i class="arr">↗</i></button>
         </div>
       </div>
     </section>
@@ -258,6 +286,18 @@
       </div>
     </section>
 
+    <!-- FIT -->
+    <section class="fit section section--dark" id="fit">
+      <div class="container">
+        <p class="eyebrow eyebrow--sm" data-reveal data-i18n="fit.eyebrow">BEFORE WE TALK</p>
+        <h2 class="h-lg" data-reveal data-i18n="fit.title">Are we a good fit?</h2>
+        <div class="fit__grid">
+          <div class="fit__col fit__col--yes" data-reveal data-delay="1"><h3 data-i18n="fit.yesTitle">We’re a great fit if you…</h3><ul id="fitYes"></ul></div>
+          <div class="fit__col fit__col--no" data-reveal data-delay="2"><h3 data-i18n="fit.noTitle">We’re probably not a fit if you…</h3><ul id="fitNo"></ul></div>
+        </div>
+      </div>
+    </section>
+    
     <!-- PRODUCTS -->
     <section class="products section" id="products">
       <div class="container">
@@ -296,7 +336,7 @@
         <a href="#about" data-i18n="nav.about">About</a>
         <a href="#services" data-i18n="nav.services">Services</a>
         <a href="#work" data-i18n="nav.work">My Work</a>
-        <a href="#collaborations" data-i18n="nav.collab">Collaborations</a>
+        <a href="#impact" data-i18n="nav.impact">Impact</a>
         <a href="#process" data-i18n="nav.process">Work Process</a>
         <a href="#products" data-i18n="nav.products">Products</a>
       </nav>
@@ -343,7 +383,7 @@
           <label class="field"><span data-i18n="form.budget">Estimated budget</span>
             <select name="budget">
               <option value="" data-i18n="form.choose">Select…</option>
-              <option>&lt; $1,000</option><option>$1,000 – $3,000</option><option>$3,000 – $7,000</option><option>$7,000+</option>
+              <option data-i18n="form.b1">&lt; $1,500</option><option data-i18n="form.b2">$1,500 – $3,000</option><option data-i18n="form.b3">$3,000 – $6,000</option><option data-i18n="form.b4">$6,000+</option>
             </select>
           </label>
           <label class="field"><span data-i18n="form.timeline">Timeline</span>
@@ -382,6 +422,7 @@
         <h3 id="pmTitle"></h3>
         <p class="pm__client" id="pmClient"></p>
         <p id="pmDesc"></p>
+        <dl class="pm__case" id="pmCase"></dl>
         <div class="pm__nav">
           <button class="arrow arrow--dark" id="pmPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
           <span id="pmCount"></span>
