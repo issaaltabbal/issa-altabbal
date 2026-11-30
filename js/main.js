@@ -14,7 +14,7 @@ const CONFIG = {
   whatsapp: "",           // international format, digits only, e.g. "9627XXXXXXXX"
   socials: {
     instagram: "",        // full URLs — empty ones are hidden
-    behance: "",
+    behance: "https://www.behance.net/issaaltabbal",
     linkedin: "",
     whatsapp: "",         // auto-filled from CONFIG.whatsapp if empty
   },
@@ -139,21 +139,64 @@ fit: {
         long: "جلسات عملية تمنح المؤسسين والفرق وضوحاً — سواء احتجت رأياً ثانياً في علامتك أو أردت أن يفكر فريقك استراتيجياً في التصميم.",
         list: ["استشارة فردية", "فحص صحة العلامة", "ورش عمل للفرق", "إرشاد فرق التصميم", "جلسات استراتيجية", "خطة عمل"] } },
   ],
-  // cat: identity | rebrand | packaging | campaign
-  // Optional case-study fields inside en/ar: problem, decision, result — shown in the project window when filled.
-  projects: [
-    { img: "f1", cat: "campaign", tags: ["Visual Identity"], en: { t: "Switch | Brand Identity & Campaign", c: "IWINGS X Issa" }, ar: { t: "Switch | هوية بصرية وحملة", c: "IWINGS X Issa" } },
-    { img: "f2", cat: "identity", tags: ["Visual Identity"], en: { t: "Future Wave | Visual Identity", c: "IWINGS X Issa" }, ar: { t: "Future Wave | هوية بصرية", c: "IWINGS X Issa" } },
-    { img: "f3", cat: "identity", tags: ["UAE"], en: { t: "Brand Guidelines System", c: "IWINGS X Issa" }, ar: { t: "نظام دليل الهوية", c: "IWINGS X Issa" } },
-    { img: "f4", cat: "campaign", tags: ["Campaign"], en: { t: "Skills Lab | Identity & Campaign", c: "IWINGS X Issa" }, ar: { t: "Skills Lab | هوية وحملة", c: "IWINGS X Issa" } },
-    { img: "f5", cat: "packaging", tags: ["Rebrand"], en: { t: "Itizan | Brand Identity & Merchandise", c: "IWINGS X Issa" }, ar: { t: "إتزان | هوية بصرية ومنتجات", c: "IWINGS X Issa" } },
-    { img: "f6", cat: "rebrand", tags: ["Personal Brand"], en: { t: "Issa Altabbal | Personal Brand Mark", c: "Issa Altabbal" }, ar: { t: "عيسى الطبال | العلامة الشخصية", c: "Issa Altabbal" } },
-    { img: "f7", cat: "rebrand", tags: ["Rebrand"], en: { t: "Q2 Gym | Rebrand", c: "IWINGS X Issa" }, ar: { t: "Q2 Gym | إعادة بناء العلامة", c: "IWINGS X Issa" } },
-    { img: "f8", cat: "identity", tags: ["Visual Identity"], en: { t: "Vision Tech Team | Visual Identity", c: "IWINGS X Issa" }, ar: { t: "Vision Tech Team | هوية بصرية", c: "IWINGS X Issa" } },
-    { img: "c3", cat: "packaging", tags: ["UAE"], en: { t: "Marchi Roma | Luxury Identity & Stationery", c: "IWINGS X Issa" }, ar: { t: "Marchi Roma | هوية فاخرة ومطبوعات", c: "IWINGS X Issa" } },
-  ],
-  featured: [0, 1, 2, 3, 4, 5, 6, 7],
-  collab: [0, 1, 8, 2, 4, 6],
+// Projects — taken from the Behance portfolio (https://www.behance.net/issaaltabbal).
+// cat: identity | rebrand | logos | type
+// img = local file in assets/work/ (without .jpg) OR src = full image URL. behance = project link.
+// Optional case-study fields inside en/ar: problem, decision, result — shown in the project window when filled.
+projects: [
+  { src: "https://mir-s3-cdn-cf.behance.net/projects/808/3f4c7c256259211.Y3JvcCwyNzEwLDIxMjAsNzMxLDEyMA.png", cat: "rebrand", tags: ["Identity Refresh"], behance: "https://www.behance.net/gallery/256259211/LNET-Brand-Identity-Refresh",
+    en: { t: "LNET | Brand Identity Refresh", c: "LNET", d: "A visual identity refresh for LNET: keeping the recognition the brand already had, refining the logo geometry, and building a more consistent, scalable system for digital and physical use." },
+    ar: { t: "LNET | تحديث الهوية البصرية", c: "LNET", d: "تحديث للهوية البصرية لشركة LNET: الحفاظ على ما بنته العلامة من تعرّف لدى جمهورها، مع ضبط هندسة الشعار وبناء نظام بصري أكثر اتساقاً وقابلية للتوسع في التطبيقات الرقمية والمطبوعة." } },
+  { src: "https://mir-s3-cdn-cf.behance.net/projects/808/8c9e42244741001.Y3JvcCwyNzExLDIxMjEsNjUxLDEyMA.png", cat: "identity", tags: ["Visual Identity"], behance: "https://www.behance.net/gallery/244741001/Wedding-Photography-Brand-Identity-Hanan-Esbaga",
+    en: { t: "Hanan Esbaga | Wedding Photography Identity", c: "Hanan Esbaga", d: "Identity for a wedding photography brand built on love as timeless visual storytelling. A custom Arabic logotype for “Hanan”, a symbol of two hummingbirds with a lily for purity and union, and a Moroccan-Islamic frame for cultural depth." },
+    ar: { t: "Hanan Esbaga | هوية تصوير أعراس", c: "Hanan Esbaga", d: "هوية لعلامة تصوير أعراس تقوم على فكرة الحب كقصة بصرية خالدة: شعار كتابي عربي مخصص لاسم «حنان»، ورمز يجمع طائرَي طنّان وزهرة زنبق تعبيراً عن النقاء والارتباط، وإطار مغربي إسلامي يضيف عمقاً ثقافياً." } },
+  { img: "f7", cat: "identity", tags: ["Visual Identity"], behance: "https://www.behance.net/gallery/242917067/Branding-Visual-Identity-O2-Gym",
+    en: { t: "O2 Gym | Branding & Visual Identity", c: "IWINGS X Issa", d: "A complete identity system for a fitness brand built around oxygen, energy and renewal: a structured visual language designed to work consistently in the gym and online, and to last beyond short-term trends." },
+    ar: { t: "O2 Gym | العلامة والهوية البصرية", c: "IWINGS X Issa", d: "نظام هوية متكامل لعلامة لياقة بدنية مبنية على فكرة الأكسجين والطاقة والتجدد: لغة بصرية منظمة تعمل باتساق في المكان وعلى المنصات الرقمية، ولا ترتبط بموضة عابرة." } },
+  { src: "https://mir-s3-cdn-cf.behance.net/projects/808/ef3e3f225413355.Y3JvcCwxMDA3LDc4OCwwLDA.png", cat: "rebrand", tags: ["Rebrand"], behance: "https://www.behance.net/gallery/225413355/Falso-Rebrand-Brand-Guidelines",
+    en: { t: "Falso | Rebrand & Brand Guidelines", c: "Falso", d: "Rebrand and brand guidelines for Falso, a Libyan digital research platform that monitors the quality of journalistic content, tracks hate speech and incitement, and fights misinformation. It began in 2019 as an initiative of the Libyan Center for Freedom of the Press." },
+    ar: { t: "فالصو | إعادة بناء العلامة ودليل الهوية", c: "Falso", d: "إعادة بناء العلامة ودليل الهوية لمنصة «فالصو»، منصة بحثية رقمية ليبية ترصد جودة المحتوى الصحفي وخطاب الكراهية والتحريض، وتكافح الشائعات والمعلومات المضللة. بدأت عام 2019 كمبادرة من المركز الليبي لحرية الصحافة." } },
+  { img: "c3", cat: "identity", tags: ["UAE"], behance: "https://www.behance.net/gallery/178020671/MarchiRoma-Brand-Identity",
+    en: { t: "Marchi Roma | Luxury Identity & Stationery", c: "IWINGS X Issa", d: "A luxury identity for the Marchi Roma store that combines classic and modern elements: refined lettering in a gold tone and a palette led by elegant violet." },
+    ar: { t: "Marchi Roma | هوية فاخرة ومطبوعات", c: "IWINGS X Issa", d: "هوية فاخرة لمتجر Marchi Roma تجمع بين العناصر الكلاسيكية والحديثة: حروف أنيقة بلون ذهبي، ولوحة ألوان يقودها البنفسجي." } },
+  { src: "https://mir-s3-cdn-cf.behance.net/projects/808/f8b2bc219669035.Y3JvcCwyMTUyLDE2ODMsNTMsNTcw.png", cat: "identity", tags: ["Visual Identity"], behance: "https://www.behance.net/gallery/219669035/Chline-glasses-brand-identity",
+    en: { t: "Chéline | Eyewear Brand Identity", c: "Chéline", d: "Brand identity for Chéline, a glasses brand. See the full identity on Behance." },
+    ar: { t: "Chéline | هوية علامة نظارات", c: "Chéline", d: "هوية بصرية لعلامة النظارات Chéline. شاهد الهوية كاملة على بيهانس." } },
+  { img: "f5", cat: "identity", tags: ["Visual Identity"], behance: "https://www.behance.net/gallery/205611459/Itizan-Brand-Identity",
+    en: { t: "Itizan | Brand Identity & Merchandise", c: "IWINGS X Issa", d: "Brand identity for Itizan, applied across merchandise. See the full identity on Behance." },
+    ar: { t: "إتزان | هوية بصرية ومنتجات", c: "IWINGS X Issa", d: "هوية بصرية لعلامة إتزان وتطبيقاتها على المنتجات. شاهد الهوية كاملة على بيهانس." } },
+  { img: "f1", cat: "rebrand", tags: ["Rebrand"], behance: "https://www.behance.net/gallery/202477987/Rebranding-for-Switch",
+    en: { t: "Switch | Rebrand & Campaign", c: "IWINGS X Issa", d: "A rebranding project for Switch, with its campaign visuals. See the full project on Behance." },
+    ar: { t: "Switch | إعادة بناء العلامة وحملة", c: "IWINGS X Issa", d: "مشروع إعادة بناء علامة Switch مع تصاميم حملتها. شاهد المشروع كاملاً على بيهانس." } },
+  { img: "f2", cat: "identity", tags: ["Visual Identity"], behance: "https://www.behance.net/gallery/226579325/Future-wave-Brand-Identity",
+    en: { t: "Future Wave | Brand Identity", c: "IWINGS X Issa", d: "Brand identity for Future Wave. See the full identity on Behance." },
+    ar: { t: "Future Wave | هوية بصرية", c: "IWINGS X Issa", d: "هوية بصرية لـ Future Wave. شاهد الهوية كاملة على بيهانس." } },
+  { img: "f4", cat: "identity", tags: ["Visual Identity"], behance: "https://www.behance.net/gallery/219584867/Skills-Lab-Brand-Identity",
+    en: { t: "Skills Lab | Brand Identity", c: "IWINGS X Issa", d: "Brand identity for Skills Lab. See the full identity on Behance." },
+    ar: { t: "Skills Lab | هوية بصرية", c: "IWINGS X Issa", d: "هوية بصرية لـ Skills Lab. شاهد الهوية كاملة على بيهانس." } },
+  { img: "f8", cat: "identity", tags: ["Visual Identity"], behance: "https://www.behance.net/gallery/178042879/Visual-Identity-Design-for-Vision-team",
+    en: { t: "Vision Team | Visual Identity", c: "IWINGS X Issa", d: "A simple linear identity for Vision Team: an orange wordmark for energy, supported by black and grey for a professional tone, with clean sans-serif type." },
+    ar: { t: "Vision Team | هوية بصرية", c: "IWINGS X Issa", d: "هوية خطية بسيطة لفريق Vision: شعار كتابي باللون البرتقالي يعبّر عن الحماس والطاقة، يدعمه الأسود والرمادي لنبرة مهنية، مع خطوط بسيطة بلا زوائد." } },
+  { img: "f6", cat: "identity", tags: ["Personal Brand"], behance: "https://www.behance.net/gallery/215155011/personal-branding",
+    en: { t: "Issa Altabbal | Personal Brand", c: "Issa Altabbal", d: "The identity of my own personal brand. See the full project on Behance." },
+    ar: { t: "عيسى الطبال | العلامة الشخصية", c: "Issa Altabbal", d: "هوية علامتي الشخصية. شاهد المشروع كاملاً على بيهانس." } },
+  { img: "f3", cat: "identity", tags: ["UAE"],
+    en: { t: "Brand Guidelines System", c: "IWINGS X Issa" }, ar: { t: "نظام دليل الهوية", c: "IWINGS X Issa" } },
+  { src: "https://mir-s3-cdn-cf.behance.net/projects/808/f413e6215584829.Y3JvcCw4MDgsNjMyLDAsMA.png", cat: "logos", tags: ["Logo Design"], behance: "https://www.behance.net/gallery/215584829/Libyan-Logofolio-2024",
+    en: { t: "Libyan Logofolio 2024", c: "Collective project", d: "An annual collective project, published on Behance, that showcases logo designs by Libyan designers to highlight local talent and encourage collaboration in the design community." },
+    ar: { t: "معرض الشعارات الليبي 2024", c: "مشروع جماعي", d: "مشروع جماعي سنوي يُنشر على بيهانس، يعرض شعارات صممها مصممون ليبيون، بهدف إبراز المواهب الليبية وتعزيز التعاون وتبادل الخبرات بين المصممين." } },
+  { src: "https://mir-s3-cdn-cf.behance.net/projects/808/787976187780011.Y3JvcCw4MDgsNjMyLDAsMA.png", cat: "logos", tags: ["Logo Design"], behance: "https://www.behance.net/gallery/187780011/Libyan-Logofolio-2023",
+    en: { t: "Libyan Logofolio 2023", c: "Collective project", d: "The 2023 edition of the annual collection of logo designs by Libyan designers." },
+    ar: { t: "معرض الشعارات الليبي 2023", c: "مشروع جماعي", d: "نسخة 2023 من التجميعة السنوية لشعارات صممها مصممون ليبيون." } },
+  { src: "https://mir-s3-cdn-cf.behance.net/projects/808/17ad02110458329.Y3JvcCw4MDgsNjMyLDAsMA.png", cat: "logos", tags: ["Logo Design"], behance: "https://www.behance.net/gallery/110458329/Libyan-Logofolio-2020",
+    en: { t: "Libyan Logofolio 2020", c: "Collective project", d: "The 2020 edition of the annual collection of logo designs by Libyan designers." },
+    ar: { t: "معرض الشعارات الليبي 2020", c: "مشروع جماعي", d: "نسخة 2020 من التجميعة السنوية لشعارات صممها مصممون ليبيون." } },
+  { src: "https://mir-s3-cdn-cf.behance.net/projects/808/fcb88494922581.5e8b275c1d0d0.png", cat: "type", tags: ["Typography"], behance: "https://www.behance.net/gallery/94922581/_",
+    en: { t: "Hurriya | Arabic Typography Experiment", c: "Personal experiment", d: "An Arabic typography experiment on the word «حرية» (freedom)." },
+    ar: { t: "حرية | تجربة تايبوغرافي عربي", c: "تجربة شخصية", d: "تجربة في التايبوغرافي العربي على كلمة «حرية»." } },
+],
+featured: [0, 1, 2, 3, 4, 5, 6, 7],
+collab: [7, 8, 4, 12, 6, 2],
   process: [
     { en: ["Discovery", "Understanding the brand, goals, audience, and business direction before starting the creative process."], ar: ["الاستكشاف", "فهم العلامة والأهداف والجمهور واتجاه العمل قبل بدء العملية الإبداعية."] },
     { en: ["Strategy", "Defining positioning, visual direction, and the strategic foundation behind the identity."], ar: ["الاستراتيجية", "تحديد التموضع والاتجاه البصري والأساس الاستراتيجي للهوية."] },
@@ -228,7 +271,8 @@ const I18N = {
     "work.eyebrow": "Selected Work", "work.title": "Featured Projects",
     "work.lead": "Each project here started with a problem, not a logo. Open any project to see the thinking behind it.",
     "work.viewAll": "View All Work",
-    "filter.all": "All", "filter.identity": "Visual Identity", "filter.rebrand": "Rebrand", "filter.packaging": "Packaging", "filter.campaign": "Campaign",
+    "filter.all": "All", "filter.identity": "Visual Identity", "filter.rebrand": "Rebrand & Refresh", "filter.logos": "Logo Design", "filter.type": "Typography", "filter.packaging": "Packaging", "filter.campaign": "Campaign",
+    "pm.behance": "View on Behance", "work.behance": "Full portfolio on Behance",
     "collab.eyebrow": "Selected Collaboration", "collab.title": "Creative<br/>Partnerships",
     "collab.lead": "Selected projects delivered with agencies and creative teams across the region.",
     "collab.s1": "Creative<br/>Collaboration", "collab.s2": "Collaboration<br/>project", "collab.s3": "Industries<br/>Served", "collab.more": "View more Projects",
@@ -297,7 +341,8 @@ const I18N = {
     "work.eyebrow": "أعمال مختارة", "work.title": "مشاريع مميزة",
     "work.lead": "كل مشروع هنا بدأ بمشكلة، لا بشعار. افتح أي مشروع لترى التفكير الذي يقف خلفه.",
     "work.viewAll": "عرض كل الأعمال",
-    "filter.all": "الكل", "filter.identity": "هوية بصرية", "filter.rebrand": "إعادة بناء", "filter.packaging": "تغليف", "filter.campaign": "حملات",
+    "filter.all": "الكل", "filter.identity": "هوية بصرية", "filter.rebrand": "إعادة بناء وتحديث", "filter.logos": "تصميم شعارات", "filter.type": "تايبوغرافي", "filter.packaging": "تغليف", "filter.campaign": "حملات",
+    "pm.behance": "شاهد المشروع على بيهانس", "work.behance": "كل الأعمال على بيهانس",
     "collab.eyebrow": "شراكات مختارة", "collab.title": "شراكات<br/>إبداعية",
     "collab.lead": "مشاريع مختارة أنجزتها بالتعاون مع وكالات وفرق إبداعية في المنطقة.",
     "collab.s1": "شراكة<br/>إبداعية", "collab.s2": "مشروع<br/>مشترك", "collab.s3": "قطاعات<br/>مختلفة", "collab.more": "مشاريع أكثر",
@@ -586,10 +631,12 @@ function renderServices() {
     .join("");
 }
 
+const projectImg = (p) => p.src || `assets/work/${p.img}.jpg`;
+
 function projectCard(p, idx, dark = false, delay = 0) {
   const c = p[lang];
   return `<article class="card${dark ? " card--dark" : ""}" data-project="${idx}" data-cat="${p.cat}" data-reveal data-delay="${delay}" data-cursor="view" tabindex="0" role="button" aria-label="${esc(c.t)}">
-    <div class="card__media"><img src="assets/work/${p.img}.jpg" alt="${esc(c.t)}" loading="lazy" /></div>
+    <div class="card__media"><img src="${projectImg(p)}" alt="${esc(c.t)}" loading="lazy" /></div>
     <div class="card__body">
       <h3>${esc(c.t).replace(" | ", " | <br/>")}</h3>
       <div class="card__meta"><span>${esc(c.c)}</span><span class="tag">${esc(p.tags[0])}</span></div>
@@ -599,7 +646,7 @@ function projectCard(p, idx, dark = false, delay = 0) {
 
 let currentFilter = "all";
 function renderWork() {
-  const cats = ["all", "identity", "rebrand", "packaging", "campaign"];
+  const cats = ["all", "identity", "rebrand", "logos", "type"];
   $("#workFilters").innerHTML = cats
     .map((c) => {
       const n = c === "all" ? DATA.projects.length : DATA.projects.filter((p) => p.cat === c).length;
@@ -1039,7 +1086,7 @@ function showProject(i, animate = true) {
   const p = list[pmIndex], c = p[lang];
   const img = $("#pmImg");
   const swap = () => {
-    img.src = `assets/work/${p.img}.jpg`;
+    img.src = projectImg(p);
     img.alt = c.t;
     img.classList.remove("is-swapping");
   };
@@ -1048,7 +1095,9 @@ function showProject(i, animate = true) {
   $("#pmClient").textContent = c.c;
   $("#pmTags").innerHTML = [t("filter." + p.cat), ...p.tags].map((x) => `<span class="tag">${esc(x)}</span>`).join("");
   const svc = DATA.services.find((s) => s.id === p.cat) || DATA.services[1];
-  $("#pmDesc").textContent = svc[lang].long;
+  $("#pmDesc").textContent = c.d || svc[lang].long;
+  const bl = $("#pmBehance");
+  if (p.behance) { bl.href = p.behance; bl.hidden = false; } else bl.hidden = true;
   $("#pmCase").innerHTML = ["problem", "decision", "result"]
     .filter((k) => c[k])
     .map((k) => `<dt>${t("case." + k)}</dt><dd>${esc(c[k])}</dd>`)
