@@ -33,13 +33,12 @@
     <div class="container header__inner">
       <a href="#home" class="header__logo" aria-label="Issa Altabbal — Home"><img src="assets/img/logo.png" alt="Issa Altabbal" /></a>
       <nav class="nav" id="nav" aria-label="Main">
-        <a href="#home" class="nav__link is-active" data-i18n="nav.home">Home</a>
-        <a href="#about" class="nav__link" data-i18n="nav.about">About</a>
-        <a href="#services" class="nav__link" data-i18n="nav.services">Services</a>
-        <a href="#work" class="nav__link" data-i18n="nav.work">My Work</a>
-        <a href="#impact" class="nav__link" data-i18n="nav.impact">Impact</a>
-        <a href="#process" class="nav__link" data-i18n="nav.process">Work Process</a>
-        <a href="#products" class="nav__link" data-i18n="nav.products">Products</a>
+<a href="#home" class="nav__link is-active" data-i18n="nav.home">Home</a>
+<a href="#work" class="nav__link" data-i18n="nav.work">My Work</a>
+<a href="#services" class="nav__link" data-i18n="nav.services">Services</a>
+<a href="#process" class="nav__link" data-i18n="nav.process">Method</a>
+<a href="#about" class="nav__link" data-i18n="nav.about">About</a>
+<a href="#contact" class="nav__link" data-i18n="nav.contact">Contact</a>
         <span class="nav__indicator" id="navIndicator"></span>
       </nav>
       <div class="header__right">
@@ -62,29 +61,28 @@
   <div class="mobile-menu" id="mobileMenu">
     <nav class="mobile-menu__nav">
       <a href="#home" data-i18n="nav.home">Home</a>
-      <a href="#about" data-i18n="nav.about">About</a>
-      <a href="#services" data-i18n="nav.services">Services</a>
       <a href="#work" data-i18n="nav.work">My Work</a>
-      <a href="#impact" data-i18n="nav.impact">Impact</a>
-      <a href="#process" data-i18n="nav.process">Work Process</a>
-      <a href="#products" data-i18n="nav.products">Products</a>
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#process" data-i18n="nav.process">Method</a>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
-    <button class="btn btn--primary" data-open-contact="project"><span data-i18n="cta.start">Start Your Project</span> <i class="arr">↗</i></button>
+    <button class="btn btn--primary" data-open-contact="consult"><span data-i18n="cta.diagnose">Book A Diagnosis Session</span> <i class="arr">↗</i></button>
   </div>
 
   <main>
-    <!-- HERO -->
+    <!-- 1. HERO -->
     <section class="hero" id="home">
       <div class="hero__glow" id="heroGlow"></div>
       <div class="hero__grain"></div>
       <div class="container hero__inner">
         <div class="hero__content">
           <p class="hero__eyebrow" data-anim="hero"><span data-i18n="hero.name">ISSA&nbsp; ALTABBAL</span></p>
-          <h1 class="hero__title" data-split data-i18n-html="hero.title">Designing Brands,<br/>Creating Impact.</h1>
-          <p class="hero__lead" data-anim="hero" data-i18n="hero.lead">I help businesses build clear strategic, and memorable brand identities through thoughtful design, visual systems, and brand direction.</p>
+          <h1 class="hero__title" data-split data-i18n-html="hero.title">Your business grew.<br/>Did your brand?</h1>
+          <p class="hero__lead" data-anim="hero" data-i18n="hero.lead">I help ambitious businesses build brands that reflect their real strength.</p>
           <div class="hero__actions" data-anim="hero">
-            <button class="btn btn--primary magnetic" data-open-contact="project"><span data-i18n="cta.start">Start Your Project</span> <i class="arr">↗</i></button>
-            <button class="btn btn--ghost magnetic" data-open-contact="consult"><span data-i18n="cta.diagnose">Book A Diagnosis Session</span> <i class="arr">↗</i></button>
+            <button class="btn btn--primary" data-open-contact="consult"><span data-i18n="cta.diagnose">Book A Diagnosis Session</span> <i class="arr">↗</i></button>
+            <a class="btn btn--ghost" href="#work"><span data-i18n="cta.seeWork">See the work</span> <i class="arr">↗</i></a>
           </div>
         </div>
         <div class="hero__visual" id="heroVisual">
@@ -93,10 +91,9 @@
         </div>
         <div class="hero__bottom">
           <span class="status" data-anim="hero"><i class="status__dot"></i><span data-i18n="hero.available">Available For Work</span></span>
-          <span class="hero__role" data-anim="hero" data-i18n="hero.role">Brand Designer</span>
+          <span class="hero__role" data-anim="hero" data-i18n="hero.role">Branding Specialist</span>
         </div>
       </div>
-      <a href="#about" class="scroll-cue" aria-label="Scroll down"><span></span></a>
     </section>
 
     <!-- CLIENT LOGOS -->
@@ -104,78 +101,11 @@
       <div class="marquee" id="clientsMarquee"><div class="marquee__track" id="clientsTrack"></div></div>
     </section>
 
-    <!-- PROBLEM -->
-    <section class="problem section section--grey" id="problem">
-      <div class="container">
-        <p class="eyebrow eyebrow--sm" data-reveal data-i18n="problem.eyebrow">THE REAL PROBLEM</p>
-        <h2 class="h-lg" data-reveal data-i18n-html="problem.title">Your business grew faster<br/>than your brand.</h2>
-        <p class="lead lead--dark problem__lead" data-reveal data-delay="1" data-i18n="problem.lead">Most strong businesses don’t have a design problem.</p>
-        <div class="problem__grid" id="problemGrid"></div>
-        <div class="problem__foot" data-reveal>
-          <p data-i18n="problem.foot">Recognise your business in one of these?</p>
-          <button class="btn btn--primary magnetic" data-open-contact="consult"><span data-i18n="cta.diagnose">Book A Diagnosis Session</span> <i class="arr">↗</i></button>
-        </div>
-      </div>
-    </section>
-    
-    <!-- ABOUT -->
-    <section class="about section" id="about">
-      <div class="container">
-        <h2 class="h-xl" data-reveal data-i18n="about.title">More Than Visuals</h2>
-        <div class="about__text" data-reveal data-delay="1">
-          <p data-i18n="about.p1">A strong brand is more than aesthetics. It is clarity, positioning, consistency, and the ability to create recognition and trust.</p>
-          <p data-i18n="about.p2">I work with businesses, founders, and creative teams to build visual identities that communicate purpose, elevate perception, and support long-term growth.</p>
-          <button class="link-more" data-open-about><span data-i18n="about.more">More About me</span> <i class="chev">›</i></button>
-        </div>
-        <ol class="chain" id="chain"></ol>
-
-      </div>
-    </section>
-
-    <!-- SERVICES -->
-    <section class="services section section--dark" id="services">
-      <div class="services__glow"></div>
-      <div class="container">
-        <p class="eyebrow" data-reveal data-i18n="services.eyebrow">Services</p>
-        <h2 class="h-xl" data-reveal data-i18n="services.title">What I Do</h2>
-        <div class="services__head">
-          <p class="lead" data-reveal data-delay="1" data-i18n="services.lead">I provide branding-focused creative services designed to help businesses communicate clearly, look professional, and stand out in competitive markets.</p>
-        </div>
-      </div>
-      <div class="container">
-        <div class="paths" id="pathsGrid"></div>
-        <div class="paths__row">
-          <p class="paths__more" data-reveal data-i18n="services.detail">What each project can include</p>
-          <div class="arrows">
-            <button class="arrow" data-scroll-prev="servicesTrack" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
-            <button class="arrow" data-scroll-next="servicesTrack" aria-label="Next"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
-          </div>
-        </div>
-      </div>
-      <div class="rail" id="servicesTrack"></div>
-    </section>
-
-    <!-- FEATURED WORK -->
-    <section class="work section" id="work">
-      <div class="container">
-        <p class="eyebrow" data-reveal data-i18n="work.eyebrow">Selected Work</p>
-        <h2 class="h-xl" data-reveal data-i18n="work.title">Featured Projects</h2>
-        <div class="work__head">
-          <p class="lead lead--dark" data-reveal data-delay="1" data-i18n="work.lead">I provide branding-focused creative services designed to help businesses communicate clearly, look professional, and stand out in competitive markets.</p>
-        </div>
-        <div class="filters" id="workFilters" data-reveal data-delay="2" role="tablist"></div>
-        <div class="work__grid" id="workGrid"></div>
-        <div class="work__foot" data-reveal>
-          <button class="btn btn--outline-dark magnetic" id="viewAllWork"><span data-i18n="work.viewAll">View All Work</span> <i class="arr">↗</i></button>
-          <a class="btn btn--primary" href="https://www.behance.net/issaaltabbal" target="_blank" rel="noopener"><span data-i18n="work.behance">Full portfolio on Behance</span> <i class="arr">↗</i></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- IMPACT -->
+    <!-- 2. IMPACT & TRUST (proof first; not in the menu) -->
     <section class="impact section" id="impact">
       <div class="container">
         <p class="eyebrow eyebrow--sm" data-reveal data-i18n="impact.eyebrow">IMPACT &amp; TRUST</p>
+        <h2 class="h-lg impact__title" data-reveal data-i18n="impact.title">Nine years of building brands, across four countries.</h2>
         <div class="stats">
           <div class="stat" data-reveal data-delay="0"><div class="stat__num"><b>+</b><span data-count="9">0</span></div><p data-i18n-html="stats.years">Years of<br/>Experience</p></div>
           <div class="stat" data-reveal data-delay="1"><div class="stat__num"><b>+</b><span data-count="137">0</span></div><p data-i18n-html="stats.projects">Completed<br/>project</p></div>
@@ -199,19 +129,19 @@
           </div>
           <div class="borders__text">
             <h2 class="h-lg" data-reveal data-i18n-html="borders.title">Beyond<br/>Borders</h2>
-            <p data-reveal data-delay="1" data-i18n="borders.p">From local businesses to regional collaborations, every project is built with the goal of creating stronger visual communication and more meaningful brand experiences.</p>
+            <p data-reveal data-delay="1" data-i18n="borders.p">From Libya to the Gulf, Europe and North America.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- COLLABORATIONS -->
+    <!-- PARTNERS (part of impact & trust) -->
     <section class="collab section section--dark" id="collaborations">
       <div class="container collab__top">
         <div class="collab__intro">
           <p class="eyebrow" data-reveal data-i18n="collab.eyebrow">Selected Collaboration</p>
           <h2 class="h-xl" data-reveal data-i18n-html="collab.title">Creative<br/>Partnerships</h2>
-          <p class="lead" data-reveal data-delay="1" data-i18n="collab.lead">Selected collaborations with agencies, and creative teams focused on building stronger visual identities and strategic brand experiences.</p>
+          <p class="lead" data-reveal data-delay="1" data-i18n="collab.lead">Selected projects delivered with agencies and creative teams across the region.</p>
           <div class="mini-stats" data-reveal data-delay="2">
             <div><strong>+<span data-count="6">0</span></strong><span data-i18n-html="collab.s1">Creative<br/>Collaboration</span></div>
             <div><strong>+<span data-count="28">0</span></strong><span data-i18n-html="collab.s2">Collaboration<br/>project</span></div>
@@ -220,22 +150,68 @@
         </div>
         <div class="partners" id="partners"></div>
       </div>
-      <div class="rail rail--work" id="collabTrack"></div>
-      <div class="container collab__foot">
-        <button class="btn btn--ghost magnetic" id="viewMoreProjects"><span data-i18n="collab.more">View more Projects</span> <i class="arr">↗</i></button>
-        <div class="arrows">
-          <button class="arrow" data-scroll-prev="collabTrack" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
-          <button class="arrow" data-scroll-next="collabTrack" aria-label="Next"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+    </section>
+
+    <!-- 3. WORK -->
+    <section class="work section" id="work">
+      <div class="container">
+        <p class="eyebrow" data-reveal data-i18n="work.eyebrow">Selected Work</p>
+        <h2 class="h-xl" data-reveal data-i18n="work.title">Work that started with a question, not a logo.</h2>
+        <div class="work__head">
+          <p class="lead lead--dark" data-reveal data-delay="1" data-i18n="work.lead">A selection from my Behance portfolio.</p>
+        </div>
+        <div class="filters" id="workFilters" data-reveal data-delay="2" role="tablist"></div>
+        <div class="work__grid" id="workGrid"></div>
+        <div class="work__foot" data-reveal>
+          <button class="btn btn--outline-dark" id="viewAllWork"><span data-i18n="work.viewAll">View All Work</span> <i class="arr">↗</i></button>
+          <a class="btn btn--primary" href="https://www.behance.net/issaaltabbal" target="_blank" rel="noopener"><span data-i18n="work.behance">Full portfolio on Behance</span> <i class="arr">↗</i></a>
         </div>
       </div>
     </section>
 
-    <!-- PROCESS -->
+    <!-- 4. PROBLEM -->
+    <section class="problem section section--grey" id="problem">
+      <div class="container">
+        <p class="eyebrow eyebrow--sm" data-reveal data-i18n="problem.eyebrow">THE REAL PROBLEM</p>
+        <h2 class="h-lg" data-reveal data-i18n-html="problem.title">Sound familiar?</h2>
+        <p class="lead lead--dark problem__lead" data-reveal data-delay="1" data-i18n="problem.lead">Most strong businesses don’t have a design problem.</p>
+        <div class="problem__grid" id="problemGrid"></div>
+        <div class="problem__foot" data-reveal>
+          <p data-i18n="problem.foot">Recognise your business in one of these?</p>
+          <button class="btn btn--primary" data-open-contact="consult"><span data-i18n="cta.diagnose">Book A Diagnosis Session</span> <i class="arr">↗</i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SERVICES (as situations) -->
+    <section class="services section section--dark" id="services">
+      <div class="services__glow"></div>
+      <div class="container">
+        <p class="eyebrow" data-reveal data-i18n="services.eyebrow">Services</p>
+        <h2 class="h-xl" data-reveal data-i18n="services.title">Where is your business today?</h2>
+        <div class="services__head">
+          <p class="lead" data-reveal data-delay="1" data-i18n="services.lead">Pick the situation closest to yours.</p>
+        </div>
+      </div>
+      <div class="container">
+        <div class="paths" id="pathsGrid"></div>
+        <div class="paths__row">
+          <p class="paths__more" data-reveal data-i18n="services.detail">What a project can include</p>
+          <div class="arrows">
+            <button class="arrow" data-scroll-prev="servicesTrack" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button class="arrow" data-scroll-next="servicesTrack" aria-label="Next"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="rail" id="servicesTrack"></div>
+    </section>
+
+    <!-- 6. METHOD -->
     <section class="process section" id="process">
       <div class="container">
-        <p class="eyebrow eyebrow--sm" data-reveal data-i18n="process.eyebrow">MY PROCESS</p>
-        <h2 class="h-lg process__title" data-reveal data-i18n-html="process.title">A Clear Process.<br/>Designed For Better Brands<em>.</em></h2>
-        <p class="process__lead" data-reveal data-delay="1" data-i18n="process.lead">Every project follows a strategic and structured workflow focused on clarity, consistency, and impactful visual communication.</p>
+        <p class="eyebrow eyebrow--sm" data-reveal data-i18n="process.eyebrow">METHOD</p>
+        <h2 class="h-lg process__title" data-reveal data-i18n-html="process.title">Understand. Decide.<br/>Then design<em>.</em></h2>
+        <p class="process__lead" data-reveal data-delay="1" data-i18n="process.lead">Every project follows the same order.</p>
         <div class="timeline" id="timeline">
           <div class="timeline__line"><span id="timelineFill"></span></div>
           <div class="timeline__steps" id="timelineSteps"></div>
@@ -243,38 +219,42 @@
         <div class="receive" data-reveal>
           <div class="receive__head">
             <h3><svg class="spark" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/></svg> <span data-i18n="receive.title">What You Receive</span></h3>
-            <p data-i18n="receive.sub">More than design — a complete branding experience.</p>
+            <p data-i18n="receive.sub">A brand system you can use and build on.</p>
           </div>
           <div class="receive__items" id="receiveItems"></div>
         </div>
       </div>
     </section>
 
-    <!-- CONSULTING -->
-    <section class="consult" id="consulting">
+    <!-- 7. ABOUT ISSA -->
+    <section class="consult about-me" id="about">
       <div class="consult__content">
-        <p class="eyebrow" data-reveal data-i18n="consult.eyebrow">CONSULTING &amp; STRATEGY</p>
-        <h2 class="h-xl" data-reveal data-i18n-html="consult.title">Brand Consulting&nbsp;&amp;<br/>Strategy</h2>
+        <p class="eyebrow" data-reveal data-i18n="about.eyebrow">ABOUT</p>
+        <h2 class="h-xl" data-reveal data-i18n="about.title">I’m Issa. I start where the problem starts.</h2>
         <div data-reveal data-delay="1">
-          <p data-i18n-html="consult.p1">Not every business problem needs a new design.<br/>Sometimes what a brand truly needs is clarity, positioning, and strategic direction.</p>
-          <p data-i18n="consult.p2">I help businesses and entrepreneurs understand their brands, refine their positioning, and build stronger visual and strategic consistency.</p>
+          <p data-i18n="about.p1">A Libyan branding specialist designing since 2017.</p>
+          <p data-i18n="about.p2">A brand is not a logo.</p>
         </div>
-        <button class="btn btn--outline-dark magnetic" data-reveal data-delay="2" data-open-contact="consult"><span data-i18n="cta.book">Book A Consultation</span> <i class="arr">↗</i></button>
+        <ul class="values" id="values" data-reveal data-delay="2"></ul>
+        <div class="about-me__actions" data-reveal data-delay="2">
+          <button class="btn btn--primary" data-open-contact="consult"><span data-i18n="cta.diagnose">Book A Diagnosis Session</span> <i class="arr">↗</i></button>
+          <button class="link-more" data-open-about><span data-i18n="about.more">More About me</span> <i class="chev">›</i></button>
+        </div>
       </div>
       <div class="consult__media" data-reveal="clip">
         <img src="assets/img/office.jpg" alt="Issa Altabbal's studio" loading="lazy" />
       </div>
     </section>
 
-    <!-- TESTIMONIALS -->
+    <!-- 8. TESTIMONIALS -->
     <section class="testimonials section section--grey" id="testimonials">
       <div class="container">
         <div class="testimonials__head">
           <div>
-            <p class="eyebrow" data-reveal data-i18n="testi.eyebrow">Selected Work</p>
+            <p class="eyebrow" data-reveal data-i18n="testi.eyebrow">Client Words</p>
             <h2 class="h-xl" data-reveal data-i18n="testi.title">What Clients Say</h2>
           </div>
-          <p class="lead lead--dark" data-reveal data-delay="1" data-i18n="testi.lead">Strong branding is not only seen in visuals, but also experienced through clarity, process, and communication.</p>
+          <p class="lead lead--dark" data-reveal data-delay="1" data-i18n="testi.lead">What clients say about working together.</p>
         </div>
       </div>
       <div class="rail rail--testi" id="testiTrack"></div>
@@ -287,26 +267,7 @@
       </div>
     </section>
 
-<!-- INSTAGRAM -->
-<section class="ig section" id="instagram">
-  <div class="container">
-    <div class="ig__head">
-      <div>
-        <p class="eyebrow eyebrow--sm" data-reveal data-i18n="ig.eyebrow">INSTAGRAM</p>
-        <h2 class="h-lg" data-reveal data-i18n="ig.title">Thinking Out Loud</h2>
-        <p class="lead lead--dark ig__lead" data-reveal data-delay="1" data-i18n="ig.lead">Short notes on brands, business and better decisions.</p>
-      </div>
-      <a class="btn btn--outline-dark" href="https://www.instagram.com/issa.altabbal/" target="_blank" rel="noopener" data-reveal><span data-i18n="ig.follow">Follow on Instagram</span> <i class="arr">↗</i></a>
-    </div>
-    <div class="ig__grid" id="igGrid" hidden></div>
-    <a class="ig__empty" id="igEmpty" href="https://www.instagram.com/issa.altabbal/" target="_blank" rel="noopener" hidden>
-      <strong dir="ltr">@issa.altabbal</strong>
-      <span data-i18n="ig.empty">I share thoughts on branding and business on Instagram.</span>
-    </a>
-  </div>
-</section>
-
-    <!-- FIT -->
+    <!-- 9. FIT -->
     <section class="fit section section--dark" id="fit">
       <div class="container">
         <p class="eyebrow eyebrow--sm" data-reveal data-i18n="fit.eyebrow">BEFORE WE TALK</p>
@@ -317,13 +278,32 @@
         </div>
       </div>
     </section>
-    
-    <!-- PRODUCTS -->
-    <section class="products section" id="products">
+
+    <!-- 10. INSTAGRAM -->
+    <section class="ig section" id="instagram">
+      <div class="container">
+        <div class="ig__head">
+          <div>
+            <p class="eyebrow eyebrow--sm" data-reveal data-i18n="ig.eyebrow">INSTAGRAM</p>
+            <h2 class="h-lg" data-reveal data-i18n="ig.title">Thinking Out Loud</h2>
+            <p class="lead lead--dark ig__lead" data-reveal data-delay="1" data-i18n="ig.lead">Short notes on brands, business and better decisions.</p>
+          </div>
+          <a class="btn btn--outline-dark" href="https://www.instagram.com/issa.altabbal/" target="_blank" rel="noopener" data-reveal><span data-i18n="ig.follow">Follow on Instagram</span> <i class="arr">↗</i></a>
+        </div>
+        <div class="ig__grid" id="igGrid" hidden></div>
+        <a class="ig__empty" id="igEmpty" href="https://www.instagram.com/issa.altabbal/" target="_blank" rel="noopener" hidden>
+          <strong dir="ltr">@issa.altabbal</strong>
+          <span data-i18n="ig.empty">I share thoughts on branding and business on Instagram.</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- PRODUCTS (compact strip) -->
+    <section class="products products--compact section" id="products">
       <div class="container">
         <p class="eyebrow" data-reveal data-i18n="products.eyebrow">Products</p>
-        <h2 class="h-xl" data-reveal data-i18n="products.title">Branding Tools &amp; Resources</h2>
-        <p class="lead lead--dark" data-reveal data-delay="1" data-i18n="products.lead">Ready-made resources to help founders and teams build stronger brands. Launching soon — join the list to get early access.</p>
+        <h2 class="h-lg" data-reveal data-i18n="products.title">Branding Tools &amp; Resources</h2>
+        <p class="lead lead--dark" data-reveal data-delay="1" data-i18n="products.lead">Launching soon.</p>
         <div class="products__grid" id="productsGrid"></div>
         <form class="notify" id="notifyForm" data-reveal novalidate>
           <input type="email" name="email" required data-i18n-ph="products.ph" placeholder="Your email address" aria-label="Email" />
@@ -332,15 +312,15 @@
       </div>
     </section>
 
-    <!-- CTA -->
+    <!-- 11. FINAL CTA -->
     <section class="cta" id="contact">
       <div class="container cta__inner">
-        <h2 class="h-xl" data-reveal data-i18n-html="cta.title">Let’s Build<br/>a Brand</h2>
+        <h2 class="h-xl" data-reveal data-i18n-html="cta.title">Step one:<br/>a diagnosis session.</h2>
         <div>
-          <p class="lead" data-reveal data-delay="1" data-i18n="cta.lead">Whether you’re starting something new or evolving an existing brand, I’m here to help make it unforgettable.</p>
+          <p class="lead" data-reveal data-delay="1" data-i18n="cta.lead">Tell me where your business is today.</p>
           <div class="hero__actions" data-reveal data-delay="2">
-            <button class="btn btn--primary magnetic" data-open-contact="project"><span data-i18n="cta.start">Start Your Project</span> <i class="arr">↗</i></button>
-            <button class="btn btn--ghost magnetic" data-open-contact="consult"><span data-i18n="cta.book">Book A Consultation</span> <i class="arr">↗</i></button>
+            <button class="btn btn--primary" data-open-contact="consult"><span data-i18n="cta.diagnose">Book A Diagnosis Session</span> <i class="arr">↗</i></button>
+            <button class="btn btn--ghost" data-open-contact="project"><span data-i18n="cta.start">Start Your Project</span> <i class="arr">↗</i></button>
           </div>
         </div>
       </div>
@@ -353,12 +333,11 @@
       <a href="#home" class="header__logo"><img src="assets/img/logo.png" alt="Issa Altabbal" /></a>
       <nav class="footer__nav">
         <a href="#home" data-i18n="nav.home">Home</a>
-        <a href="#about" data-i18n="nav.about">About</a>
-        <a href="#services" data-i18n="nav.services">Services</a>
         <a href="#work" data-i18n="nav.work">My Work</a>
-        <a href="#impact" data-i18n="nav.impact">Impact</a>
-        <a href="#process" data-i18n="nav.process">Work Process</a>
-        <a href="#products" data-i18n="nav.products">Products</a>
+        <a href="#services" data-i18n="nav.services">Services</a>
+        <a href="#process" data-i18n="nav.process">Method</a>
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
       <button class="lang__btn" data-toggle-lang><span class="js-lang-label">EN</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></button>
     </div>
