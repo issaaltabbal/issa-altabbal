@@ -85,8 +85,8 @@ paths: [
     en: { k: "Your business outgrew its brand", t: "Develop an Existing Brand", d: "Keep what people already recognise and fix what holds you back: audit, repositioning and a rebuilt identity.", price: "Custom scope & quote" },
     ar: { k: "مشروعك سبق علامته", t: "تطوير علامة قائمة", d: "نحافظ على ما يعرفه الناس عنك، ونصلح ما يعيقك: تدقيق، وإعادة تموضع، وإعادة بناء للهوية.", price: "نطاق وسعر مخصّصان" } },
   { id: "consult",
-    en: { k: "You’re not sure yet", t: "Diagnosis Session", d: "Not every problem needs a new design. We define the real problem and the right direction before anything is designed.", price: "" },
-    ar: { k: "لست متأكداً بعد", t: "جلسة تشخيص", d: "ليست كل مشكلة تحتاج تصميماً جديداً. نحدد المشكلة الحقيقية والاتجاه الصحيح قبل أي تصميم.", price: "" } },
+    en: { k: "You’re not sure yet", t: "Diagnosis Session", d: "A paid, focused session and the safest first step. Not every problem needs a new design: we define the real problem and the right direction before anything is designed.", price: "" },
+    ar: { k: "لست متأكداً بعد", t: "جلسة تشخيص", d: "جلسة مدفوعة ومركّزة، وهي أقل الخطوات مخاطرة للبداية. ليست كل مشكلة تحتاج تصميماً جديداً: نحدد المشكلة الحقيقية والاتجاه الصحيح قبل أي تصميم.", price: "" } },
   { id: "campaign",
     en: { k: "You have an event coming", t: "Event & Conference Identity", d: "Complete visual identities for events and conferences, from key visual to every printed and digital asset.", price: "Custom scope & quote" },
     ar: { k: "لديك فعالية قادمة", t: "هوية الفعاليات والمؤتمرات", d: "هويات متكاملة للفعاليات والمؤتمرات، من التصميم الرئيسي حتى كل المطبوعات والمواد الرقمية.", price: "نطاق وسعر مخصّصان" } },
@@ -201,6 +201,25 @@ projects: [
     en: { t: "Hurriya | Arabic Typography Experiment", c: "Personal experiment", d: "An Arabic typography experiment on the word «حرية» (freedom)." },
     ar: { t: "حرية | تجربة تايبوغرافي عربي", c: "تجربة شخصية", d: "تجربة في التايبوغرافي العربي على كلمة «حرية»." } },
 ],
+// Case studies: p = index in projects. Fill before / decision / after from real facts only.
+// Empty fields are hidden on the site. TODO(Issa): supply the missing parts listed in each entry.
+cases: [
+  { p: 0, // LNET — TODO: what changed after the refresh (client feedback, rollout, results)
+    en: { before: "An established brand that people already recognised, but with a logo geometry and visual system that were not consistent across digital and physical applications.",
+          decision: "Refresh, not rebuild: keep the recognition the brand had earned, refine the logo geometry, and build a consistent, scalable visual system.", after: "" },
+    ar: { before: "علامة قائمة يعرفها جمهورها، لكن هندسة شعارها ونظامها البصري لم يكونا متسقين بين التطبيقات الرقمية والمطبوعة.",
+          decision: "تحديث لا إعادة بناء: الحفاظ على ما بنته العلامة من تعرّف، وضبط هندسة الشعار، وبناء نظام بصري متسق وقابل للتوسع.", after: "" } },
+  { p: 3, // Falso — TODO: why the rebrand was needed, and what changed after it
+    en: { before: "Falso started in 2019 as an initiative of the Libyan Center for Freedom of the Press, monitoring journalistic content, hate speech and misinformation in Libyan media.",
+          decision: "A rebrand with full brand guidelines, giving the platform one clear identity for its research and public-awareness work.", after: "" },
+    ar: { before: "بدأت «فالصو» عام 2019 كمبادرة من المركز الليبي لحرية الصحافة، لرصد المحتوى الصحفي وخطاب الكراهية والمعلومات المضللة في الإعلام الليبي.",
+          decision: "إعادة بناء العلامة مع دليل هوية كامل، لتحصل المنصة على هوية واحدة واضحة لعملها البحثي والتوعوي.", after: "" } },
+  { p: 1, // Hanan Esbaga — TODO: the situation before, and what changed after
+    en: { before: "",
+          decision: "A custom Arabic logotype for “Hanan”, a symbol of two hummingbirds with a lily, and a Moroccan-Islamic frame. The aim: reflect softness and devotion while keeping a refined, premium presence.", after: "" },
+    ar: { before: "",
+          decision: "شعار كتابي عربي مخصص لاسم «حنان»، ورمز يجمع طائرَي طنّان وزهرة زنبق، وإطار مغربي إسلامي. الهدف: التعبير عن الرقة والإخلاص مع الحفاظ على حضور راقٍ ومميز.", after: "" } },
+],
 featured: [0, 1, 2, 3, 4, 5, 6, 7],
 collab: [7, 8, 4, 12, 6, 2],
   process: [
@@ -248,22 +267,28 @@ testimonials: [
 
 const I18N = {
   en: {
+    "cases.after": "What changed",
+    "cases.decision": "The decision and why",
+    "cases.before": "The situation",
+    "cases.lead": "What the situation was, what we decided and why. Taken from the published project pages.",
+    "cases.title": "Three projects, up close.",
+    "cases.eyebrow": "CASE STUDIES",
     "about.eyebrow": "ABOUT",
     "impact.title": "Nine years of building brands, across four countries.",
     "cta.seeWork": "See the work",
     "nav.contact": "Contact",
     "nav.home": "Home", "nav.about": "About", "nav.services": "Services", "nav.work": "My Work", "nav.collab": "Collaborations", "nav.impact": "Impact", "nav.process": "Method", "nav.products": "Products",
-    "hero.name": "ISSA  ALTABBAL", "hero.title": "Your business grew.<br/>Did your brand?",
-    "hero.lead": "I help ambitious businesses build brands that reflect their real strength, through strategy, creative thinking and visual identity. The work starts with the problem, not the logo.",
+    "hero.name": "ISSA  ALTABBAL", "hero.title": "Problem first.<br/>Then the brand.",
+    "hero.lead": "Brand strategy and visual identity for companies that want to be clearly understood.",
     "hero.available": "Available For Work", "hero.role": "Branding Specialist",
     "cta.start": "Start Your Project", "cta.book": "Book A Consultation", "cta.diagnose": "Book A Diagnosis Session",
-    "problem.eyebrow": "THE REAL PROBLEM", "problem.title": "Sound familiar?",
+    "problem.eyebrow": "THE REAL PROBLEM", "problem.title": "When a business outgrows its brand.",
     "problem.lead": "Most strong businesses don’t have a design problem. They have a gap between what they really are and how they look.",
     "problem.foot": "Recognise your business in one of these? The logo isn’t the problem. Start with a diagnosis.",
     "chain.eyebrow": "How I think",
     "services.detail": "What a project can include",
     "impact.eyebrow": "IMPACT & TRUST",
-    "fit.eyebrow": "BEFORE WE TALK", "fit.title": "Are we a good fit?", "fit.yesTitle": "We’re a great fit if you…", "fit.noTitle": "We’re probably not a fit if you…",
+    "fit.eyebrow": "BEFORE WE TALK", "fit.title": "When we are a good fit.", "fit.yesTitle": "We’re a great fit if you…", "fit.noTitle": "We’re probably not a fit if you…",
     "case.problem": "The problem", "case.decision": "The decision", "case.result": "The result",
     "form.b1": "< $1,500", "form.b2": "$1,500 – $3,000", "form.b3": "$3,000 – $6,000", "form.b4": "$6,000+",
     "about.title": "I’m Issa. I start where the problem starts.",
@@ -271,17 +296,17 @@ const I18N = {
     "about.p2": "A brand is not a logo. So I don’t start with design: I start by understanding your business and its real problem, then build the brand on clear decisions.",
     "about.more": "More About me",
     "stats.years": "Years of<br/>Experience", "stats.projects": "Completed<br/>project", "stats.industries": "Industries<br/>Served", "stats.collabs": "Creative<br/>Collaborations",
-    "borders.title": "Beyond<br/>Borders",
+    "borders.title": "Where I’ve<br/>worked",
     "map.hint": "Pick a country to see its projects",
     "map.projects": "Projects delivered",
     "map.countries": "countries",
     "map.total": "projects",
     "map.world": "World view",
     "borders.p": "From Libya to the Gulf, Europe and North America, the method stays the same: understand the business first, then build the brand.",
-    "services.eyebrow": "Services", "services.title": "Where is your business today?",
+    "services.eyebrow": "Services", "services.title": "Four paths, depending on where your business is.",
     "services.lead": "Pick the situation closest to yours. Every path starts with understanding, and every level gets the same design quality.",
     "learn": "Learn More", "view": "View", "drag": "Drag",
-    "work.eyebrow": "Selected Work", "work.title": "Work that started with a question, not a logo.",
+    "work.eyebrow": "Selected Work", "work.title": "Selected work, and the thinking behind it.",
     "work.lead": "A selection from my Behance portfolio. Open any project to see the thinking behind it.",
     "work.viewAll": "View All Work",
     "filter.all": "All", "filter.identity": "Visual Identity", "filter.rebrand": "Rebrand & Refresh", "filter.logos": "Logo Design", "filter.type": "Typography", "filter.packaging": "Packaging", "filter.campaign": "Campaign",
@@ -295,9 +320,9 @@ const I18N = {
     "consult.eyebrow": "CONSULTING & STRATEGY", "consult.title": "Brand Consulting&nbsp;&amp;<br/>Strategy",
     "consult.p1": "Not every business problem needs a new design.<br/>Sometimes what a brand truly needs is clarity, positioning, and strategic direction.",
     "consult.p2": "In a consultation we define the real problem, review your positioning and agree on a clear direction before any design work starts.",
-    "testi.eyebrow": "Client Words", "testi.title": "What Clients Say",
+    "testi.eyebrow": "CLIENT WORDS", "testi.title": "In the words of the people who hired me.",
     "testi.lead": "What clients say about working together: the thinking, the process and the communication.",
-    "ig.eyebrow": "INSTAGRAM", "ig.title": "Thinking Out Loud", "ig.lead": "Short notes on brands, business and better decisions. The latest from Instagram.", "ig.follow": "Follow on Instagram", "ig.empty": "I share thoughts on branding and business on Instagram.",
+    "ig.eyebrow": "INSTAGRAM", "ig.title": "Notes on brands and business.", "ig.lead": "Short notes on brands, business and better decisions. The latest from Instagram.", "ig.follow": "Follow on Instagram", "ig.empty": "I share thoughts on branding and business on Instagram.",
     "products.eyebrow": "Products", "products.title": "Branding Tools & Resources",
     "products.lead": "Practical tools for founders who want to think clearly about their brand before hiring anyone. Launching soon. Leave your email for early access.",
     "products.ph": "Your email address", "products.notify": "Notify Me", "products.soon": "Coming Soon",
@@ -323,22 +348,28 @@ const I18N = {
     "about.modalList": ["Awareness", "Clarity", "Professionalism", "Integrity", "Excellence", "Growth", "Impact"],
   },
   ar: {
+    "cases.after": "ما الذي تغيّر",
+    "cases.decision": "القرار ولماذا",
+    "cases.before": "الوضع",
+    "cases.lead": "ما كان عليه الوضع، وما الذي قررناه ولماذا. مأخوذة من صفحات المشاريع المنشورة.",
+    "cases.title": "ثلاثة مشاريع عن قرب.",
+    "cases.eyebrow": "دراسات حالة",
     "about.eyebrow": "عن عيسى",
     "impact.title": "تسع سنوات في بناء العلامات، عبر أربع دول.",
     "cta.seeWork": "شاهد الأعمال",
     "nav.contact": "تواصل",
     "nav.home": "الرئيسية", "nav.about": "عن عيسى", "nav.services": "الخدمات", "nav.work": "أعمالي", "nav.collab": "الشراكات", "nav.impact": "الأثر", "nav.process": "المنهج", "nav.products": "المنتجات",
-    "hero.name": "عيسى الطبال", "hero.title": "مشروعك كَبُر…<br/>هل كبرت علامتك معه؟",
-    "hero.lead": "أساعد المشاريع الطموحة على بناء علامات تعكس قوتها الحقيقية، عبر الاستراتيجية والتفكير الإبداعي والهوية البصرية. يبدأ العمل من المشكلة، لا من الشعار.",
+    "hero.name": "عيسى الطبال", "hero.title": "نبدأ بالمشكلة،<br/>لا بالشعار.",
+    "hero.lead": "استراتيجية علامة وهوية بصرية للشركات التي تريد أن تُفهم بوضوح.",
     "hero.available": "متاح للعمل", "hero.role": "متخصص في بناء وتطوير العلامات التجارية",
     "cta.start": "ابدأ مشروعك", "cta.book": "احجز استشارة", "cta.diagnose": "احجز جلسة تشخيص",
-    "problem.eyebrow": "المشكلة الحقيقية", "problem.title": "هل يبدو هذا مألوفاً؟",
+    "problem.eyebrow": "المشكلة الحقيقية", "problem.title": "حين يكبر المشروع أسرع من علامته.",
     "problem.lead": "أغلب المشاريع القوية لا تعاني من مشكلة في التصميم، بل من فجوة بين حقيقتها والطريقة التي تظهر بها.",
     "problem.foot": "هل وجدت مشروعك في إحدى هذه العلامات؟ المشكلة ليست في الشعار. لنبدأ بتشخيصها.",
     "chain.eyebrow": "طريقتي في التفكير",
     "services.detail": "ماذا يمكن أن يشمل المشروع",
     "impact.eyebrow": "أثر وثقة",
-    "fit.eyebrow": "قبل أن نتحدث", "fit.title": "هل نحن مناسبان لبعض؟", "fit.yesTitle": "نحن مناسبان إذا كنت…", "fit.noTitle": "غالباً لسنا مناسبين إذا كنت…",
+    "fit.eyebrow": "قبل أن نتحدث", "fit.title": "متى نكون مناسبين لبعض.", "fit.yesTitle": "نحن مناسبان إذا كنت…", "fit.noTitle": "غالباً لسنا مناسبين إذا كنت…",
     "case.problem": "المشكلة", "case.decision": "القرار", "case.result": "النتيجة",
     "form.b1": "أقل من 4,500 د.ل", "form.b2": "4,500 – 8,000 د.ل", "form.b3": "8,000 – 15,000 د.ل", "form.b4": "أكثر من 15,000 د.ل",
     "about.title": "أنا عيسى. أبدأ من حيث تبدأ المشكلة.",
@@ -346,17 +377,17 @@ const I18N = {
     "about.p2": "العلامة ليست الشعار. لذلك لا أبدأ بالتصميم، بل بفهم مشروعك ومشكلته الحقيقية، ثم أبني العلامة على قرارات واضحة.",
     "about.more": "المزيد عني",
     "stats.years": "سنوات<br/>من الخبرة", "stats.projects": "مشروع<br/>منجز", "stats.industries": "قطاعات<br/>مختلفة", "stats.collabs": "شراكات<br/>إبداعية",
-    "borders.title": "بلا<br/>حدود",
+    "borders.title": "أين<br/>عملت",
     "map.hint": "اختر دولة لعرض مشاريعها",
     "map.projects": "مشروع منجز",
     "map.countries": "دول",
     "map.total": "مشروع",
     "map.world": "عرض العالم",
     "borders.p": "من ليبيا إلى الخليج وأوروبا وأمريكا الشمالية، يبقى المنهج واحداً: نفهم المشروع أولاً، ثم نبني العلامة.",
-    "services.eyebrow": "الخدمات", "services.title": "أين يقف مشروعك اليوم؟",
+    "services.eyebrow": "الخدمات", "services.title": "أربعة مسارات، حسب وضع مشروعك.",
     "services.lead": "اختر الحالة الأقرب لمشروعك. كل مسار يبدأ بالفهم، وجودة التصميم واحدة في كل المستويات.",
     "learn": "اعرف المزيد", "view": "عرض", "drag": "اسحب",
-    "work.eyebrow": "أعمال مختارة", "work.title": "أعمال بدأت بسؤال، لا بشعار.",
+    "work.eyebrow": "أعمال مختارة", "work.title": "أعمال مختارة، والتفكير الذي يقف خلفها.",
     "work.lead": "مختارات من أعمالي على بيهانس. افتح أي مشروع لترى التفكير الذي يقف خلفه.",
     "work.viewAll": "عرض كل الأعمال",
     "filter.all": "الكل", "filter.identity": "هوية بصرية", "filter.rebrand": "إعادة بناء وتحديث", "filter.logos": "تصميم شعارات", "filter.type": "تايبوغرافي", "filter.packaging": "تغليف", "filter.campaign": "حملات",
@@ -370,9 +401,9 @@ const I18N = {
     "consult.eyebrow": "الاستشارات والاستراتيجية", "consult.title": "استشارات العلامة<br/>والاستراتيجية",
     "consult.p1": "ليست كل مشكلة في العمل تحتاج إلى تصميم جديد.<br/>أحياناً ما تحتاجه العلامة فعلاً هو الوضوح والتموضع والتوجيه الاستراتيجي.",
     "consult.p2": "في جلسة الاستشارة نحدد المشكلة الحقيقية، ونراجع تموضعك، ونتفق على اتجاه واضح قبل أن يبدأ أي تصميم.",
-    "testi.eyebrow": "آراء العملاء", "testi.title": "ماذا يقول العملاء",
+    "testi.eyebrow": "آراء العملاء", "testi.title": "بكلمات أصحاب القرار.",
     "testi.lead": "ما يقوله العملاء عن تجربة العمل: التفكير، والمنهجية، والتواصل.",
-    "ig.eyebrow": "إنستغرام", "ig.title": "أفكار بصوت عالٍ", "ig.lead": "ملاحظات قصيرة عن العلامات والأعمال والقرارات الأفضل. آخر ما نشرته على إنستغرام.", "ig.follow": "تابعني على إنستغرام", "ig.empty": "أشارك أفكاري عن العلامات التجارية والأعمال على إنستغرام.",
+    "ig.eyebrow": "إنستغرام", "ig.title": "ملاحظات عن العلامات والأعمال.", "ig.lead": "ملاحظات قصيرة عن العلامات والأعمال والقرارات الأفضل. آخر ما نشرته على إنستغرام.", "ig.follow": "تابعني على إنستغرام", "ig.empty": "أشارك أفكاري عن العلامات التجارية والأعمال على إنستغرام.",
     "products.eyebrow": "المنتجات", "products.title": "أدوات وموارد لبناء العلامات",
     "products.lead": "أدوات عملية لأصحاب المشاريع الذين يريدون التفكير في علامتهم بوضوح قبل التعاقد مع أي مصمم. قريباً، اترك بريدك لتحصل على وصول مبكر.",
     "products.ph": "بريدك الإلكتروني", "products.notify": "أبلغني", "products.soon": "قريباً",
@@ -636,6 +667,28 @@ function renderValues() {
   if (el) el.innerHTML = t("about.modalList").map((v) => `<li>${esc(v)}</li>`).join("");
 }
 
+function renderCases() {
+  const el = $("#casesList");
+  if (!el) return;
+  el.innerHTML = DATA.cases
+    .map((cs, i) => {
+      const p = DATA.projects[cs.p], c = p[lang], d = cs[lang];
+      const rows = ["before", "decision", "after"].filter((k) => d[k])
+        .map((k) => `<div class="case__row"><dt>${t("cases." + k)}</dt><dd>${esc(d[k])}</dd></div>`).join("");
+      return `<article class="case" data-reveal>
+        <button type="button" class="case__media" data-project="${cs.p}" aria-label="${esc(c.t)}"><img src="${projectImg(p)}" alt="${esc(c.t)}" loading="lazy" /></button>
+        <div class="case__body">
+          <span class="case__num">0${i + 1}</span>
+          <h3>${esc(c.t)}</h3>
+          <p class="case__client">${esc(c.c)}</p>
+          <dl>${rows}</dl>
+          ${p.behance ? `<a class="pm__behance" href="${esc(p.behance)}" target="_blank" rel="noopener">${t("pm.behance")} ↗</a>` : ""}
+        </div>
+      </article>`;
+    })
+    .join("");
+}
+
 function renderFit() {
   $("#fitYes").innerHTML = DATA.fit.yes[lang].map((x) => `<li>${esc(x)}</li>`).join("");
   $("#fitNo").innerHTML = DATA.fit.no[lang].map((x) => `<li>${esc(x)}</li>`).join("");
@@ -821,6 +874,7 @@ function applyLang(next, first = false) {
   renderPaths();
   renderFit();
   renderValues();
+  renderCases();
   renderServices();
   renderWork();
   renderProcess();
@@ -909,7 +963,7 @@ function setActiveNav(id) {
   $$(".nav__link, .mobile-menu__nav a, .footer__nav a").forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + id));
   moveNavIndicator();
 }
-const sectionMap = { home: "home", impact: "home", collaborations: "home", work: "work", problem: "services", services: "services", process: "process", about: "about", testimonials: "about", fit: "contact", instagram: "contact", products: "contact", contact: "contact" };
+const sectionMap = { home: "home", impact: "home", collaborations: "home", work: "work", cases: "work", problem: "services", services: "services", process: "process", about: "about", testimonials: "about", fit: "contact", instagram: "contact", products: "contact", contact: "contact" };
 const navIO = new IntersectionObserver(
   (entries) => entries.forEach((e) => e.isIntersecting && sectionMap[e.target.id] && setActiveNav(sectionMap[e.target.id])),
   { rootMargin: "-45% 0px -50% 0px" }
@@ -1378,6 +1432,13 @@ function bindEvents() {
     }
   });
 
+$("#pathsToggle").addEventListener("click", () => {
+  const rail = $("#servicesTrack"), open = rail.classList.toggle("rail--collapsed") === false;
+  $("#pathsToggle").setAttribute("aria-expanded", open);
+  $("#pathsToggle i").textContent = open ? "−" : "+";
+  $("#pathsArrows").hidden = !open;
+  railsUpdate();
+});
   $("#burger").addEventListener("click", () => openMobileMenu(!$("#mobileMenu").classList.contains("is-open")));
   $("#pmPrev").addEventListener("click", () => showProject(pmIndex - 1));
   $("#pmNext").addEventListener("click", () => showProject(pmIndex + 1));
