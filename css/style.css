@@ -793,3 +793,20 @@ body.is-ready .hero__title .w > span { opacity: 1; }
 .ig__empty span { color: #555; }
 @media (max-width: 900px) { .ig__grid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 680px) { .ig__head .btn { width: 100%; justify-content: center; } }
+
+/* Restructure (2026-11-30): impact first, about section, compact products */
+.impact { border-top: 0; }
+.impact__title { margin-top: .4rem; max-width: 22ch; }
+.about-me { border-top: 1px solid #e6e6e6; }
+.about-me .consult__content p { max-width: 46ch; }
+.values { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2rem; }
+.values li { font-size: .82rem; font-weight: 600; padding: .45em .9em; border: 1.5px solid #111; border-radius: 2px; }
+.about-me__actions { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; margin-top: 2.2rem; }
+.about-me__actions .link-more { margin-top: 0; }
+.consult.about-me .consult__content .btn { margin-top: 0; align-self: auto; }
+.path__k { text-transform: none; letter-spacing: 0; font-size: .9rem; }
+.products--compact { border-top: 1px solid #e6e6e6; padding-block: clamp(56px, 6vw, 84px); }
+.products--compact .products__grid { margin-top: 28px; }
+.products--compact .product { padding: 22px; }
+.products--compact .product h3 { font-size: 1.1rem; margin-top: 14px; }
+.products--compact .product svg { margin-top: 16px; width: 30px; height: 30px; }
