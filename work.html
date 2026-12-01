@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261201b" />
+  <link rel="stylesheet" href="css/style.css?v=20261201d" />
 </head>
 <body class="is-loading" data-page="work">
 
@@ -77,8 +77,9 @@
         <div class="work__head">
           <p class="lead lead--dark" data-reveal data-delay="1" data-i18n="work.lead">A selection from my Behance portfolio.</p>
         </div>
-        <div class="filters" id="workFilters" data-reveal data-delay="2" role="tablist"></div>
-        <div class="work__grid" id="workGrid"></div>
+        </div>
+      <div class="reel" id="workReel" aria-label="Projects"></div>
+      <div class="container">
         <div class="work__foot" data-reveal>
           <button class="btn btn--outline-dark" id="viewAllWork" hidden><span data-i18n="work.viewAll">View All Work</span> <i class="arr">↗</i></button>
           <a class="btn btn--primary" href="https://www.behance.net/issaaltabbal" target="_blank" rel="noopener"><span data-i18n="work.behance">Full portfolio on Behance</span> <i class="arr">↗</i></a>
@@ -219,10 +220,9 @@
       <div class="pm__body">
         <div class="pm__tags" id="pmTags"></div>
         <h3 id="pmTitle"></h3>
-        <p class="pm__client" id="pmClient"></p>
+        <a class="btn btn--black btn--sm pm__bebtn" id="pmBehance" href="https://www.behance.net/issaaltabbal" target="_blank" rel="noopener" hidden><span data-i18n="pm.behance">View on Behance</span> <i class="arr">↗</i></a>
         <p id="pmDesc"></p>
         <dl class="pm__case" id="pmCase"></dl>
-        <a class="pm__behance" id="pmBehance" href="https://www.behance.net/issaaltabbal" target="_blank" rel="noopener" hidden><span data-i18n="pm.behance">View on Behance</span> ↗</a>
         <div class="pm__nav">
           <button class="arrow arrow--dark" id="pmPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
           <span id="pmCount"></span>
@@ -243,6 +243,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=20261201b"></script>
+  <script src="js/main.js?v=20261201d"></script>
 </body>
 </html>
