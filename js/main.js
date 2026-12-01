@@ -282,6 +282,11 @@ testimonials: [
 
 const I18N = {
   en: {
+    "form.w5": "Pick a date",
+    "form.w4": "I’m flexible",
+    "form.w3": "Within two weeks",
+    "form.w2": "Next week",
+    "form.w1": "This week",
     "crm.err": "Couldn’t send. Please try again or message me on WhatsApp.",
     "crm.ok": "You’re on the list. Thank you!",
     "crm.sending": "Sending…",
@@ -368,7 +373,7 @@ const I18N = {
     "form.name": "Full name", "form.email": "Email", "form.phone": "Phone / WhatsApp", "form.company": "Your business or brand name",
     "form.service": "What do you need?", "form.budget": "Estimated budget (from $1,500)", "form.timeline": "Timeline", "form.choose": "Select…",
     "form.t1": "As soon as possible", "form.t2": "1 – 2 months", "form.t3": "3+ months",
-    "form.date": "Preferred date", "form.format": "Session format", "form.online": "Online (video call)", "form.inperson": "In person",
+    "form.date": "When suits you?", "form.format": "Session format", "form.online": "Online (video call)", "form.inperson": "In person",
     "form.message": "Message", "form.send": "Send Request", "form.req": "This field is required", "form.emailErr": "Please enter a valid email",
     "form.thanks": "Thank you!", "form.thanksP": "Your request is ready. Tap the button below to send it, and I’ll get back to you within 24–48 hours.",
     "form.thanksSent": "Your request has been sent. I’ll get back to you within 24–48 hours.",
@@ -383,6 +388,11 @@ const I18N = {
     "about.modalList": ["Awareness", "Clarity", "Professionalism", "Integrity", "Excellence", "Growth", "Impact"],
   },
   ar: {
+    "form.w5": "اختر تاريخاً",
+    "form.w4": "مرن",
+    "form.w3": "خلال أسبوعين",
+    "form.w2": "الأسبوع القادم",
+    "form.w1": "هذا الأسبوع",
     "crm.err": "لم يتم الإرسال. حاول مرة أخرى أو راسلني على واتساب.",
     "crm.ok": "تم التسجيل، شكراً لك. سأتواصل معك قريباً.",
     "crm.sending": "جارٍ الإرسال…",
@@ -469,7 +479,7 @@ const I18N = {
     "form.name": "الاسم الكامل", "form.email": "البريد الإلكتروني", "form.phone": "الهاتف / واتساب", "form.company": "اسم مشروعك أو علامتك التجارية",
     "form.service": "ماذا تحتاج؟", "form.budget": "الميزانية التقديرية (تبدأ من 4,500 د.ل)", "form.timeline": "المدة الزمنية", "form.choose": "اختر…",
     "form.t1": "بأسرع وقت", "form.t2": "١ – ٢ شهر", "form.t3": "٣ أشهر أو أكثر",
-    "form.date": "التاريخ المفضل", "form.format": "نوع الجلسة", "form.online": "أونلاين (مكالمة فيديو)", "form.inperson": "حضورياً",
+    "form.date": "متى يناسبك؟", "form.format": "نوع الجلسة", "form.online": "أونلاين (مكالمة فيديو)", "form.inperson": "حضورياً",
     "form.message": "رسالتك", "form.send": "إرسال الطلب", "form.req": "هذا الحقل مطلوب", "form.emailErr": "يرجى إدخال بريد صحيح",
     "form.thanks": "شكراً لك!", "form.thanksP": "طلبك جاهز. اضغط الزر بالأسفل لإرساله، وسأتواصل معك خلال ٢٤–٤٨ ساعة.",
     "form.thanksSent": "تم إرسال طلبك. سأتواصل معك خلال ٢٤–٤٨ ساعة.",
@@ -1403,7 +1413,7 @@ function buildMessage(d) {
   add(L("form.company"), d.company);
   add("Services", d.services);
   if (formMode === "project") { add(L("form.budget"), d.budget); add(L("form.timeline"), d.timeline); }
-  else { add(L("form.date"), d.date); add(L("form.format"), d.format); }
+  else { add("Preferred time", [d.when, d.date].filter(Boolean).join(" — ")); add(L("form.format"), d.format); }
   out.push("", d.message);
   return out.join("\n");
 }
@@ -1604,7 +1614,14 @@ $("#pathsToggle").addEventListener("click", () => {
   $("#viewAllWork").addEventListener("click", () => { applyFilter("all"); showProject(0, false); openModal("projectModal"); });
 
   $("#toTop").addEventListener("click", () => scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }));
-  $("#contactForm").addEventListener("submit", submitContact);
+$("#contactForm").addEventListener("submit", submitContact);
+$("#contactForm").addEventListener("change", (e) => {
+  if (e.target.name !== "when") return;
+  const dt = $(".when__date", $("#contactForm"));
+  dt.hidden = e.target.value !== "Specific date";
+  if (!dt.hidden) { dt.min = new Date().toISOString().slice(0, 10); try { dt.showPicker && dt.showPicker(); } catch (_) {} }
+  else dt.value = "";
+});
   $("#contactForm").addEventListener("input", (e) => e.target.closest(".field")?.classList.remove("is-invalid"));
   $("#notifyForm").addEventListener("submit", submitNotify);
   $$("form[data-crm]").forEach((f) => { f.addEventListener("submit", submitCrm); f.addEventListener("input", (e) => e.target.closest(".field")?.classList.remove("is-invalid")); });
