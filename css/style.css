@@ -1127,3 +1127,53 @@ html[lang="ar"] .hero__eyebrow { letter-spacing: 0; font-size: 1rem; }
 .when__opt input:focus-visible + span { outline: 2px solid var(--yellow); outline-offset: 2px; }
 .when__date { margin-top: 10px; width: 100%; padding: .85em 1em; border: 1.5px solid #e1e1e1; border-radius: 2px; background: #fafafa; font: inherit; min-height: 46px; }
 .when__date[hidden] { display: none; }
+
+/* Instagram as a reels row: vertical 9:16 cards, play badge, caption (2026-12-01) */
+.ig__grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: var(--sp-5); }
+.ig__item { position: relative; display: block; aspect-ratio: 9 / 16; overflow: hidden; background: #111; border-radius: 2px; color: #fff; }
+.ig__item img, .ig__item video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .35s; }
+.ig__item video { opacity: 0; }
+.ig__item.is-playing video { opacity: 1; }
+.ig__item::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.78) 0%, rgba(0,0,0,0) 45%); pointer-events: none; }
+.ig__item:hover img { opacity: .9; }
+.ig__badge { position: absolute; top: 10px; inset-inline-end: 10px; z-index: 2; width: 30px; height: 30px; display: grid; place-items: center; background: rgba(0,0,0,.55); border-radius: 50%; }
+.ig__badge svg { width: 14px; height: 14px; fill: #fff; }
+.ig__badge--album svg { fill: none; stroke: #fff; stroke-width: 1.8; }
+.ig__badge--album svg path { fill: #fff; stroke: none; }
+.ig__cap { position: absolute; inset-inline: 12px; bottom: 12px; z-index: 2; font-size: .8rem; font-weight: 500; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ig__item:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+@media (max-width: 900px) {
+  .ig__grid { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -16px; padding: 0 16px 6px; scrollbar-width: none; }
+  .ig__grid::-webkit-scrollbar { display: none; }
+  .ig__item { flex: 0 0 42vw; scroll-snap-align: start; }
+}
+@media (max-width: 680px) { .ig__item { flex-basis: 46vw; } }
+
+/* Phone hero v3 (Issa, 2026-12-01): large photo on the start side (left in English, right in Arabic),
+   headline + subline stacked beside it, buttons full width underneath */
+@media (max-width: 680px) {
+  .hero__inner {
+    display: grid; grid-template-columns: 48% 1fr; column-gap: 14px;
+    grid-template-areas: "photo eyebrow" "photo title" "photo lead" "act act";
+    grid-template-rows: 1fr auto auto auto;
+    padding-top: calc(var(--header-h) + 6px);
+  }
+  .hero__content { display: contents; }
+  .hero__visual {
+    grid-area: photo; order: 0; width: auto; height: 360px; margin: 0; margin-inline-start: -16px;
+    border-bottom: 0; align-self: end; justify-content: flex-start; overflow: visible;
+  }
+  .hero__photo { height: 100%; width: auto; max-width: none; object-position: bottom; }
+  .hero__eyebrow { grid-area: eyebrow; align-self: end; margin-bottom: 6px; font-size: .78rem; }
+  html[lang="ar"] .hero__eyebrow { font-size: .9rem; }
+  .hero__title { grid-area: title; font-size: clamp(1.45rem, 6.6vw, 1.8rem); line-height: 1.25; margin-bottom: 8px; }
+  html[lang="ar"] .hero__title { line-height: 1.4; }
+  .hero__lead { grid-area: lead; align-self: start; font-size: .86rem; line-height: 1.6; margin-bottom: 18px; max-width: none; }
+  .hero__actions { grid-area: act; margin-top: 4px; margin-bottom: 24px; }
+  .hero__glow, html[dir="rtl"] .hero__glow { width: 520px; height: 520px; left: -240px; right: auto; top: 20px; bottom: auto; }
+}
+@media (max-width: 680px) {
+  .hero__visual { overflow: hidden; height: 340px; width: calc(100% + 16px); }
+  .hero__photo { width: 100%; height: 100%; object-fit: cover; object-position: 42% bottom; }
+  .hero__eyebrow, .hero__title, .hero__lead { position: relative; z-index: 2; }
+}
