@@ -705,13 +705,13 @@ if (finePointer) {
 }
 
 function renderClients() {
-  const imgs = DATA.clients.map((c) => `<img src="assets/logos/${c}.png" alt="Client logo" loading="lazy" />`).join("");
+  const imgs = DATA.clients.map((c) => `<img src="assets/logos/${c}.png" alt="Client logo" loading="lazy" decoding="async" />`).join("");
   $("#clientsTrack").innerHTML = imgs + imgs.replace(/alt="Client logo"/g, 'alt="" aria-hidden="true"');
 }
 
 function renderPartners() {
   $("#partners").innerHTML = DATA.partners
-    .map((p, i) => `<div class="partner" data-reveal data-delay="${i % 2}"><img src="assets/partners/${p.img}.png" alt="${esc(p.name)}" loading="lazy" /></div>`)
+    .map((p, i) => `<div class="partner" data-reveal data-delay="${i % 2}"><img src="assets/partners/${p.img}.png" alt="${esc(p.name)}" loading="lazy" decoding="async" /></div>`)
     .join("");
 }
 
@@ -760,7 +760,7 @@ function renderCases() {
       const rows = ["before", "decision", "after"].filter((k) => d[k])
         .map((k) => `<div class="case__row"><dt>${t("cases." + k)}</dt><dd>${esc(d[k])}</dd></div>`).join("");
       return `<article class="case" data-reveal>
-        <button type="button" class="case__media" data-project="${cs.p}" aria-label="${esc(c.t)}"><img src="${projectImg(p)}" alt="${esc(c.t)}" loading="lazy" /></button>
+        <button type="button" class="case__media" data-project="${cs.p}" aria-label="${esc(c.t)}"><img src="${projectImg(p)}" alt="${esc(c.t)}" loading="lazy" decoding="async" /></button>
         <div class="case__body">
           <span class="case__num">0${i + 1}</span>
           <h3>${esc(c.t)}</h3>
@@ -783,7 +783,7 @@ function renderCaseCards() {
     .map((cs, i) => {
       const p = DATA.projects[cs.p], c = p[lang];
       return `<a class="case-card" href="case-${cs.slug}.html" data-reveal data-delay="${i}">
-        <div class="case-card__media"><img src="${projectImg(p)}" alt="${esc(c.t)}" loading="lazy" /></div>
+        <div class="case-card__media"><img src="${projectImg(p)}" alt="${esc(c.t)}" loading="lazy" decoding="async" /></div>
         <span class="case__num">0${i + 1}</span>
         <h3>${esc(c.t)}</h3>
         <span class="case-card__more">${t("cases.read")} <i class="arr">↗</i></span>
@@ -822,7 +822,7 @@ function renderReel() {
   const card = (i) => {
     const p = DATA.projects[i], c = p[lang];
     return `<button type="button" class="reel__card" data-project="${i}" aria-label="${esc(c.t)}">
-      <span class="reel__media"><img src="${projectImg(p)}" alt="" loading="lazy" /></span>
+      <span class="reel__media"><img src="${projectImg(p)}" alt="" loading="lazy" decoding="async" /></span>
       <span class="reel__title">${esc(c.t)}</span>
       <span class="reel__tag">${esc(t("filter." + p.cat))}</span>
     </button>`;
@@ -859,7 +859,7 @@ grid.innerHTML = posts
     const video = q.mediaType === "VIDEO";
     const badge = video ? `<span class="ig__badge">${PLAY}</span>` : q.mediaType === "CAROUSEL_ALBUM" ? `<span class="ig__badge ig__badge--album">${ALBUM}</span>` : "";
     return `<a class="ig__item${video ? " ig__item--video" : ""}" href="${esc(q.permalink)}" target="_blank" rel="noopener" aria-label="${esc(cap || "Instagram")}">
-      <img src="${esc(img)}" alt="" loading="lazy" />
+      <img src="${esc(img)}" alt="" loading="lazy" decoding="async" />
       ${video && finePointer && !reduced ? `<video muted playsinline loop preload="none" src="${esc(q.mediaUrl)}"></video>` : ""}
       ${badge}
       ${cap ? `<span class="ig__cap" dir="auto">${esc(cap)}</span>` : ""}
@@ -897,7 +897,7 @@ const projectImg = (p) => p.src || `assets/work/${p.img}.jpg`;
 function projectCard(p, idx, dark = false, delay = 0) {
   const c = p[lang];
   return `<article class="card${dark ? " card--dark" : ""}" data-project="${idx}" data-cat="${p.cat}" data-reveal data-delay="${delay}" data-cursor="view" tabindex="0" role="button" aria-label="${esc(c.t)}">
-    <div class="card__media"><img src="${projectImg(p)}" alt="${esc(c.t)}" loading="lazy" /></div>
+    <div class="card__media"><img src="${projectImg(p)}" alt="${esc(c.t)}" loading="lazy" decoding="async" /></div>
     <div class="card__body">
       <h3>${esc(c.t).replace(" | ", " | <br/>")}</h3>
       <div class="card__meta"><span>${esc(c.c)}</span><span class="tag">${esc(p.tags[0])}</span></div>
@@ -976,7 +976,7 @@ function renderTestimonials() {
         <div class="quote__mark">“</div>
         <blockquote><p>${esc(q[lang])}</p></blockquote>
         <div class="quote__mark quote__mark--end">”</div>
-        <figcaption class="quote__author">${q.photo ? `<img class="avatar avatar--photo" src="${esc(q.photo)}" alt="${esc(nm)}" loading="lazy" />` : `<span class="avatar">${esc(initials)}</span>`}<div><strong>${esc(nm)}</strong><span>${esc(rl)}</span></div></figcaption>
+        <figcaption class="quote__author">${q.photo ? `<img class="avatar avatar--photo" src="${esc(q.photo)}" alt="${esc(nm)}" loading="lazy" decoding="async" />` : `<span class="avatar">${esc(initials)}</span>`}<div><strong>${esc(nm)}</strong><span>${esc(rl)}</span></div></figcaption>
       </figure>`;
     })
     .join("");
@@ -1153,6 +1153,7 @@ function onScroll() {
     const y = scrollY;
     const max = document.documentElement.scrollHeight - innerHeight;
     const p = max > 0 ? y / max : 0;
+    const tlRect = has("timeline") ? $("#timeline").getBoundingClientRect() : null;
     $("#scrollProgress").style.transform = `scaleX(${p})`;
     $("#toTopBar").style.strokeDashoffset = 138.2 * (1 - p);
     $("#toTop").classList.toggle("is-visible", y > 700);
@@ -1161,11 +1162,12 @@ function onScroll() {
     lastY = y;
 
     // timeline progress
-    const tl = $("#timeline");
-    const r = tl.getBoundingClientRect();
-    const prog = Math.min(Math.max((innerHeight * 0.75 - r.top) / (r.height * 0.9), 0), 1);
-    $("#timelineFill").style.transform = `scaleX(${prog})`;
-    $$(".step", tl).forEach((s, i, arr) => s.classList.toggle("is-active", prog >= i / arr.length + 0.02 || prog === 1));
+    if (tlRect) {
+      const tl = $("#timeline"), r = tlRect;
+      const prog = Math.min(Math.max((innerHeight * 0.75 - r.top) / (r.height * 0.9), 0), 1);
+      $("#timelineFill").style.transform = `scaleX(${prog})`;
+      $$(".step", tl).forEach((s, i, arr) => s.classList.toggle("is-active", prog >= i / arr.length + 0.02 || prog === 1));
+    }
 
     // parallax
     if (false) {
