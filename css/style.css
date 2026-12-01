@@ -1010,3 +1010,75 @@ html[lang="ar"] .hero__eyebrow { letter-spacing: 0; font-size: 1rem; }
   :root { --sp-5: 36px; --sp-4: 24px; }
   .pcard, .path, .fit__col, .product { padding: var(--sp-3); }
 }
+
+/* =========================================================
+   Mobile structure pass (2026-12-01): shorter pages, clear order, no overlaps
+   ========================================================= */
+@media (max-width: 680px) {
+  :root { --sp-7: 56px; --sp-6: 48px; --header-h: 68px; }
+  .container { width: min(100% - 32px, var(--container)); }
+
+  /* hero: headline + actions first, photo compact underneath, nothing overlapping */
+  .hero { min-height: 0; }
+  .hero__inner { padding-top: calc(var(--header-h) + 28px); padding-bottom: 0; row-gap: 0; }
+  .hero__content { padding-top: 0; padding-bottom: 8px; }
+  .hero__title { font-size: clamp(2rem, 9vw, 2.5rem); margin-bottom: 14px; }
+  .hero__lead { margin-bottom: 26px; font-size: 1rem; }
+  .hero__actions { gap: 10px; }
+  .hero__actions .btn { width: 100%; justify-content: center; }
+  .hero__visual { margin-top: 8px; }
+  .hero__photo { max-width: 300px; max-height: 340px; margin-inline: auto; }
+  .hero__badge { display: none; }
+  .hero__bottom { position: static; padding: 14px 0 18px; border-top: 1px solid #222; justify-content: space-between; font-size: .8rem; gap: 12px; }
+  .hero__role { text-align: end; opacity: .75; }
+
+  /* impact: title, numbers, then the text before the map */
+  .stats { margin-block: 28px 36px; row-gap: 26px; }
+  .stat { padding-inline: 12px; }
+  .stat__num { font-size: 2.4rem; }
+  .borders { gap: 18px; }
+  .borders__text { order: -1; }
+  .borders__text .h-lg { font-size: 1.5rem; }
+
+  .borders__text p { margin-top: 8px; max-width: none; }
+  .map__legend { margin-top: 10px; }
+
+  /* case studies: swipeable row instead of three full-screen cards */
+  .case-cards { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -16px; padding: 4px 16px 8px; scrollbar-width: none; }
+  .case-cards::-webkit-scrollbar { display: none; }
+  .case-card { flex: 0 0 82%; scroll-snap-align: start; padding-top: 14px; }
+  .case-card__media { margin-bottom: 12px; }
+
+  /* testimonials: tighter cards */
+  .quote { width: 84vw; padding: 22px 20px; }
+  .quote blockquote p { font-size: .92rem; line-height: 1.7; }
+  .quote__author { padding-top: 16px; }
+
+  /* problem, paths, fit: compact cards */
+  .problem__grid { gap: 12px; }
+  .pcard h3 { margin: 12px 0 6px; }
+  .problem__foot { padding: 20px; }
+  .path .btn { width: 100%; justify-content: center; }
+  .paths__row { flex-wrap: wrap; }
+
+  /* work reel: smaller cards so two rows fit the screen */
+  .reel__card { width: 62vw; }
+  .reel__title { font-size: .88rem; }
+
+  /* about: photo shorter */
+  .about-me .consult__media { min-height: 260px; max-height: 320px; }
+
+  /* case pages */
+  .case-page { padding-top: calc(var(--header-h) + 24px); }
+  .case-page__media { aspect-ratio: 4 / 3; }
+  .case-page__links { flex-direction: column; gap: 12px; }
+
+  /* footer & floating button */
+  .footer__nav { flex-wrap: wrap; gap: 10px 18px; justify-content: center; }
+  .to-top { width: 42px; height: 42px; bottom: 16px; inset-inline-end: 16px; }
+  .to-top svg { width: 42px; height: 42px; }
+
+  /* touch targets */
+  .nav__link, .mobile-menu__nav a, .footer__nav a { min-height: 40px; display: inline-flex; align-items: center; }
+  .map__chips button { min-height: 40px; }
+}
