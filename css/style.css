@@ -1254,3 +1254,45 @@ h1, h2, h3, .h-xl, .h-lg, .hero__title, .stat__num, .mini-stats strong, .btn, .n
 
 /* Zalando at one width everywhere: SemiExpanded (Issa, 2026-12-01) */
 h1, h2, h3, .h-xl, .h-lg, .hero__title, .stat__num, .mini-stats strong, .btn, .nav__link, .eyebrow, .hero__eyebrow { font-stretch: semi-expanded; }
+
+/* Arabic typeface: Swissra (Issa, 2026-12-01 — he will buy the web licence). Arabic letters only; Latin stays Zalando Sans. */
+@font-face { font-family: "Swissra"; src: url("../assets/fonts/swissra-light.ttf") format("truetype"); font-weight: 300; font-style: normal; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F; }
+@font-face { font-family: "Swissra"; src: url("../assets/fonts/swissra-normal.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F; }
+@font-face { font-family: "Swissra"; src: url("../assets/fonts/swissra-medium.ttf") format("truetype"); font-weight: 500 600; font-style: normal; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F; }
+@font-face { font-family: "Swissra"; src: url("../assets/fonts/swissra-bold.ttf") format("truetype"); font-weight: 700 900; font-style: normal; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F; }
+html[lang="ar"] { --font: "Zalando Sans", "Swissra", "Readex Pro", system-ui, sans-serif; }
+html[lang="ar"] .h-xl, html[lang="ar"] .h-lg, html[lang="ar"] .hero__title { font-weight: 700; line-height: 1.35; }
+
+/* Phone hero v5: text on top, the full portrait under it (face and body whole, a slight bleed off the start edge),
+   buttons over the lower edge of the photo on a dark fade. Nothing overlaps the face (2026-12-01) */
+@media (max-width: 680px) {
+  .hero, .hero__inner { min-height: min(100svh, 860px); }
+  .hero { overflow: hidden; }
+  .hero__inner { display: flex; flex-direction: column; padding-top: calc(var(--header-h) + 24px); padding-bottom: 0; }
+  .hero__content { display: contents; }
+  .hero__eyebrow, .hero__title, .hero__lead,
+  html[dir="ltr"] .hero__eyebrow, html[dir="ltr"] .hero__title, html[dir="ltr"] .hero__lead { width: 100%; max-width: 30ch; margin-inline-start: 0; }
+  .hero__title { max-width: 14ch; }
+  html[dir="ltr"] .hero__title { max-width: 15ch; }
+  .hero__lead { margin-bottom: auto; }
+  .hero__visual, html[dir="ltr"] .hero__visual, html[dir="rtl"] .hero__visual {
+    position: relative; z-index: 1; inset: auto; left: auto; right: auto; bottom: auto;
+    order: 4; width: 100vw; height: auto; margin: -4vw -16px 0; flex: none; pointer-events: none;
+  }
+  .hero__photo, html[dir="rtl"] .hero__photo {
+    position: relative; inset: auto; left: auto; right: auto; display: block;
+    width: 100%; height: auto; max-height: none; object-fit: contain;
+  }
+  /* the subject sits at 22%–89% of the image width: let only a sliver of the shoulder leave the screen */
+  html[dir="rtl"] .hero__photo { transform: translateX(13vw) !important; }
+  html[dir="ltr"] .hero__photo { transform: translateX(-24vw) !important; }
+  .hero__badge { display: none; }
+  .hero .hero__actions { order: 5; align-self: stretch; width: auto; margin-top: -118px; padding-top: 72px; }
+}
+@media (max-width: 680px) {
+  /* the phone-hero button rules must not leak into the final CTA */
+  .cta .hero__actions { background: none; margin: 28px 0 0; padding: 0; }
+}
+@media (max-width: 680px) {
+  .hero .hero__eyebrow, .hero .hero__title, .hero .hero__lead { align-self: flex-start; margin-left: 0; margin-right: 0; }
+}
