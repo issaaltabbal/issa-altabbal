@@ -1247,3 +1247,7 @@ html[lang="ar"] body, html[lang="ar"] .lead { line-height: 1.75; }
    Zalando comes first so Latin letters and numbers use it on Arabic pages too; Arabic letters fall through to Readex Pro. */
 :root { --font: "Zalando Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
 html[lang="ar"] { --font: "Zalando Sans", "Readex Pro", system-ui, sans-serif; }
+
+/* Wider Zalando (Issa, 2026-12-01): headings Expanded, reading text SemiExpanded for comfortable reading */
+body { font-stretch: semi-expanded; }
+h1, h2, h3, .h-xl, .h-lg, .hero__title, .stat__num, .mini-stats strong, .btn, .nav__link, .eyebrow, .hero__eyebrow { font-stretch: expanded; }
