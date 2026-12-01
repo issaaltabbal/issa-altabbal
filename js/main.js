@@ -661,6 +661,22 @@ function initMap() {
     clearTimeout(mapState.idle);
     mapState.idle = setTimeout(() => mapState.inView && mapTour(true), 9000);
   };
+// Desktop: show a country's details on hover; touch screens keep tap-to-show.
+if (finePointer) {
+  let hideT = null;
+  wrap.addEventListener("mouseover", (e) => {
+    const pin = e.target.closest(".map__pin");
+    if (!pin) return;
+    clearTimeout(hideT);
+    if (mapState.active !== +pin.dataset.i) goMap(+pin.dataset.i, true);
+  });
+  wrap.addEventListener("mouseout", (e) => {
+    const pin = e.target.closest(".map__pin");
+    if (!pin || (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(".map__pin"))) return;
+    clearTimeout(hideT);
+    hideT = setTimeout(() => goMap(-1, true), 250);
+  });
+}
   wrap.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-i]");
     if (b) return userPick(+b.dataset.i);
