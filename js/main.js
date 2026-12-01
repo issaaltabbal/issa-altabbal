@@ -14,6 +14,8 @@ const CONFIG = {
   web3formsKey: "6799771b-2e85-4d53-b710-5b24639f64cb",
   // Latest Instagram posts: paste the JSON feed URL from behold.so here (e.g. "https://feeds.behold.so/XXXX").
   // Empty = the section shows a "Follow on Instagram" link instead of posts.
+  // CRM (Google Sheets via Apps Script): paste the Web app URL ending in /exec. Empty = forms with data-crm fall back to email (Web3Forms).
+  crmUrl: "",
   instagramFeed: "https://feeds.behold.so/Ymdl2LqyLMOvfrWDpQab",
   instagramProfile: "https://www.instagram.com/issa.altabbal/",
   email: "",              // e.g. "hello@yourdomain.com"
@@ -204,17 +206,17 @@ projects: [
 // Case studies: p = index in projects. Fill before / decision / after from real facts only.
 // Empty fields are hidden on the site. TODO(Issa): supply the missing parts listed in each entry.
 cases: [
-  { p: 0, // LNET — TODO: what changed after the refresh (client feedback, rollout, results)
+  { slug: "lnet", p: 0, // LNET — TODO: what changed after the refresh (client feedback, rollout, results)
     en: { before: "An established brand that people already recognised, but with a logo geometry and visual system that were not consistent across digital and physical applications.",
           decision: "Refresh, not rebuild: keep the recognition the brand had earned, refine the logo geometry, and build a consistent, scalable visual system.", after: "" },
     ar: { before: "علامة قائمة يعرفها جمهورها، لكن هندسة شعارها ونظامها البصري لم يكونا متسقين بين التطبيقات الرقمية والمطبوعة.",
           decision: "تحديث لا إعادة بناء: الحفاظ على ما بنته العلامة من تعرّف، وضبط هندسة الشعار، وبناء نظام بصري متسق وقابل للتوسع.", after: "" } },
-  { p: 3, // Falso — TODO: why the rebrand was needed, and what changed after it
+  { slug: "falso", p: 3, // Falso — TODO: why the rebrand was needed, and what changed after it
     en: { before: "Falso started in 2019 as an initiative of the Libyan Center for Freedom of the Press, monitoring journalistic content, hate speech and misinformation in Libyan media.",
           decision: "A rebrand with full brand guidelines, giving the platform one clear identity for its research and public-awareness work.", after: "" },
     ar: { before: "بدأت «فالصو» عام 2019 كمبادرة من المركز الليبي لحرية الصحافة، لرصد المحتوى الصحفي وخطاب الكراهية والمعلومات المضللة في الإعلام الليبي.",
           decision: "إعادة بناء العلامة مع دليل هوية كامل، لتحصل المنصة على هوية واحدة واضحة لعملها البحثي والتوعوي.", after: "" } },
-  { p: 1, // Hanan Esbaga — TODO: the situation before, and what changed after
+  { slug: "hanan", p: 1, // Hanan Esbaga — TODO: the situation before, and what changed after
     en: { before: "",
           decision: "A custom Arabic logotype for “Hanan”, a symbol of two hummingbirds with a lily, and a Moroccan-Islamic frame. The aim: reflect softness and devotion while keeping a refined, premium presence.", after: "" },
     ar: { before: "",
@@ -267,6 +269,26 @@ testimonials: [
 
 const I18N = {
   en: {
+    "crm.err": "Couldn’t send. Please try again or message me on WhatsApp.",
+    "crm.ok": "You’re on the list. Thank you!",
+    "crm.sending": "Sending…",
+    "crm.submit": "Add me to the list",
+    "crm.consent": "I agree that Issa may contact me about this.",
+    "crm.b5": "Other",
+    "crm.b4": "Student / learner",
+    "crm.b3": "Freelancer",
+    "crm.b2": "New business / launching",
+    "crm.b1": "Established business",
+    "crm.business": "Your business",
+    "crm.phone": "WhatsApp (optional)",
+    "crm.title": "Join the waiting list",
+    "productsPage.lead": "I’m preparing tools, guides and courses that help founders think clearly about their brand before any design work. Leave your email to hear first when they launch.",
+    "productsPage.title": "Digital products and courses, in preparation.",
+    "productsPage.eyebrow": "PRODUCTS & COURSES",
+    "cases.next": "MORE CASE STUDIES",
+    "cases.back": "← All work",
+    "cases.read": "Read the case study",
+    "cases.homeTitle": "Three projects, up close.",
     "cases.after": "What changed",
     "cases.decision": "The decision and why",
     "cases.before": "The situation",
@@ -348,6 +370,26 @@ const I18N = {
     "about.modalList": ["Awareness", "Clarity", "Professionalism", "Integrity", "Excellence", "Growth", "Impact"],
   },
   ar: {
+    "crm.err": "لم يتم الإرسال. حاول مرة أخرى أو راسلني على واتساب.",
+    "crm.ok": "تم التسجيل، شكراً لك. سأتواصل معك قريباً.",
+    "crm.sending": "جارٍ الإرسال…",
+    "crm.submit": "سجّلني",
+    "crm.consent": "أوافق أن يتواصل معي عيسى بخصوص هذا المحتوى",
+    "crm.b5": "أخرى",
+    "crm.b4": "طالب / متعلم",
+    "crm.b3": "مستقل / فريلانسر",
+    "crm.b2": "مشروع جديد / قيد التأسيس",
+    "crm.b1": "مشروع قائم",
+    "crm.business": "نوع نشاطك",
+    "crm.phone": "واتساب (اختياري)",
+    "crm.title": "انضم لقائمة الانتظار",
+    "productsPage.lead": "أعمل على أدوات وأدلة وكورسات تساعد أصحاب المشاريع على التفكير في علاماتهم بوضوح قبل أي تصميم. اترك بريدك لتصلك أول الأخبار عند الإطلاق.",
+    "productsPage.title": "منتجات رقمية وكورسات، قيد الإعداد.",
+    "productsPage.eyebrow": "المنتجات والكورسات",
+    "cases.next": "دراسات حالة أخرى",
+    "cases.back": "→ كل الأعمال",
+    "cases.read": "اقرأ دراسة الحالة",
+    "cases.homeTitle": "ثلاثة مشاريع عن قرب.",
     "cases.after": "ما الذي تغيّر",
     "cases.decision": "القرار ولماذا",
     "cases.before": "الوضع",
@@ -433,7 +475,8 @@ const I18N = {
 /* ---------------------------------------------------------
    HELPERS
    --------------------------------------------------------- */
-const $ = (s, el = document) => el.querySelector(s);
+const $ = (s, el = document) => el.querySelector(s) || (el === document && /^#[\w-]+$/.test(s) ? document.createElement("div") : null);
+const has = (id) => !!document.getElementById(id);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -587,6 +630,7 @@ function mapTour(on) {
 
 function initMap() {
   const wrap = $(".map-wrap"), map = $("#map");
+  if (!wrap) return;
   const userPick = (i) => {
     goMap(i, true);
     mapTour(false);
@@ -689,14 +733,56 @@ function renderCases() {
     .join("");
 }
 
+function caseRows(d) {
+  return ["before", "decision", "after"].filter((k) => d[k])
+    .map((k) => `<div class="case__row"><dt>${t("cases." + k)}</dt><dd>${esc(d[k])}</dd></div>`).join("");
+}
+function renderCaseCards() {
+  if (!has("caseCards")) return;
+  $("#caseCards").innerHTML = DATA.cases
+    .map((cs, i) => {
+      const p = DATA.projects[cs.p], c = p[lang];
+      return `<a class="case-card" href="case-${cs.slug}.html" data-reveal data-delay="${i}">
+        <div class="case-card__media"><img src="${projectImg(p)}" alt="${esc(c.t)}" loading="lazy" /></div>
+        <span class="case__num">0${i + 1}</span>
+        <h3>${esc(c.t)}</h3>
+        <p class="case__client">${esc(c.c)}</p>
+        <span class="case-card__more">${t("cases.read")} <i class="arr">↗</i></span>
+      </a>`;
+    })
+    .join("");
+}
+function renderCaseDetail() {
+  const slug = document.body.dataset.case;
+  if (!slug || !has("caseBody")) return;
+  const idx = DATA.cases.findIndex((x) => x.slug === slug);
+  const cs = DATA.cases[idx];
+  if (!cs) return;
+  const p = DATA.projects[cs.p], c = p[lang];
+  document.title = `${c.t} — Issa Altabbal`;
+  $("#caseBody").innerHTML = `<p class="eyebrow eyebrow--sm">${t("cases.eyebrow")} · 0${idx + 1}</p>
+    <h1 class="h-lg case-page__title">${esc(c.t)}</h1>
+    <p class="case__client">${esc(c.c)}</p>
+    <div class="case-page__media"><img src="${projectImg(p)}" alt="${esc(c.t)}" /></div>
+    <div class="case-page__grid">
+      <dl>${caseRows(cs[lang])}</dl>
+      <div class="case-page__side">
+        ${c.d ? `<p>${esc(c.d)}</p>` : ""}
+        ${p.behance ? `<a class="pm__behance" href="${esc(p.behance)}" target="_blank" rel="noopener">${t("pm.behance")} ↗</a>` : ""}
+      </div>
+    </div>`;
+  $("#caseNext").innerHTML = `<p class="eyebrow eyebrow--sm">${t("cases.next")}</p><div class="case-page__links">` +
+    DATA.cases.filter((x) => x !== cs).map((x) => `<a href="case-${x.slug}.html">${esc(DATA.projects[x.p][lang].t)} <i class="arr">↗</i></a>`).join("") + `</div>`;
+}
+
 function renderFit() {
   $("#fitYes").innerHTML = DATA.fit.yes[lang].map((x) => `<li>${esc(x)}</li>`).join("");
   $("#fitNo").innerHTML = DATA.fit.no[lang].map((x) => `<li>${esc(x)}</li>`).join("");
 }
 
 async function renderInstagram() {
+  if (!has("igGrid")) return;
   const grid = $("#igGrid");
-  if (!grid) return;
   const fallback = () => { grid.innerHTML = ""; grid.hidden = true; $("#igEmpty").hidden = false; };
   if (!CONFIG.instagramFeed) return fallback();
   try {
@@ -850,6 +936,7 @@ function renderSocials() {
    --------------------------------------------------------- */
 function splitHeroTitle() {
   const h = $("[data-split]");
+  if (!h) return;
   const parts = t("hero.title").split(/<br\s*\/?>/i);
   let k = 0;
   h.innerHTML = parts
@@ -875,6 +962,8 @@ function applyLang(next, first = false) {
   renderFit();
   renderValues();
   renderCases();
+  renderCaseCards();
+  renderCaseDetail();
   renderServices();
   renderWork();
   renderProcess();
@@ -1327,8 +1416,43 @@ async function submitContact(e) {
   $("#contactModal").classList.add("is-success");
 }
 
+async function submitCrm(e) {
+  e.preventDefault();
+  const form = e.target;
+  if (!validate(form)) return;
+  const status = $(".crm-status", form), btn = $("[type=submit]", form);
+  const data = new URLSearchParams(new FormData(form));
+  if (data.get("website")) return; // bot trap
+  data.set("lang", lang);
+  if (!data.get("consent")) data.set("consent", "no");
+  if (!data.get("source")) {
+    const ref = new URLSearchParams(location.search).get("utm_source");
+    data.set("source", ref || (document.referrer ? new URL(document.referrer).hostname : "الموقع / مباشر"));
+  }
+  btn.disabled = true;
+  status.textContent = t("crm.sending");
+  try {
+    if (CONFIG.crmUrl) {
+      await fetch(CONFIG.crmUrl, { method: "POST", mode: "no-cors", body: data });
+    } else if (CONFIG.web3formsKey) {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ ...Object.fromEntries(data), access_key: CONFIG.web3formsKey, subject: "Waiting list — " + (data.get("item") || ""), from_name: "Issa Altabbal website" }),
+      });
+      if (!res.ok) throw new Error(res.status);
+    } else throw new Error("no endpoint");
+    form.reset();
+    status.textContent = t("crm.ok");
+  } catch (_) {
+    status.textContent = t("crm.err");
+  } finally {
+    btn.disabled = false;
+  }
+}
+
 async function submitNotify(e) {
   e.preventDefault();
+  if (e.target.hasAttribute("data-crm")) return; // handled by submitCrm
   const form = e.target, input = $("input", form);
   const v = input.value.trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) {
@@ -1381,7 +1505,7 @@ function bindEvents() {
       setTimeout(() => {
         const r = form.getBoundingClientRect();
         if (r.top < 0 || r.bottom > innerHeight) window.scrollTo({ top: targetY(), behavior: "auto" });
-        if (byMouse) form.querySelector("input").focus({ preventScroll: true });
+        if (byMouse) form.querySelector("input:not([type=hidden]):not(.hp)").focus({ preventScroll: true });
       }, 900);
       form.classList.remove("is-pulse"); void form.offsetWidth; form.classList.add("is-pulse");
       return;
@@ -1448,6 +1572,7 @@ $("#pathsToggle").addEventListener("click", () => {
   $("#contactForm").addEventListener("submit", submitContact);
   $("#contactForm").addEventListener("input", (e) => e.target.closest(".field")?.classList.remove("is-invalid"));
   $("#notifyForm").addEventListener("submit", submitNotify);
+  $$("form[data-crm]").forEach((f) => { f.addEventListener("submit", submitCrm); f.addEventListener("input", (e) => e.target.closest(".field")?.classList.remove("is-invalid")); });
 
   // swipe in project modal
   let tx = 0;
@@ -1500,7 +1625,7 @@ function init() {
   renderInstagram();
   applyLang(lang, true);
   $$("[data-count]").forEach((el) => countIO.observe(el));
-  $$("main section[id]").forEach((s) => navIO.observe(s));
+  if (!document.body.dataset.page) $$("main section[id]").forEach((s) => navIO.observe(s));
   bindEvents();
   initRails();
   // Pointer effects (custom cursor, magnetic buttons, tilt, hero follow) are off by design: calm, serious feel.
