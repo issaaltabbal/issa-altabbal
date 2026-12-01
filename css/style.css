@@ -1115,3 +1115,15 @@ html[lang="ar"] .hero__eyebrow { letter-spacing: 0; font-size: 1rem; }
 
 /* No top rule on case cards (Issa, 2026-12-01) */
 .case-card, .case { border-top: 0 !important; padding-top: 0 !important; }
+
+/* Consultation timing: quick choices instead of typing a date (2026-12-01) */
+.form__row .field--when { grid-column: 1 / -1; }
+.when { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+.when__opt { position: relative; cursor: pointer; }
+.when__opt input { position: absolute; opacity: 0; pointer-events: none; }
+.when__opt span { display: inline-flex; align-items: center; min-height: 40px; padding: .45em 1em; border: 1.5px solid #e1e1e1; border-radius: 2px; font-size: .88rem; font-weight: 500; transition: border-color .2s, background .2s, color .2s; }
+.when__opt:hover span { border-color: #111; }
+.when__opt input:checked + span { background: #111; color: #fff; border-color: #111; }
+.when__opt input:focus-visible + span { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.when__date { margin-top: 10px; width: 100%; padding: .85em 1em; border: 1.5px solid #e1e1e1; border-radius: 2px; background: #fafafa; font: inherit; min-height: 46px; }
+.when__date[hidden] { display: none; }
