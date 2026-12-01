@@ -753,7 +753,7 @@ function renderCaseCards() {
         <div class="case-card__media"><img src="${projectImg(p)}" alt="${esc(c.t)}" loading="lazy" /></div>
         <span class="case__num">0${i + 1}</span>
         <h3>${esc(c.t)}</h3>
-        ${/iwings/i.test(c.c) ? "" : `<p class="case__client">${esc(c.c)}</p>`}
+        <p class="case__client">${/iwings/i.test(c.c) ? "&nbsp;" : esc(c.c)}</p>
         <span class="case-card__more">${t("cases.read")} <i class="arr">↗</i></span>
       </a>`;
     })
