@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Issa Altabbal — Brand Designer &amp; Strategic Creative Partner</title>
-  <meta name="description" content="Issa Altabbal — Brand designer and strategic creative partner. I help ambitious businesses build brands that reflect their real strength. Start with the problem before the solution." />
+  <title>Issa Altabbal — Brand Strategy &amp; Visual Identity</title>
+  <meta name="description" content="Issa Altabbal — brand strategy and visual identity for companies that want to be clearly understood. Problem first, then the brand." />
   <meta name="theme-color" content="#000000" />
   <meta property="og:title" content="Issa Altabbal — Brand Designer" />
   <meta property="og:description" content="Designing Brands, Creating Impact." />
@@ -13,9 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=20261201" />
 </head>
-<body class="is-loading">
+<body class="is-loading" data-page="home">
 
   <!-- Preloader -->
   <div class="preloader" id="preloader" aria-hidden="true">
@@ -31,14 +31,13 @@
   <!-- Header -->
   <header class="header" id="header">
     <div class="container header__inner">
-      <a href="#home" class="header__logo" aria-label="Issa Altabbal — Home"><img src="assets/img/logo.png" alt="Issa Altabbal" /></a>
+      <a href="index.html" class="header__logo" aria-label="Issa Altabbal — Home"><img src="assets/img/logo.png" alt="Issa Altabbal" /></a>
       <nav class="nav" id="nav" aria-label="Main">
-<a href="#home" class="nav__link is-active" data-i18n="nav.home">Home</a>
-<a href="#work" class="nav__link" data-i18n="nav.work">My Work</a>
-<a href="#services" class="nav__link" data-i18n="nav.services">Services</a>
-<a href="#process" class="nav__link" data-i18n="nav.process">Method</a>
-<a href="#about" class="nav__link" data-i18n="nav.about">About</a>
-<a href="#contact" class="nav__link" data-i18n="nav.contact">Contact</a>
+        <a href="index.html" class="nav__link is-active" data-i18n="nav.home">Home</a>
+        <a href="work.html" class="nav__link" data-i18n="nav.work">My Work</a>
+        <a href="services.html" class="nav__link" data-i18n="nav.services">Services</a>
+        <a href="about.html" class="nav__link" data-i18n="nav.about">About</a>
+        <a href="products.html" class="nav__link" data-i18n="nav.products">Products</a>
         <span class="nav__indicator" id="navIndicator"></span>
       </nav>
       <div class="header__right">
@@ -60,12 +59,11 @@
   <!-- Mobile menu -->
   <div class="mobile-menu" id="mobileMenu">
     <nav class="mobile-menu__nav">
-      <a href="#home" data-i18n="nav.home">Home</a>
-      <a href="#work" data-i18n="nav.work">My Work</a>
-      <a href="#services" data-i18n="nav.services">Services</a>
-      <a href="#process" data-i18n="nav.process">Method</a>
-      <a href="#about" data-i18n="nav.about">About</a>
-      <a href="#contact" data-i18n="nav.contact">Contact</a>
+      <a href="index.html" class="is-active" data-i18n="nav.home">Home</a>
+      <a href="work.html" data-i18n="nav.work">My Work</a>
+      <a href="services.html" data-i18n="nav.services">Services</a>
+      <a href="about.html" data-i18n="nav.about">About</a>
+      <a href="products.html" data-i18n="nav.products">Products</a>
     </nav>
     <button class="btn btn--primary" data-open-contact="consult"><span data-i18n="cta.diagnose">Book A Diagnosis Session</span> <i class="arr">↗</i></button>
   </div>
@@ -82,7 +80,7 @@
           <p class="hero__lead" data-anim="hero" data-i18n="hero.lead">I help ambitious businesses build brands that reflect their real strength.</p>
           <div class="hero__actions" data-anim="hero">
             <button class="btn btn--primary" data-open-contact="consult"><span data-i18n="cta.diagnose">Book A Diagnosis Session</span> <i class="arr">↗</i></button>
-            <a class="btn btn--ghost" href="#work"><span data-i18n="cta.seeWork">See the work</span> <i class="arr">↗</i></a>
+            <a class="btn btn--ghost" href="work.html"><span data-i18n="cta.seeWork">See the work</span> <i class="arr">↗</i></a>
           </div>
         </div>
         <div class="hero__visual" id="heroVisual">
@@ -135,49 +133,17 @@
       </div>
     </section>
 
-    <!-- PARTNERS (part of impact & trust) -->
-    <section class="collab section section--dark" id="collaborations">
-      <div class="container collab__top">
-        <div class="collab__intro">
-          <p class="eyebrow" data-reveal data-i18n="collab.eyebrow">Selected Collaboration</p>
-          <h2 class="h-xl" data-reveal data-i18n-html="collab.title">Creative<br/>Partnerships</h2>
-          <p class="lead" data-reveal data-delay="1" data-i18n="collab.lead">Selected projects delivered with agencies and creative teams across the region.</p>
-          <div class="mini-stats" data-reveal data-delay="2">
-            <div><strong>+<span data-count="6">0</span></strong><span data-i18n-html="collab.s1">Creative<br/>Collaboration</span></div>
-            <div><strong>+<span data-count="28">0</span></strong><span data-i18n-html="collab.s2">Collaboration<br/>project</span></div>
-            <div><strong>+<span data-count="7">0</span></strong><span data-i18n-html="collab.s3">Industries<br/>Served</span></div>
-          </div>
-        </div>
-        <div class="partners" id="partners"></div>
-      </div>
-    </section>
-
-    <!-- 3. WORK -->
-    <section class="work section" id="work">
+    <!-- SELECTED CASES (home) -->
+    <section class="cases section" id="cases">
       <div class="container">
-        <p class="eyebrow" data-reveal data-i18n="work.eyebrow">Selected Work</p>
-        <h2 class="h-xl" data-reveal data-i18n="work.title">Work that started with a question, not a logo.</h2>
-        <div class="work__head">
-          <p class="lead lead--dark" data-reveal data-delay="1" data-i18n="work.lead">A selection from my Behance portfolio.</p>
-        </div>
-        <div class="filters" id="workFilters" data-reveal data-delay="2" role="tablist"></div>
-        <div class="work__grid" id="workGrid"></div>
+        <p class="eyebrow eyebrow--sm" data-reveal data-i18n="cases.eyebrow">CASE STUDIES</p>
+        <h2 class="h-lg" data-reveal data-i18n="cases.homeTitle">Three projects, up close.</h2>
+        <div class="case-cards" id="caseCards"></div>
         <div class="work__foot" data-reveal>
-          <button class="btn btn--outline-dark" id="viewAllWork"><span data-i18n="work.viewAll">View All Work</span> <i class="arr">↗</i></button>
-          <a class="btn btn--primary" href="https://www.behance.net/issaaltabbal" target="_blank" rel="noopener"><span data-i18n="work.behance">Full portfolio on Behance</span> <i class="arr">↗</i></a>
+          <a class="btn btn--outline-dark" href="work.html"><span data-i18n="work.viewAll">View All Work</span> <i class="arr">↗</i></a>
         </div>
       </div>
     </section>
-
-<!-- CASE STUDIES -->
-<section class="cases section" id="cases">
-  <div class="container">
-    <p class="eyebrow eyebrow--sm" data-reveal data-i18n="cases.eyebrow">CASE STUDIES</p>
-    <h2 class="h-lg" data-reveal data-i18n="cases.title">Three projects, up close.</h2>
-    <p class="lead lead--dark cases__lead" data-reveal data-delay="1" data-i18n="cases.lead">The situation, the decision and why.</p>
-    <div class="cases__list" id="casesList"></div>
-  </div>
-</section>
 
     <!-- 8. TESTIMONIALS -->
     <section class="testimonials section section--grey" id="testimonials">
@@ -200,128 +166,6 @@
       </div>
     </section>
 
-    <!-- 4. PROBLEM -->
-    <section class="problem section section--grey" id="problem">
-      <div class="container">
-        <p class="eyebrow eyebrow--sm" data-reveal data-i18n="problem.eyebrow">THE REAL PROBLEM</p>
-        <h2 class="h-lg" data-reveal data-i18n-html="problem.title">Sound familiar?</h2>
-        <p class="lead lead--dark problem__lead" data-reveal data-delay="1" data-i18n="problem.lead">Most strong businesses don’t have a design problem.</p>
-        <div class="problem__grid" id="problemGrid"></div>
-        <div class="problem__foot" data-reveal>
-          <p data-i18n="problem.foot">Recognise your business in one of these?</p>
-          <button class="btn btn--primary" data-open-contact="consult"><span data-i18n="cta.diagnose">Book A Diagnosis Session</span> <i class="arr">↗</i></button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. SERVICES (as situations) -->
-    <section class="services section section--dark" id="services">
-      <div class="services__glow"></div>
-      <div class="container">
-        <p class="eyebrow" data-reveal data-i18n="services.eyebrow">Services</p>
-        <h2 class="h-xl" data-reveal data-i18n="services.title">Where is your business today?</h2>
-        <div class="services__head">
-          <p class="lead" data-reveal data-delay="1" data-i18n="services.lead">Pick the situation closest to yours.</p>
-        </div>
-      </div>
-      <div class="container">
-        <div class="paths" id="pathsGrid"></div>
-        <div class="paths__row">
-          <button type="button" class="paths__more paths__toggle" id="pathsToggle" aria-expanded="false" data-reveal><span data-i18n="services.detail">What a project can include</span> <i>+</i></button>
-          <div class="arrows" id="pathsArrows" hidden>
-            <button class="arrow" data-scroll-prev="servicesTrack" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
-            <button class="arrow" data-scroll-next="servicesTrack" aria-label="Next"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
-          </div>
-        </div>
-      </div>
-      <div class="rail rail--collapsed" id="servicesTrack"></div>
-    </section>
-
-    <!-- 6. METHOD -->
-    <section class="process section" id="process">
-      <div class="container">
-        <p class="eyebrow eyebrow--sm" data-reveal data-i18n="process.eyebrow">METHOD</p>
-        <h2 class="h-lg process__title" data-reveal data-i18n-html="process.title">Understand. Decide.<br/>Then design<em>.</em></h2>
-        <p class="process__lead" data-reveal data-delay="1" data-i18n="process.lead">Every project follows the same order.</p>
-        <div class="timeline" id="timeline">
-          <div class="timeline__line"><span id="timelineFill"></span></div>
-          <div class="timeline__steps" id="timelineSteps"></div>
-        </div>
-        <div class="receive" data-reveal>
-          <div class="receive__head">
-            <h3><svg class="spark" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/></svg> <span data-i18n="receive.title">What You Receive</span></h3>
-            <p data-i18n="receive.sub">A brand system you can use and build on.</p>
-          </div>
-          <div class="receive__items" id="receiveItems"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. ABOUT ISSA -->
-    <section class="consult about-me" id="about">
-      <div class="consult__content">
-        <p class="eyebrow" data-reveal data-i18n="about.eyebrow">ABOUT</p>
-        <h2 class="h-xl" data-reveal data-i18n="about.title">I’m Issa. I start where the problem starts.</h2>
-        <div data-reveal data-delay="1">
-          <p data-i18n="about.p1">A branding specialist designing since 2017.</p>
-          <p data-i18n="about.p2">A brand is not a logo.</p>
-        </div>
-        <ul class="values" id="values" data-reveal data-delay="2"></ul>
-        <div class="about-me__actions" data-reveal data-delay="2">
-          <button class="btn btn--primary" data-open-contact="consult"><span data-i18n="cta.diagnose">Book A Diagnosis Session</span> <i class="arr">↗</i></button>
-          <button class="link-more" data-open-about><span data-i18n="about.more">More About me</span> <i class="chev">›</i></button>
-        </div>
-      </div>
-      <div class="consult__media" data-reveal="clip">
-        <img src="assets/img/office.jpg" alt="Issa Altabbal's studio" loading="lazy" />
-      </div>
-    </section>
-
-    <!-- 9. FIT -->
-    <section class="fit section section--dark" id="fit">
-      <div class="container">
-        <p class="eyebrow eyebrow--sm" data-reveal data-i18n="fit.eyebrow">BEFORE WE TALK</p>
-        <h2 class="h-lg" data-reveal data-i18n="fit.title">Are we a good fit?</h2>
-        <div class="fit__grid">
-          <div class="fit__col fit__col--yes" data-reveal data-delay="1"><h3 data-i18n="fit.yesTitle">We’re a great fit if you…</h3><ul id="fitYes"></ul></div>
-          <div class="fit__col fit__col--no" data-reveal data-delay="2"><h3 data-i18n="fit.noTitle">We’re probably not a fit if you…</h3><ul id="fitNo"></ul></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10. INSTAGRAM -->
-    <section class="ig section" id="instagram">
-      <div class="container">
-        <div class="ig__head">
-          <div>
-            <p class="eyebrow eyebrow--sm" data-reveal data-i18n="ig.eyebrow">INSTAGRAM</p>
-            <h2 class="h-lg" data-reveal data-i18n="ig.title">Thinking Out Loud</h2>
-            <p class="lead lead--dark ig__lead" data-reveal data-delay="1" data-i18n="ig.lead">Short notes on brands, business and better decisions.</p>
-          </div>
-          <a class="btn btn--outline-dark" href="https://www.instagram.com/issa.altabbal/" target="_blank" rel="noopener" data-reveal><span data-i18n="ig.follow">Follow on Instagram</span> <i class="arr">↗</i></a>
-        </div>
-        <div class="ig__grid" id="igGrid" hidden></div>
-        <a class="ig__empty" id="igEmpty" href="https://www.instagram.com/issa.altabbal/" target="_blank" rel="noopener" hidden>
-          <strong dir="ltr">@issa.altabbal</strong>
-          <span data-i18n="ig.empty">I share thoughts on branding and business on Instagram.</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- PRODUCTS (compact strip) -->
-    <section class="products products--compact section" id="products">
-      <div class="container">
-        <p class="eyebrow" data-reveal data-i18n="products.eyebrow">Products</p>
-        <h2 class="h-lg" data-reveal data-i18n="products.title">Branding Tools &amp; Resources</h2>
-        <p class="lead lead--dark" data-reveal data-delay="1" data-i18n="products.lead">Launching soon.</p>
-        <div class="products__grid" id="productsGrid"></div>
-        <form class="notify" id="notifyForm" data-reveal novalidate>
-          <input type="email" name="email" required data-i18n-ph="products.ph" placeholder="Your email address" aria-label="Email" />
-          <button class="btn btn--primary" type="submit"><span data-i18n="products.notify">Notify Me</span> <i class="arr">↗</i></button>
-        </form>
-      </div>
-    </section>
-
     <!-- 11. FINAL CTA -->
     <section class="cta" id="contact">
       <div class="container cta__inner">
@@ -340,14 +184,13 @@
   <!-- FOOTER -->
   <footer class="footer">
     <div class="container footer__top">
-      <a href="#home" class="header__logo"><img src="assets/img/logo.png" alt="Issa Altabbal" /></a>
+      <a href="index.html" class="header__logo"><img src="assets/img/logo.png" alt="Issa Altabbal" /></a>
       <nav class="footer__nav">
-        <a href="#home" data-i18n="nav.home">Home</a>
-        <a href="#work" data-i18n="nav.work">My Work</a>
-        <a href="#services" data-i18n="nav.services">Services</a>
-        <a href="#process" data-i18n="nav.process">Method</a>
-        <a href="#about" data-i18n="nav.about">About</a>
-        <a href="#contact" data-i18n="nav.contact">Contact</a>
+        <a href="index.html" class="is-active" data-i18n="nav.home">Home</a>
+        <a href="work.html" data-i18n="nav.work">My Work</a>
+        <a href="services.html" data-i18n="nav.services">Services</a>
+        <a href="about.html" data-i18n="nav.about">About</a>
+        <a href="products.html" data-i18n="nav.products">Products</a>
       </nav>
       <button class="lang__btn" data-toggle-lang><span class="js-lang-label">EN</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></button>
     </div>
@@ -355,7 +198,7 @@
     <div class="container footer__bottom">
       <p>© <span id="year"></span> Issa Altabbal. <span data-i18n="footer.rights">All rights reserved.</span></p>
       <div class="socials" id="socials"></div>
-      <a href="#home" class="to-top-link"><span data-i18n="footer.top">Back to top</span> ↑</a>
+      <a href="#" class="to-top-link"><span data-i18n="footer.top">Back to top</span> ↑</a>
     </div>
   </footer>
 
@@ -453,6 +296,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20261201"></script>
 </body>
 </html>
