@@ -902,3 +902,11 @@ body[data-page="products"] .products__grid { margin-top: 20px; }
 .crm-status { margin-top: 14px; font-weight: 600; min-height: 1.4em; }
 .hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
 @media (max-width: 680px) { .crm-form .form__row { grid-template-columns: 1fr; } }
+
+/* Testimonials: equal-height cards, author pinned to the bottom, round photos (2026-12-01) */
+.rail--testi { align-items: stretch; }
+.quote { display: flex; flex-direction: column; }
+.quote blockquote { flex: 0 0 auto; }
+.quote__author { margin-top: auto; padding-top: 22px; border-top: 1px solid #e6e6e6; }
+.quote__mark--end { margin-bottom: 14px; }
+.quote .avatar, .quote .avatar--photo { border-radius: 50% !important; }
