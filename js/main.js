@@ -833,13 +833,29 @@ async function renderInstagram() {
     const j = await (await fetch(CONFIG.instagramFeed)).json();
     const posts = (Array.isArray(j) ? j : j.posts || []).slice(0, 6);
     if (!posts.length) return fallback();
-    grid.innerHTML = posts
-      .map((q) => {
-        const img = (q.sizes && q.sizes.medium && q.sizes.medium.mediaUrl) || q.thumbnailUrl || q.mediaUrl;
-        const cap = (q.prunedCaption || q.caption || "").slice(0, 140);
-        return `<a class="ig__item" href="${esc(q.permalink)}" target="_blank" rel="noopener"><img src="${esc(img)}" alt="${esc(cap)}" loading="lazy" /></a>`;
-      })
-      .join("");
+// Reels-style vertical cards: play badge on videos, short caption, muted preview on hover (desktop)
+const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+const ALBUM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h11a3 3 0 0 1 3 3v11h-2V6a1 1 0 0 0-1-1H7z"/><rect x="3" y="7" width="14" height="14" rx="1"/></svg>';
+grid.innerHTML = posts
+  .map((q) => {
+    const img = (q.sizes && q.sizes.medium && q.sizes.medium.mediaUrl) || q.thumbnailUrl || q.mediaUrl;
+    const cap = (q.prunedCaption || q.caption || "").replace(/\s+/g, " ").trim().slice(0, 90);
+    const video = q.mediaType === "VIDEO";
+    const badge = video ? `<span class="ig__badge">${PLAY}</span>` : q.mediaType === "CAROUSEL_ALBUM" ? `<span class="ig__badge ig__badge--album">${ALBUM}</span>` : "";
+    return `<a class="ig__item${video ? " ig__item--video" : ""}" href="${esc(q.permalink)}" target="_blank" rel="noopener" aria-label="${esc(cap || "Instagram")}">
+      <img src="${esc(img)}" alt="" loading="lazy" />
+      ${video && finePointer && !reduced ? `<video muted playsinline loop preload="none" src="${esc(q.mediaUrl)}"></video>` : ""}
+      ${badge}
+      ${cap ? `<span class="ig__cap" dir="auto">${esc(cap)}</span>` : ""}
+    </a>`;
+  })
+  .join("");
+grid.querySelectorAll(".ig__item--video").forEach((a) => {
+  const v = a.querySelector("video");
+  if (!v) return;
+  a.addEventListener("mouseenter", () => { v.play().then(() => a.classList.add("is-playing")).catch(() => {}); });
+  a.addEventListener("mouseleave", () => { v.pause(); a.classList.remove("is-playing"); });
+});
     grid.hidden = false;
     $("#igEmpty").hidden = true;
   } catch (_) { fallback(); }
