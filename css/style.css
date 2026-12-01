@@ -1112,3 +1112,6 @@ html[lang="ar"] .hero__eyebrow { letter-spacing: 0; font-size: 1rem; }
   .hero__actions .btn { padding-block: .8em; }
   .hero__bottom { display: none; }
 }
+
+/* No top rule on case cards (Issa, 2026-12-01) */
+.case-card, .case { border-top: 0 !important; padding-top: 0 !important; }
