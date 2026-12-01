@@ -1251,3 +1251,6 @@ html[lang="ar"] { --font: "Zalando Sans", "Readex Pro", system-ui, sans-serif; }
 /* Wider Zalando (Issa, 2026-12-01): headings Expanded, reading text SemiExpanded for comfortable reading */
 body { font-stretch: semi-expanded; }
 h1, h2, h3, .h-xl, .h-lg, .hero__title, .stat__num, .mini-stats strong, .btn, .nav__link, .eyebrow, .hero__eyebrow { font-stretch: expanded; }
+
+/* Zalando at one width everywhere: SemiExpanded (Issa, 2026-12-01) */
+h1, h2, h3, .h-xl, .h-lg, .hero__title, .stat__num, .mini-stats strong, .btn, .nav__link, .eyebrow, .hero__eyebrow { font-stretch: semi-expanded; }
