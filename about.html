@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261201p" />
+  <link rel="stylesheet" href="css/style.css?v=20261201q" />
 </head>
 <body class="is-loading" data-page="about">
 
@@ -208,7 +208,7 @@
           </label>
         </div>
         <div class="form__row only-consult">
-          <label class="field"><span data-i18n="form.date">Preferred date</span><input name="date" type="date" /></label>
+          <div class="field field--when"><span data-i18n="form.date">When suits you?</span><div class="when" role="radiogroup"><label class="when__opt"><input type="radio" name="when" value="This week" /><span data-i18n="form.w1">This week</span></label><label class="when__opt"><input type="radio" name="when" value="Next week" /><span data-i18n="form.w2">Next week</span></label><label class="when__opt"><input type="radio" name="when" value="Within two weeks" /><span data-i18n="form.w3">Within two weeks</span></label><label class="when__opt"><input type="radio" name="when" value="Flexible" /><span data-i18n="form.w4">I’m flexible</span></label><label class="when__opt"><input type="radio" name="when" value="Specific date" /><span data-i18n="form.w5">Pick a date</span></label></div><input name="date" type="date" class="when__date" hidden aria-label="Date" /></div>
           <label class="field"><span data-i18n="form.format">Session format</span>
             <select name="format"><option data-i18n="form.online">Online (video call)</option><option data-i18n="form.inperson">In person</option></select>
           </label>
@@ -257,6 +257,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=20261201p"></script>
+  <script src="js/main.js?v=20261201q"></script>
 </body>
 </html>
