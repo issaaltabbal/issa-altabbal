@@ -1177,3 +1177,62 @@ html[lang="ar"] .hero__eyebrow { letter-spacing: 0; font-size: 1rem; }
   .hero__photo { width: 100%; height: 100%; object-fit: cover; object-position: 42% bottom; }
   .hero__eyebrow, .hero__title, .hero__lead { position: relative; z-index: 2; }
 }
+
+/* Phone hero v4 — "layered portrait": cut-out photo large on the start side bleeding off the edge,
+   text block overlapping it on the other side, buttons anchored at the bottom over a dark fade (2026-12-01) */
+@media (max-width: 680px) {
+  .hero { min-height: min(100svh, 820px); display: block; }
+  .hero__inner {
+    display: block; position: relative; min-height: min(100svh, 820px);
+    padding-top: calc(var(--header-h) + 28px); padding-bottom: 0;
+  }
+  .hero__content { display: flex; flex-direction: column; position: relative; z-index: 3; min-height: calc(min(100svh, 820px) - var(--header-h) - 28px); padding: 0; }
+  .hero__visual {
+    position: absolute; z-index: 1; bottom: 0; inset-inline-start: -22%; width: 92%; height: 76%;
+    margin: 0; overflow: visible; display: block; border: 0;
+  }
+  .hero__photo {
+    position: absolute; bottom: 0; inset-inline-start: 0; width: 100%; height: 100%;
+    max-width: none; max-height: none; object-fit: contain; object-position: bottom center;
+  }
+  html[dir="rtl"] .hero__photo { transform: none; }
+  .hero__eyebrow, .hero__title, .hero__lead { width: 56%; margin-inline-start: auto; position: relative; z-index: 3; }
+  .hero__eyebrow { font-size: .78rem; margin-bottom: 10px; }
+  html[lang="ar"] .hero__eyebrow { font-size: .92rem; }
+  .hero__title { font-size: clamp(1.7rem, 7.6vw, 2.05rem); line-height: 1.18; margin-bottom: 12px; }
+  html[lang="ar"] .hero__title { line-height: 1.38; }
+  .hero__lead { font-size: .88rem; line-height: 1.6; opacity: .82; margin-bottom: 0; }
+  .hero__actions {
+    margin-top: auto; position: relative; z-index: 3; display: grid; gap: 10px;
+    padding: 64px 0 22px; margin-inline: -16px; padding-inline: 16px;
+    background: linear-gradient(to top, #000 0%, #000 55%, rgba(0,0,0,0) 100%);
+  }
+  .hero__actions .btn { width: 100%; justify-content: center; padding-block: .85em; }
+  .hero__glow, html[dir="rtl"] .hero__glow { width: 620px; height: 620px; left: -330px; right: auto; top: auto; bottom: 120px; }
+  .hero__bottom { display: none; }
+}
+@media (max-width: 680px) {
+  .hero__visual { inset-inline-start: -30%; width: 100%; height: 72%; bottom: 70px; }
+  .hero__photo { width: auto; height: 100%; inset-inline-start: 0; object-fit: contain; }
+  .hero__photo { opacity: 1 !important; transform: none !important; }
+}
+@media (max-width: 680px) {
+  .hero__eyebrow, .hero__title, .hero__lead { width: 50%; }
+  .hero__visual { height: 68%; bottom: 40px; }
+  html[dir="ltr"] .hero__visual { left: -31%; right: auto; inset-inline-start: auto; }
+  html[dir="rtl"] .hero__visual { right: -55%; left: auto; inset-inline-start: auto; }
+  html[dir="rtl"] .hero__photo { right: 0; left: auto; inset-inline-start: auto; }
+}
+@media (max-width: 680px) {
+  html[dir="ltr"] .hero__visual { left: -64%; right: auto; }
+  html[dir="rtl"] .hero__visual { right: -27%; left: auto; }
+}
+@media (max-width: 680px) {
+  .hero__visual { height: 64%; }
+  html[dir="rtl"] .hero__visual { right: -34%; }
+  html[dir="ltr"] .hero__visual { left: -58%; }
+}
+@media (max-width: 680px) {
+  html[dir="ltr"] .hero__eyebrow, html[dir="ltr"] .hero__title, html[dir="ltr"] .hero__lead { width: 56%; }
+  html[dir="ltr"] .hero__title { font-size: clamp(1.6rem, 7vw, 1.85rem); }
+}
