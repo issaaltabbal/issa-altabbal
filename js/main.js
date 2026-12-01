@@ -56,6 +56,11 @@ const DATA = {
     { x: 60.1, y: 44.5, count: 5, en: ["United Arab Emirates", "The Gulf"], ar: ["الإمارات", "الخليج العربي"] },
     { x: 48.7, y: 27.3, count: 2, en: ["France", "Europe"], ar: ["فرنسا", "أوروبا"] },
     { x: 18, y: 31.5, count: 3, en: ["United States", "North America"], ar: ["الولايات المتحدة", "أمريكا الشمالية"] },
+    // Added 2026-12-01 from Issa's list. No project count given yet: leave count out (the card then shows the country only).
+    { x: 46.8, y: 31.2, en: ["Spain", "Europe"], ar: ["إسبانيا", "أوروبا"] },
+    { x: 47.4, y: 23.6, en: ["United Kingdom", "Europe"], ar: ["بريطانيا", "أوروبا"] },
+    { x: 57.8, y: 35.6, en: ["Iraq", "Middle East"], ar: ["العراق", "الشرق الأوسط"] },
+    { x: 19.5, y: 20.5, en: ["Canada", "North America"], ar: ["كندا", "أمريكا الشمالية"] },
   ],
   clients: ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9"],
   partners: [
@@ -303,7 +308,7 @@ const I18N = {
     "cases.title": "Three projects, up close.",
     "cases.eyebrow": "CASE STUDIES",
     "about.eyebrow": "ABOUT",
-    "impact.title": "Nine years of building brands, across four countries.",
+    "impact.title": "Nine years of building brands, across eight countries.",
     "cta.seeWork": "See the work",
     "nav.contact": "Contact",
     "nav.home": "Home", "nav.about": "About", "nav.services": "Services", "nav.work": "My Work", "nav.collab": "Collaborations", "nav.impact": "Impact", "nav.process": "Method", "nav.products": "Products",
@@ -331,7 +336,7 @@ const I18N = {
     "map.countries": "countries",
     "map.total": "projects",
     "map.world": "World view",
-    "borders.p": "From Libya to the Gulf, Europe and North America, my method stays the same: I understand the business first, then build the brand.",
+    "borders.p": "From Libya to the Middle East, the Gulf, Europe and North America, my method stays the same: I understand the business first, then build the brand.",
     "services.eyebrow": "Services", "services.title": "Four paths, depending on where your business is.",
     "services.lead": "Pick the situation closest to yours. Every path starts with understanding, and every level gets the same design quality.",
     "learn": "Learn More", "view": "View", "drag": "Drag",
@@ -404,7 +409,7 @@ const I18N = {
     "cases.title": "ثلاثة مشاريع عن قرب.",
     "cases.eyebrow": "دراسات حالة",
     "about.eyebrow": "عن عيسى",
-    "impact.title": "تسع سنوات في بناء العلامات، عبر أربع دول.",
+    "impact.title": "تسع سنوات في بناء العلامات، عبر ثماني دول.",
     "cta.seeWork": "شاهد الأعمال",
     "nav.contact": "تواصل",
     "nav.home": "الرئيسية", "nav.about": "عن عيسى", "nav.services": "الخدمات", "nav.work": "أعمالي", "nav.collab": "الشراكات", "nav.impact": "الأثر", "nav.process": "المنهج", "nav.products": "المنتجات",
@@ -432,7 +437,7 @@ const I18N = {
     "map.countries": "دول",
     "map.total": "مشروع",
     "map.world": "عرض العالم",
-    "borders.p": "من ليبيا إلى الخليج وأوروبا وأمريكا الشمالية، يبقى منهجي واحداً: أفهم المشروع أولاً، ثم أبني العلامة.",
+    "borders.p": "من ليبيا إلى الشرق الأوسط والخليج وأوروبا وأمريكا الشمالية، يبقى منهجي واحداً: أفهم المشروع أولاً، ثم أبني العلامة.",
     "services.eyebrow": "الخدمات", "services.title": "أربعة مسارات، حسب وضع مشروعك.",
     "services.lead": "اختر الحالة الأقرب لمشروعك. كل مسار يبدأ بالفهم، وجودة التصميم واحدة في كل المستويات.",
     "learn": "اعرف المزيد", "view": "عرض", "drag": "اسحب",
@@ -525,12 +530,12 @@ function renderMap() {
     .map((m, i) => `<button type="button" class="map__pin${m.home ? " map__pin--home" : ""}" data-i="${i}" style="--x:${m.x}%;--y:${m.y}%;--d:${((i * 0.47) % 1.3).toFixed(2)}s" aria-label="${esc(m[lang][0])}"><i></i></button>`)
     .join("");
   const total = DATA.map.reduce((a, m) => a + (m.count || 0), 0);
-  $("#mapBadge").innerHTML = `<b>${DATA.map.length}</b> ${t("map.countries")} <span>·</span> <b>${total}</b> ${t("map.total")}`;
+  $("#mapBadge").innerHTML = `<b>${DATA.map.length}</b> ${t("map.countries")}`;
   $("#mapWorld").innerHTML = `${GLOBE_ICON}<span>${t("map.world")}</span>`;
   $("#mapLegend").innerHTML =
     `<p class="map__hint">${t("map.hint")}</p><div class="map__chips">` +
     `<button type="button" data-i="-1" class="is-world">${GLOBE_ICON}${t("map.world")}</button>` +
-    DATA.map.map((m, i) => `<button type="button" data-i="${i}"><i></i>${esc(m[lang][0])}<em>${m.count}</em></button>`).join("") +
+    DATA.map.map((m, i) => `<button type="button" data-i="${i}"><i></i>${esc(m[lang][0])}${m.count ? `<em>${m.count}</em>` : ""}</button>`).join("") +
     `</div>`;
   requestAnimationFrame(() => {
     applyMapView(mapState.view);
@@ -593,7 +598,7 @@ function showMapCard(i, instant) {
   const card = $("#mapCard"), m = DATA.map[i], g = mapState.geo;
   if (!m || !g) { card.classList.remove("is-on"); return; }
   const [name, region] = m[lang];
-  card.innerHTML = `<small>${esc(region)}</small><b>${esc(name)}</b><div class="map__count"><strong>0</strong><span>${t("map.projects")}</span></div>`;
+  card.innerHTML = `<small>${esc(region)}</small><b>${esc(name)}</b>` + (m.count ? `<div class="map__count"><strong>0</strong><span>${t("map.projects")}</span></div>` : "");
   const x = g.tx + (m.x / 100) * g.W * g.s, y = g.ty + (m.y / 100) * g.H * g.s;
   card.style.left = x + "px";
   card.style.top = y + "px";
@@ -603,6 +608,7 @@ function showMapCard(i, instant) {
   card.classList.add("is-on");
   const num = $("strong", card);
   cancelAnimationFrame(mapState.countAnim);
+  if (!num) return;
   if (instant || reduced) { num.textContent = m.count; return; }
   const t0 = performance.now();
   const tick = (now) => {
