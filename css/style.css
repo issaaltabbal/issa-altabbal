@@ -936,3 +936,77 @@ html[dir="rtl"] .reel__card { direction: rtl; }
   .reel__track { animation: none; }
   .reel__row { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
 }
+
+/* =========================================================
+   Type & spacing system (2026-12-01): calm, confident, premium — not promotional
+   One scale for every page, Arabic and English.
+   ========================================================= */
+:root {
+  --fs-display: clamp(2.25rem, 4.4vw, 3.9rem);   /* hero */
+  --fs-h1: clamp(1.95rem, 3.4vw, 3rem);          /* section titles */
+  --fs-h2: clamp(1.6rem, 2.6vw, 2.3rem);         /* secondary titles */
+  --fs-h3: clamp(1.08rem, 1.3vw, 1.25rem);       /* card titles */
+  --fs-lead: clamp(1rem, 1.15vw, 1.15rem);
+  --fs-body: 1rem;
+  --fs-small: .875rem;
+  --fs-label: .74rem;
+  --sp-1: 8px; --sp-2: 16px; --sp-3: 24px; --sp-4: 32px; --sp-5: 48px; --sp-6: 72px; --sp-7: clamp(72px, 8vw, 120px);
+  --container: 1200px;
+}
+body { font-size: var(--fs-body); line-height: 1.65; }
+
+/* headings: medium-bold weight, steady line height, no shouting */
+.h-xl { font-size: var(--fs-h1); font-weight: 600; line-height: 1.15; letter-spacing: -.015em; }
+.h-lg { font-size: var(--fs-h2); font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
+.hero__title { font-size: var(--fs-display); font-weight: 600; line-height: 1.1; letter-spacing: -.02em; margin-bottom: var(--sp-3); }
+html[lang="ar"] .h-xl, html[lang="ar"] .h-lg, html[lang="ar"] .hero__title { font-weight: 700; line-height: 1.35; letter-spacing: 0; }
+.cases .h-lg, .problem .h-lg, .fit .h-lg, .ig .h-lg, .impact__title, .page-intro .h-lg, .process__title { max-width: 24ch; }
+
+/* labels: one style everywhere */
+.eyebrow, .eyebrow--sm { font-size: var(--fs-label); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--yellow-deep); margin-bottom: var(--sp-2); }
+.section--dark .eyebrow, .services .eyebrow, .collab .eyebrow, .fit .eyebrow, .cta .eyebrow { color: var(--yellow); }
+html[lang="ar"] .eyebrow, html[lang="ar"] .eyebrow--sm { letter-spacing: 0; font-size: .85rem; }
+.hero__eyebrow { font-size: var(--fs-small); font-weight: 500; letter-spacing: .16em; margin-bottom: var(--sp-2); }
+html[lang="ar"] .hero__eyebrow { letter-spacing: 0; font-size: 1rem; }
+
+/* reading text */
+.lead, .hero__lead, .process__lead, .problem__lead, .cases__lead, .ig__lead, .page-intro__lead { font-size: var(--fs-lead); font-weight: 400; line-height: 1.7; max-width: 58ch; }
+.hero__lead { max-width: 40ch; margin-bottom: var(--sp-5); opacity: .9; }
+.lead--dark, .process__lead, .problem__lead, .cases__lead, .ig__lead, .page-intro__lead { color: #3a3a3a; }
+.about__text p, .consult__content p, .borders__text p, .case-page__grid dd, .case-page__side p { font-size: var(--fs-lead); font-weight: 400; line-height: 1.75; }
+.h-xl + .lead, .h-lg + .lead, .h-xl + .services__head, .h-xl + .work__head, .h-lg + .lead--dark, .h-lg + p { margin-top: var(--sp-2); }
+
+/* rhythm: same vertical spacing on every page */
+.section { padding-block: var(--sp-7); }
+.services__head, .work__head { margin-top: var(--sp-2); margin-bottom: var(--sp-5); }
+.problem__grid, .case-cards, .fit__grid, .ig__grid, .products__grid, .cases__list { margin-top: var(--sp-5); }
+.paths { margin-bottom: var(--sp-5); gap: var(--sp-2); }
+
+/* cards & titles inside them */
+.pcard h3, .case-card h3, .card__body h3, .svc h3, .path h3, .fit__col h3, .product h3, .crm-form__title { font-size: var(--fs-h3); font-weight: 600; line-height: 1.35; }
+.path h3 { font-size: clamp(1.2rem, 1.6vw, 1.5rem); }
+.case-page__title { font-size: var(--fs-h1); }
+.case h3 { font-size: var(--fs-h2); font-weight: 600; }
+.pcard p, .path p, .svc p, .product p, .fit__col li { font-size: .95rem; line-height: 1.7; }
+.pcard, .path, .fit__col, .product { padding: var(--sp-4); }
+
+/* numbers: present, not loud */
+.stat__num { font-size: clamp(2.6rem, 5vw, 4.4rem); font-weight: 500; }
+.stat p { font-size: var(--fs-small); font-weight: 500; line-height: 1.4; color: #444; }
+.mini-stats strong { font-size: clamp(1.9rem, 2.8vw, 2.5rem); font-weight: 500; }
+.path__price { font-size: 1.1rem; font-weight: 600; }
+
+/* buttons: quieter, consistent size */
+.btn { font-size: .95rem; font-weight: 600; padding: .9em 1.6em; letter-spacing: .01em; }
+.btn--sm { font-size: .85rem; padding: .7em 1.2em; }
+.btn--primary { box-shadow: none; }
+.btn--primary:hover { box-shadow: none; }
+
+/* closing call and footer */
+.cta .h-xl { font-size: var(--fs-h1); }
+.footer__big { font-weight: 700; opacity: .9; }
+
+@media (max-width: 680px) {
+  :root { --sp-5: 36px; --sp-4: 24px; }
+  .pcard, .path, .fit__col, .product { padding: var(--sp-3); }
+}
