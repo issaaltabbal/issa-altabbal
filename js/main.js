@@ -171,8 +171,8 @@ projects: [
     en: { t: "Chéline | Eyewear Brand Identity", c: "Chéline", d: "Brand identity for Chéline, a glasses brand. See the full identity on Behance." },
     ar: { t: "Chéline | هوية علامة نظارات", c: "Chéline", d: "هوية بصرية لعلامة النظارات Chéline. شاهد الهوية كاملة على بيهانس." } },
   { img: "f5", cat: "identity", tags: ["Visual Identity"], behance: "https://www.behance.net/gallery/205611459/Itizan-Brand-Identity",
-    en: { t: "Itizan | Brand Identity & Merchandise", c: "IWINGS X Issa", d: "Brand identity for Itizan, applied across merchandise. See the full identity on Behance." },
-    ar: { t: "إتزان | هوية بصرية ومنتجات", c: "IWINGS X Issa", d: "هوية بصرية لعلامة إتزان وتطبيقاتها على المنتجات. شاهد الهوية كاملة على بيهانس." } },
+    en: { t: "Itizan | Brand Identity & Merchandise", c: "IWINGS X Issa", d: "Itizan is a platform for psychological and emotional balance. It offers services and tools that support mental health and help people build a more balanced, stable life." },
+    ar: { t: "إتزان | هوية بصرية ومنتجات", c: "IWINGS X Issa", d: "إتزان منصة متخصصة في تعزيز التوازن النفسي والروحي، تقدّم خدمات وأدوات تدعم الصحة النفسية وتساعد الأفراد على بناء حياة متوازنة ومستقرة." } },
   { img: "f1", cat: "rebrand", tags: ["Rebrand"], behance: "https://www.behance.net/gallery/202477987/Rebranding-for-Switch",
     en: { t: "Switch | Rebrand & Campaign", c: "IWINGS X Issa", d: "A rebranding project for Switch, with its campaign visuals. See the full project on Behance." },
     ar: { t: "Switch | إعادة بناء العلامة وحملة", c: "IWINGS X Issa", d: "مشروع إعادة بناء علامة Switch مع تصاميم حملتها. شاهد المشروع كاملاً على بيهانس." } },
@@ -211,16 +211,23 @@ cases: [
           decision: "Refresh, not rebuild: keep the recognition the brand had earned, refine the logo geometry, and build a consistent, scalable visual system.", after: "" },
     ar: { before: "علامة قائمة يعرفها جمهورها، لكن هندسة شعارها ونظامها البصري لم يكونا متسقين بين التطبيقات الرقمية والمطبوعة.",
           decision: "تحديث لا إعادة بناء: الحفاظ على ما بنته العلامة من تعرّف، وضبط هندسة الشعار، وبناء نظام بصري متسق وقابل للتوسع.", after: "" } },
-  { slug: "falso", p: 3, // Falso — TODO: why the rebrand was needed, and what changed after it
-    en: { before: "Falso started in 2019 as an initiative of the Libyan Center for Freedom of the Press, monitoring journalistic content, hate speech and misinformation in Libyan media.",
-          decision: "A rebrand with full brand guidelines, giving the platform one clear identity for its research and public-awareness work.", after: "" },
-    ar: { before: "بدأت «فالصو» عام 2019 كمبادرة من المركز الليبي لحرية الصحافة، لرصد المحتوى الصحفي وخطاب الكراهية والمعلومات المضللة في الإعلام الليبي.",
-          decision: "إعادة بناء العلامة مع دليل هوية كامل، لتحصل المنصة على هوية واحدة واضحة لعملها البحثي والتوعوي.", after: "" } },
+{ slug: "itizan", p: 6, // Itizan — from the Behance project page + the Itizan team manager's review
+  en: { before: "In Libya, seeking psychological help still carries a stigma: people who look for treatment are often labelled as “crazy”. Itizan, a platform for psychological and emotional balance, needed an identity that breaks this stereotype.",
+        decision: "A warm, approachable identity. Feelings people face every day, such as anger, sadness and frustration, became friendly characters that speak to them directly. The logo is built from figures of people forming the word “Itizan”: balanced at first glance, yet every letter has its own character, because no one is perfectly balanced. The dots are feeling-characters placed in balance above the letters: the platform helps people understand their feelings and deal with them.",
+        after: "In the words of Itizan’s team manager, the identity became a true reflection of their mental-health awareness mission and strengthened their connection with their audience." },
+  ar: { before: "في ليبيا ما زال طلب المساعدة النفسية يحمل وصمة، فكثيراً ما يُوصف من يطلب العلاج بأنه «مجنون». ومنصة إتزان، المتخصصة في التوازن النفسي، احتاجت هوية تكسر هذه الصورة النمطية.",
+        decision: "هوية دافئة وقريبة من الناس. المشاعر التي يعيشها الناس يومياً، كالغضب والحزن والإحباط، صارت شخصيات ودودة تخاطبهم مباشرة. والشعار مكوّن من أشكال تمثّل أشخاصاً تشكّل كلمة «إتزان»: يبدو متوازناً للوهلة الأولى، لكن لكل حرف طابعه الخاص، لأنه لا يوجد شخص متوازن بشكل مثالي. والنقاط شخصيات ترمز للمشاعر مرتبة بتوازن فوق الحروف، فالمنصة تساعد الأفراد على فهم مشاعرهم والتعامل معها.",
+        after: "بكلمات مديرة فريق إتزان: صارت الهوية انعكاساً حقيقياً لرسالتهم في التوعية بالصحة النفسية، وعزّزت تواصلهم مع جمهورهم." } },
   { slug: "hanan", p: 1, // Hanan Esbaga — TODO: the situation before, and what changed after
     en: { before: "",
           decision: "A custom Arabic logotype for “Hanan”, a symbol of two hummingbirds with a lily, and a Moroccan-Islamic frame. The aim: reflect softness and devotion while keeping a refined, premium presence.", after: "" },
     ar: { before: "",
           decision: "شعار كتابي عربي مخصص لاسم «حنان»، ورمز يجمع طائرَي طنّان وزهرة زنبق، وإطار مغربي إسلامي. الهدف: التعبير عن الرقة والإخلاص مع الحفاظ على حضور راقٍ ومميز.", after: "" } },
+  { slug: "falso", p: 3, hidden: true, // Falso — TODO: why the rebrand was needed, and what changed after it
+    en: { before: "Falso started in 2019 as an initiative of the Libyan Center for Freedom of the Press, monitoring journalistic content, hate speech and misinformation in Libyan media.",
+          decision: "A rebrand with full brand guidelines, giving the platform one clear identity for its research and public-awareness work.", after: "" },
+    ar: { before: "بدأت «فالصو» عام 2019 كمبادرة من المركز الليبي لحرية الصحافة، لرصد المحتوى الصحفي وخطاب الكراهية والمعلومات المضللة في الإعلام الليبي.",
+          decision: "إعادة بناء العلامة مع دليل هوية كامل، لتحصل المنصة على هوية واحدة واضحة لعملها البحثي والتوعوي.", after: "" } },
 ],
 featured: [0, 1, 2, 3, 4, 5, 6, 7],
 collab: [7, 8, 4, 12, 6, 2],
@@ -724,7 +731,7 @@ function renderCases() {
         <div class="case__body">
           <span class="case__num">0${i + 1}</span>
           <h3>${esc(c.t)}</h3>
-          <p class="case__client">${esc(c.c)}</p>
+          ${/iwings/i.test(c.c) ? "" : `<p class="case__client">${esc(c.c)}</p>`}
           <dl>${rows}</dl>
           ${p.behance ? `<a class="pm__behance" href="${esc(p.behance)}" target="_blank" rel="noopener">${t("pm.behance")} ↗</a>` : ""}
         </div>
@@ -739,14 +746,14 @@ function caseRows(d) {
 }
 function renderCaseCards() {
   if (!has("caseCards")) return;
-  $("#caseCards").innerHTML = DATA.cases
+  $("#caseCards").innerHTML = DATA.cases.filter((x) => !x.hidden)
     .map((cs, i) => {
       const p = DATA.projects[cs.p], c = p[lang];
       return `<a class="case-card" href="case-${cs.slug}.html" data-reveal data-delay="${i}">
         <div class="case-card__media"><img src="${projectImg(p)}" alt="${esc(c.t)}" loading="lazy" /></div>
         <span class="case__num">0${i + 1}</span>
         <h3>${esc(c.t)}</h3>
-        <p class="case__client">${esc(c.c)}</p>
+        ${/iwings/i.test(c.c) ? "" : `<p class="case__client">${esc(c.c)}</p>`}
         <span class="case-card__more">${t("cases.read")} <i class="arr">↗</i></span>
       </a>`;
     })
@@ -762,7 +769,7 @@ function renderCaseDetail() {
   document.title = `${c.t} — Issa Altabbal`;
   $("#caseBody").innerHTML = `<p class="eyebrow eyebrow--sm">${t("cases.eyebrow")} · 0${idx + 1}</p>
     <h1 class="h-lg case-page__title">${esc(c.t)}</h1>
-    <p class="case__client">${esc(c.c)}</p>
+    ${/iwings/i.test(c.c) ? "" : `<p class="case__client">${esc(c.c)}</p>`}
     <div class="case-page__media"><img src="${projectImg(p)}" alt="${esc(c.t)}" /></div>
     <div class="case-page__grid">
       <dl>${caseRows(cs[lang])}</dl>
@@ -772,7 +779,28 @@ function renderCaseDetail() {
       </div>
     </div>`;
   $("#caseNext").innerHTML = `<p class="eyebrow eyebrow--sm">${t("cases.next")}</p><div class="case-page__links">` +
-    DATA.cases.filter((x) => x !== cs).map((x) => `<a href="case-${x.slug}.html">${esc(DATA.projects[x.p][lang].t)} <i class="arr">↗</i></a>`).join("") + `</div>`;
+    DATA.cases.filter((x) => x !== cs && !x.hidden).map((x) => `<a href="case-${x.slug}.html">${esc(DATA.projects[x.p][lang].t)} <i class="arr">↗</i></a>`).join("") + `</div>`;
+}
+
+// Work page: two rows of projects drifting in opposite directions (pause on hover)
+function renderReel() {
+  if (!has("workReel")) return;
+  const rows = [[], []];
+  DATA.projects.forEach((p, i) => rows[i % 2].push(i));
+  const card = (i) => {
+    const p = DATA.projects[i], c = p[lang];
+    return `<button type="button" class="reel__card" data-project="${i}" aria-label="${esc(c.t)}">
+      <span class="reel__media"><img src="${projectImg(p)}" alt="" loading="lazy" /></span>
+      <span class="reel__title">${esc(c.t)}</span>
+      <span class="reel__tag">${esc(t("filter." + p.cat))}</span>
+    </button>`;
+  };
+  $("#workReel").innerHTML = rows
+    .map((r, k) => {
+      const items = r.map(card).join("");
+      return `<div class="reel__row${k ? " reel__row--rev" : ""}"><div class="reel__track">${items}${items.replace(/<button /g, '<button tabindex="-1" aria-hidden="true" ')}</div></div>`;
+    })
+    .join("");
 }
 
 function renderFit() {
@@ -963,6 +991,7 @@ function applyLang(next, first = false) {
   renderValues();
   renderCases();
   renderCaseCards();
+  renderReel();
   renderCaseDetail();
   renderServices();
   renderWork();
@@ -1294,7 +1323,7 @@ function showProject(i, animate = true) {
   const svc = DATA.services.find((s) => s.id === p.cat) || DATA.services[1];
   $("#pmDesc").textContent = c.d || svc[lang].long;
   const bl = $("#pmBehance");
-  if (p.behance) { bl.href = p.behance; bl.hidden = false; } else bl.hidden = true;
+  if (p.behance) { bl.href = p.behance; bl.hidden = false; } else bl.hidden = true;  // black button where the subtitle was
   $("#pmCase").innerHTML = ["problem", "decision", "result"]
     .filter((k) => c[k])
     .map((k) => `<dt>${t("case." + k)}</dt><dd>${esc(c[k])}</dd>`)
