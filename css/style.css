@@ -1296,3 +1296,54 @@ html[lang="ar"] .h-xl, html[lang="ar"] .h-lg, html[lang="ar"] .hero__title { fon
 @media (max-width: 680px) {
   .hero .hero__eyebrow, .hero .hero__title, .hero .hero__lead { align-self: flex-start; margin-left: 0; margin-right: 0; }
 }
+
+/* =========================================================
+   Mobile optimisation audit (2026-12-01)
+   ========================================================= */
+/* Metric-matched fallback: text keeps its width while Zalando loads, so lines don't re-wrap */
+@font-face { font-family: "Zalando Fallback"; src: local("Arial"), local("Helvetica"), local("Roboto"); size-adjust: 114%; }
+:root { --font: "Zalando Sans", "Zalando Fallback", system-ui, sans-serif; }
+html[lang="ar"] { --font: "Zalando Sans", "Swissra", "Readex Pro", "Zalando Fallback", system-ui, sans-serif; }
+
+/* Smooth in-page scrolling that stops below the fixed header */
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
+:target { scroll-margin-top: calc(var(--header-h) + 16px); }
+a, button, label, summary, [role="button"] { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+img { height: auto; }
+.modal__panel { max-height: calc(100dvh - 40px); }
+
+@media (max-width: 900px) {
+  /* Header: one fixed height, no logo resize, no live blur while scrolling */
+  .header, .header.is-scrolled { height: var(--header-h); transition: transform .35s var(--ease), background-color .3s; }
+  .header.is-scrolled { background: rgba(0,0,0,.94); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .header__logo img, .header.is-scrolled .header__logo img { height: 42px; transition: none; }
+  .header { will-change: transform; }
+  /* Continuous paint-heavy animations off on phones */
+  .hero__glow { animation: none; will-change: auto; }
+  .cta { animation: none !important; background-position: 0 0 !important; }
+}
+
+@media (max-width: 680px) {
+  /* Inputs at 16px so iOS doesn't zoom the page on focus */
+  .field input, .field select, .field textarea, .notify input, input, select, textarea { font-size: 16px; }
+
+  /* Touch targets: at least 44px */
+  .header__logo { display: inline-flex; align-items: center; min-height: 44px; }
+  .lang__btn { min-height: 44px; }
+  .map__chips button { min-height: 44px; }
+  .map__pin::before { content: ""; position: absolute; inset: -6px; }
+  .dots { gap: 22px; }
+  .dots button { position: relative; }
+  .dots button::before { content: ""; position: absolute; inset: -18px -18px; }
+  .footer__nav a { min-height: 44px; }
+  .socials a { width: 44px; height: 44px; }
+  .to-top-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .to-top, .to-top svg { width: 44px; height: 44px; }
+  .paths__toggle { min-height: 44px; }
+  .link-more { min-height: 44px; }
+  .case-page__back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 14px; }
+  .case-page__links a { position: relative; }
+  .case-page__links a::before { content: ""; position: absolute; inset: -8px -4px; }
+  .pm__behance { position: relative; }
+  .pm__behance::before { content: ""; position: absolute; inset: -10px -4px; }
+}
