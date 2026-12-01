@@ -1092,3 +1092,23 @@ html[lang="ar"] .hero__eyebrow { letter-spacing: 0; font-size: 1rem; }
 .case-card .case__client { margin-top: 6px; min-height: 1.5em; }
 .case-card__more { margin-top: auto; padding-top: 18px; align-self: flex-start; border-bottom: 0; }
 .case-card__more { text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+/* Brand gradient: yellow always on the LEFT, in Arabic and English, desktop and phone (2026-12-01) */
+.hero__glow, html[dir="rtl"] .hero__glow { left: -420px; right: auto; }
+.services__glow, html[dir="rtl"] .services__glow { left: -380px; right: auto; }
+.cta, html[dir="rtl"] .cta { background-image: linear-gradient(90deg, #f6c32e 0%, #8a6a14 30%, #2a1f05 58%, #000 78%); background-position: 0 0; }
+@media (max-width: 900px) { .hero__glow, html[dir="rtl"] .hero__glow { left: -300px; right: auto; } }
+
+/* Phone hero: photo first, then headline, text and buttons — all in the first screen */
+@media (max-width: 680px) {
+  .hero__inner { display: flex; flex-direction: column; padding-top: calc(var(--header-h) + 8px); }
+  .hero__visual { order: -1; position: relative; inset: auto; width: 100%; height: 250px; margin: 0 0 18px; display: flex; justify-content: center; align-items: flex-end; overflow: hidden; border-bottom: 1px solid #1c1c1c; }
+  .hero__photo { width: auto; height: 100%; max-height: none; max-width: 100%; object-fit: contain; object-position: bottom; }
+  .hero__glow, html[dir="rtl"] .hero__glow { width: 560px; height: 560px; left: -260px; right: auto; top: -60px; bottom: auto; }
+  .hero__eyebrow { margin-bottom: 8px; }
+  .hero__title { font-size: clamp(1.9rem, 8.4vw, 2.3rem); margin-bottom: 10px; }
+  .hero__lead { margin-bottom: 20px; }
+  .hero__actions { margin-bottom: 28px; }
+  .hero__actions .btn { padding-block: .8em; }
+  .hero__bottom { display: none; }
+}
