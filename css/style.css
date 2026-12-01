@@ -910,3 +910,29 @@ body[data-page="products"] .products__grid { margin-top: 20px; }
 .quote__author { margin-top: auto; padding-top: 22px; border-top: 1px solid #e6e6e6; }
 .quote__mark--end { margin-bottom: 14px; }
 .quote .avatar, .quote .avatar--photo { border-radius: 50% !important; }
+
+/* Popup: black Behance button replaces the yellow subtitle (2026-12-01) */
+.btn--black { --bg: #111; --fg: #fff; --bd: #111; --fill: var(--yellow); }
+.btn--black:hover { color: #111; }
+.pm__bebtn { margin: 4px 0 18px; }
+.pm__bebtn[hidden] { display: none; }
+.pm__client { display: none; }
+
+/* Work reel: two rows moving in opposite directions (2026-12-01) */
+.reel { display: grid; gap: 16px; margin-top: 36px; overflow: hidden; direction: ltr; }
+.reel__row { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.reel__track { display: flex; gap: 16px; width: max-content; animation: reelMove 90s linear infinite; }
+.reel__row--rev .reel__track { animation-direction: reverse; }
+.reel__row:hover .reel__track, .reel__row:focus-within .reel__track { animation-play-state: paused; }
+@keyframes reelMove { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 8px)); } }
+.reel__card { flex: none; width: clamp(240px, 26vw, 360px); text-align: start; background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; }
+html[dir="rtl"] .reel__card { direction: rtl; }
+.reel__media { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--grey); border-radius: 2px; }
+.reel__media img { width: 100%; height: 100%; object-fit: cover; transition: opacity .3s; }
+.reel__card:hover .reel__media img { opacity: .82; }
+.reel__title { display: block; font-weight: 700; font-size: .95rem; margin-top: 12px; line-height: 1.3; }
+.reel__tag { display: inline-block; margin-top: 6px; font-size: .72rem; color: #777; border: 1px solid #ccc; padding: 2px 8px; border-radius: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .reel__track { animation: none; }
+  .reel__row { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+}
