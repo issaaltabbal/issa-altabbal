@@ -211,12 +211,12 @@ projects: [
 // Case studies: p = index in projects. Fill before / decision / after from real facts only.
 // Empty fields are hidden on the site. TODO(Issa): supply the missing parts listed in each entry.
 cases: [
-  { slug: "lnet", p: 0, // LNET — TODO: what changed after the refresh (client feedback, rollout, results)
-    en: { before: "An established brand that people already recognised, but with a logo geometry and visual system that were not consistent across digital and physical applications.",
-          decision: "Refresh, not rebuild: keep the recognition the brand had earned, refine the logo geometry, and build a consistent, scalable visual system.", after: "" },
-    ar: { before: "علامة قائمة يعرفها جمهورها، لكن هندسة شعارها ونظامها البصري لم يكونا متسقين بين التطبيقات الرقمية والمطبوعة.",
-          decision: "تحديث لا إعادة بناء: الحفاظ على ما بنته العلامة من تعرّف، وضبط هندسة الشعار، وبناء نظام بصري متسق وقابل للتوسع.", after: "" } },
-{ slug: "itizan", p: 6, // Itizan — from the Behance project page + the Itizan team manager's review
+  { slug: "lnet", p: 0, // LNET — from the Behance project (competition brief): overview, design challenge, strategy, logo evolution
+    en: { before: "LNET is the largest private internet service provider in Libya by geographic reach and infrastructure. Its logo had earned strong recognition over years of use, thanks to its simplicity, its angled, dynamic shapes and a distinctive wordmark. But the colours and overall design felt dated for a modern technology brand, the thickness, angles and spacing of the letters were inconsistent, some letters lacked balance, the logo lost clarity at small sizes, and there was no visual system beyond the wordmark.",
+          decision: "This was my entry to a competition brief for refreshing LNET’s identity. I chose to refine rather than redesign, because the recognition the brand had built was its strongest asset. I rebuilt the logo on a more precise geometric system, adjusting thicknesses, angles and letter spacing for better balance and legibility, and made sure it stays clear from small digital icons to large billboards. Then I built a full identity system around it, from colour and typography to a graphic language and guidelines, so the brand stays consistent at every touchpoint.", after: "" },
+    ar: { before: "LNET هي أكبر مزوّد خاص لخدمة الإنترنت في ليبيا من حيث الانتشار الجغرافي وحجم البنية التحتية. شعارها بنى حضوراً قوياً عبر سنوات من الاستخدام، بفضل بساطته وأشكاله المائلة التي تمنحه الحركة والطابع التقني، وكتابته المميزة. لكن الألوان والتصميم العام بدت قديمة مقارنة بالعلامات التقنية الحديثة، وكانت هناك عدم اتساق في سماكة الحروف وزواياها والمسافات بينها، وبعض الحروف تحتاج توازناً أفضل، والشعار يفقد وضوحه في الأحجام الصغيرة، ولا يوجد نظام بصري يتجاوز الكلمة نفسها.",
+          decision: "كان هذا مشاركتي في مسابقة لتحديث هوية LNET. اخترت التطوير لا إعادة التصميم، لأن التعرّف الذي بنته العلامة هو أقوى ما تملكه. أعدت بناء الشعار على نظام هندسي أدق، وضبطت السماكات والزوايا والمسافات بين الحروف لتوازن ووضوح أفضل، وتأكدت أنه يبقى واضحاً من أيقونات التطبيقات الصغيرة حتى اللوحات الكبيرة. ثم بنيت حوله نظام هوية متكاملاً، من الألوان والخطوط إلى اللغة الجرافيكية ودليل الاستخدام، لتبقى العلامة متسقة في كل نقطة تواصل.", after: "" } },
+  { slug: "itizan", p: 6, // Itizan — from the Behance project page + the Itizan team manager's review
   en: { before: "In Libya, seeking psychological help still carries a stigma: people who look for treatment are often labelled as “crazy”. Itizan, a platform for psychological and emotional balance, needed an identity that breaks this stereotype.",
         decision: "I had a personal experience with Itizan, and I wanted to make a change in my own community, so I approached this identity as a visual answer to the stigma around mental health and a way to raise awareness of it. The result is a warm, approachable identity. Feelings people face every day, such as anger, sadness and frustration, became friendly characters that speak to them directly. The logo is built from figures of people forming the word “Itizan”: balanced at first glance, yet every letter has its own character, because no one is perfectly balanced. The dots are feeling-characters placed in balance above the letters: the platform helps people understand their feelings and deal with them.",
         after: "In the words of Itizan’s team manager, the identity became a true reflection of their mental-health awareness mission and strengthened their connection with their audience." },
@@ -324,7 +324,7 @@ const I18N = {
     "impact.eyebrow": "IMPACT & TRUST",
     "fit.eyebrow": "BEFORE WE TALK", "fit.title": "When I’m the right partner.", "fit.yesTitle": "I’m a good fit if you…", "fit.noTitle": "I’m probably not the right fit if you…",
     "case.problem": "The problem", "case.decision": "The decision", "case.result": "The result",
-    "form.b1": "< $1,500", "form.b2": "$1,500 – $3,000", "form.b3": "$3,000 – $6,000", "form.b4": "$6,000+",
+    "form.b1": "$1,500 – $3,000", "form.b2": "$3,000 – $6,000", "form.b3": "$6,000+", "form.b4": "$6,000+",
     "about.title": "I’m Issa. I start where the problem starts.",
     "about.p1": "I’m a branding specialist, and I’ve been designing since 2017. I combine strategic thinking, business understanding and visual identity design to help businesses build brands that reflect their real value.",
     "about.p2": "A brand is not a logo. So I don’t start with design: I start by understanding your business and its real problem, then build the brand on clear decisions.",
@@ -364,8 +364,8 @@ const I18N = {
     "cta.title": "Step one:<br/>a diagnosis session.", "cta.lead": "Tell me where your business is today and where you want it to go. I’ll find the real gap with you first, then build the brand that closes it.",
     "footer.rights": "All rights reserved.", "footer.top": "Back to top",
     "form.titleProject": "Tell me about your project", "form.titleConsult": "Book a consultation session",
-    "form.name": "Full name", "form.email": "Email", "form.phone": "Phone / WhatsApp", "form.company": "Company / Brand",
-    "form.service": "What do you need?", "form.budget": "Estimated budget", "form.timeline": "Timeline", "form.choose": "Select…",
+    "form.name": "Full name", "form.email": "Email", "form.phone": "Phone / WhatsApp", "form.company": "Your business or brand name",
+    "form.service": "What do you need?", "form.budget": "Estimated budget (from $1,500)", "form.timeline": "Timeline", "form.choose": "Select…",
     "form.t1": "As soon as possible", "form.t2": "1 – 2 months", "form.t3": "3+ months",
     "form.date": "Preferred date", "form.format": "Session format", "form.online": "Online (video call)", "form.inperson": "In person",
     "form.message": "Message", "form.send": "Send Request", "form.req": "This field is required", "form.emailErr": "Please enter a valid email",
@@ -425,7 +425,7 @@ const I18N = {
     "impact.eyebrow": "أثر وثقة",
     "fit.eyebrow": "قبل أن نتحدث", "fit.title": "متى أكون الشريك المناسب لك.", "fit.yesTitle": "أنا مناسب لك إذا كنت…", "fit.noTitle": "غالباً لست الخيار المناسب إذا كنت…",
     "case.problem": "المشكلة", "case.decision": "القرار", "case.result": "النتيجة",
-    "form.b1": "أقل من 4,500 د.ل", "form.b2": "4,500 – 8,000 د.ل", "form.b3": "8,000 – 15,000 د.ل", "form.b4": "أكثر من 15,000 د.ل",
+    "form.b1": "4,500 – 8,000 د.ل", "form.b2": "8,000 – 15,000 د.ل", "form.b3": "أكثر من 15,000 د.ل", "form.b4": "أكثر من 15,000 د.ل",
     "about.title": "أنا عيسى. أبدأ من حيث تبدأ المشكلة.",
     "about.p1": "أنا متخصص في بناء وتطوير العلامات التجارية، وأصمم منذ 2017. أجمع بين التفكير الاستراتيجي وفهم الأعمال وتصميم الهوية البصرية، لأساعد المشاريع على بناء علامات تعكس قيمتها الحقيقية.",
     "about.p2": "العلامة ليست الشعار. لذلك لا أبدأ بالتصميم، بل بفهم مشروعك ومشكلته الحقيقية، ثم أبني العلامة على قرارات واضحة.",
@@ -465,8 +465,8 @@ const I18N = {
     "cta.title": "الخطوة الأولى:<br/>جلسة تشخيص.", "cta.lead": "أخبرني أين يقف مشروعك اليوم، وإلى أين تريد أن يصل. أحدد معك الفجوة الحقيقية أولاً، ثم أبني العلامة التي تسدّها.",
     "footer.rights": "جميع الحقوق محفوظة.", "footer.top": "للأعلى",
     "form.titleProject": "حدّثني عن مشروعك", "form.titleConsult": "احجز جلسة استشارية",
-    "form.name": "الاسم الكامل", "form.email": "البريد الإلكتروني", "form.phone": "الهاتف / واتساب", "form.company": "الشركة / العلامة",
-    "form.service": "ماذا تحتاج؟", "form.budget": "الميزانية التقديرية", "form.timeline": "المدة الزمنية", "form.choose": "اختر…",
+    "form.name": "الاسم الكامل", "form.email": "البريد الإلكتروني", "form.phone": "الهاتف / واتساب", "form.company": "اسم مشروعك أو علامتك التجارية",
+    "form.service": "ماذا تحتاج؟", "form.budget": "الميزانية التقديرية (تبدأ من 4,500 د.ل)", "form.timeline": "المدة الزمنية", "form.choose": "اختر…",
     "form.t1": "بأسرع وقت", "form.t2": "١ – ٢ شهر", "form.t3": "٣ أشهر أو أكثر",
     "form.date": "التاريخ المفضل", "form.format": "نوع الجلسة", "form.online": "أونلاين (مكالمة فيديو)", "form.inperson": "حضورياً",
     "form.message": "رسالتك", "form.send": "إرسال الطلب", "form.req": "هذا الحقل مطلوب", "form.emailErr": "يرجى إدخال بريد صحيح",
@@ -759,7 +759,6 @@ function renderCaseCards() {
         <div class="case-card__media"><img src="${projectImg(p)}" alt="${esc(c.t)}" loading="lazy" /></div>
         <span class="case__num">0${i + 1}</span>
         <h3>${esc(c.t)}</h3>
-        <p class="case__client">${/iwings/i.test(c.c) ? "&nbsp;" : esc(c.c)}</p>
         <span class="case-card__more">${t("cases.read")} <i class="arr">↗</i></span>
       </a>`;
     })
