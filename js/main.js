@@ -505,6 +505,8 @@ const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 let lang = "ar"; // default language: Arabic
 try { lang = localStorage.getItem("lang") || "ar"; } catch (_) {}
+// A ?lang=en / ?lang=ar link wins over the saved choice (shareable language URLs, and what search engines crawl).
+try { const q = new URLSearchParams(location.search).get("lang"); if (q === "en" || q === "ar") lang = q; } catch (_) {}
 const t = (k) => (I18N[lang][k] ?? I18N.en[k] ?? k);
 const isRTL = () => lang === "ar";
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1020,6 +1022,130 @@ function splitHeroTitle() {
     .join("<br/>");
 }
 
+/* ---------- SEO: title, description, canonical and URL follow the language ----------
+   Arabic URL = page.html, English URL = page.html?lang=en (both listed in sitemap.xml + hreflang).
+   Static <head> tags in each HTML file carry the Arabic version; keep them in sync with SEO_PAGES. */
+const SITE_URL = "https://issaaltabbal.github.io/issa-altabbal/";
+const SEO_PAGES = {
+ "index": {
+  "ar": [
+   "عيسى الطبال | مصمم ومتخصص علامات تجارية وهوية بصرية في ليبيا",
+   "عيسى الطبال، متخصص ليبي في بناء وتطوير العلامات التجارية منذ 2017: استراتيجية العلامة، تصميم الهوية البصرية، وإعادة بناء العلامة للشركات ورواد الأعمال. أبدأ بالمشكلة، لا بالشعار."
+  ],
+  "en": [
+   "Issa Altabbal | Brand Designer & Branding Specialist, Libya",
+   "Issa Altabbal is a Libyan branding specialist designing since 2017: brand strategy, visual identity design and rebranding for companies and founders. I start with the problem, not the logo."
+  ]
+ },
+ "about": {
+  "ar": [
+   "من هو عيسى الطبال؟ | متخصص ليبي في بناء العلامات التجارية",
+   "عيسى الطبال متخصص ليبي في بناء وتصميم وتطوير العلامات التجارية، بدأ مسيرته في التصميم عام 2017، ويجمع بين التفكير الاستراتيجي وفهم الأعمال والتوجيه الإبداعي وتصميم الهوية البصرية."
+  ],
+  "en": [
+   "About Issa Altabbal | Libyan Branding Specialist",
+   "Issa Altabbal is a Libyan branding specialist who builds, designs and develops brands. Designing since 2017, he combines strategic thinking, business understanding, creative direction and visual identity design."
+  ]
+ },
+ "services": {
+  "ar": [
+   "خدمات بناء العلامة التجارية والهوية البصرية | عيسى الطبال",
+   "خدمات عيسى الطبال: استراتيجية العلامة، تصميم الهوية البصرية، إعادة بناء العلامة، تصميم التغليف، وجلسة تشخيص العلامة لأصحاب المشاريع في ليبيا وخارجها."
+  ],
+  "en": [
+   "Branding Services: Strategy, Visual Identity, Rebranding | Issa Altabbal",
+   "Brand strategy, visual identity design, rebranding, packaging design and a paid brand diagnosis session, by Libyan branding specialist Issa Altabbal."
+  ]
+ },
+ "work": {
+  "ar": [
+   "أعمال عيسى الطبال | مشاريع هوية بصرية ودراسات حالة",
+   "مختارات من مشاريع عيسى الطبال في تصميم الهوية البصرية وإعادة بناء العلامات التجارية لعملاء في ليبيا وخارجها، مع دراسات حالة تشرح التفكير وراء كل مشروع."
+  ],
+  "en": [
+   "Work | Brand Identity Projects & Case Studies — Issa Altabbal",
+   "Selected brand identity and rebranding projects by Issa Altabbal for clients in Libya and abroad, with case studies that explain the thinking behind each one."
+  ]
+ },
+ "case-lnet": {
+  "ar": [
+   "LNET | تحديث الهوية البصرية — دراسة حالة | عيسى الطبال",
+   "دراسة حالة: LNET | تحديث الهوية البصرية. كيف فكّر عيسى الطبال في المشكلة قبل التصميم، والقرارات التي بُنيت عليها العلامة."
+  ],
+  "en": [
+   "LNET | Brand Identity Refresh — Case Study | Issa Altabbal",
+   "Case study: LNET | Brand Identity Refresh. How Issa Altabbal approached the problem before the design, and the decisions the brand was built on."
+  ]
+ },
+ "case-itizan": {
+  "ar": [
+   "إتزان | هوية بصرية ومنتجات — دراسة حالة | عيسى الطبال",
+   "دراسة حالة: إتزان | هوية بصرية ومنتجات. كيف فكّر عيسى الطبال في المشكلة قبل التصميم، والقرارات التي بُنيت عليها العلامة."
+  ],
+  "en": [
+   "Itizan | Brand Identity & Merchandise — Case Study | Issa Altabbal",
+   "Case study: Itizan | Brand Identity & Merchandise. How Issa Altabbal approached the problem before the design, and the decisions the brand was built on."
+  ]
+ },
+ "case-hanan": {
+  "ar": [
+   "Hanan Esbaga | هوية تصوير أعراس — دراسة حالة | عيسى الطبال",
+   "دراسة حالة: Hanan Esbaga | هوية تصوير أعراس. كيف فكّر عيسى الطبال في المشكلة قبل التصميم، والقرارات التي بُنيت عليها العلامة."
+  ],
+  "en": [
+   "Hanan Esbaga | Wedding Photography Identity — Case Study | Issa Altabbal",
+   "Case study: Hanan Esbaga | Wedding Photography Identity. How Issa Altabbal approached the problem before the design, and the decisions the brand was built on."
+  ]
+ },
+ "case-falso": {
+  "ar": [
+   "فالصو | إعادة بناء العلامة ودليل الهوية — دراسة حالة | عيسى الطبال",
+   "دراسة حالة: فالصو | إعادة بناء العلامة ودليل الهوية. كيف فكّر عيسى الطبال في المشكلة قبل التصميم، والقرارات التي بُنيت عليها العلامة."
+  ],
+  "en": [
+   "Falso | Rebrand & Brand Guidelines — Case Study | Issa Altabbal",
+   "Case study: Falso | Rebrand & Brand Guidelines. How Issa Altabbal approached the problem before the design, and the decisions the brand was built on."
+  ]
+ },
+ "products": {
+  "ar": [
+   "منتجات ودورات عيسى الطبال في بناء العلامة (قريباً)",
+   "أدوات وأدلة ودورات من عيسى الطبال تساعد أصحاب المشاريع على التفكير بوضوح في علاماتهم قبل أي تصميم. قريباً، سجّل بريدك لتعرف أولاً."
+  ],
+  "en": [
+   "Branding Tools & Courses by Issa Altabbal (Coming Soon)",
+   "Tools, guides and courses by Issa Altabbal that help founders think clearly about their brand before any design work. Coming soon."
+  ]
+ }
+};
+function applySeo() {
+  const file = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
+  const page = SEO_PAGES[file];
+  const url = SITE_URL + (file === "index" ? "" : file + ".html") + (lang === "en" ? "?lang=en" : "");
+  if (page) {
+    const [title, desc] = page[lang] || page.ar;
+    document.title = title;
+    const setMeta = (sel, v) => { const m = document.querySelector(sel); if (m) m.setAttribute("content", v); };
+    setMeta('meta[name="description"]', desc);
+    setMeta('meta[property="og:title"]', title);
+    setMeta('meta[property="og:description"]', desc);
+    setMeta('meta[name="twitter:title"]', title);
+    setMeta('meta[name="twitter:description"]', desc);
+    setMeta('meta[property="og:url"]', url);
+    setMeta('meta[property="og:locale"]', lang === "en" ? "en_US" : "ar_LY");
+    setMeta('meta[property="og:locale:alternate"]', lang === "en" ? "ar_LY" : "en_US");
+    let c = document.querySelector('link[rel="canonical"]');
+    if (!c) { c = document.createElement("link"); c.rel = "canonical"; document.head.appendChild(c); }
+    c.href = url;
+  }
+  // keep the address bar in step with the language, so a shared link opens in the same language
+  try {
+    const u = new URL(location.href);
+    if (lang === "en") u.searchParams.set("lang", "en"); else u.searchParams.delete("lang");
+    if (u.href !== location.href) history.replaceState(history.state, "", u.href);
+  } catch (_) {}
+}
+
 function applyLang(next, first = false) {
   lang = next;
   try { localStorage.setItem("lang", lang); } catch (_) {}
@@ -1049,6 +1175,7 @@ function applyLang(next, first = false) {
   renderChips();
   renderMap();
   setFormMode(formMode);
+  applySeo();
   observeReveals();
   if (!first) {
     // already-visible content should show immediately after a language switch
