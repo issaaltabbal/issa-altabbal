@@ -1,7 +1,7 @@
 # Issa Altabbal — brand designer website
 
 Static one-page site: plain HTML/CSS/JS, **no build step, no dependencies**.
-Live on GitHub Pages: https://ismailaltabbal123.github.io/issa-altabbal/ (served from `main`, repo root).
+Live on GitHub Pages: https://issaaltabbal.github.io/issa-altabbal/ (served from `main`, repo root).
 The owner speaks Arabic (Libyan dialect) — reply in Arabic unless asked otherwise.
 
 ## Files
@@ -34,3 +34,8 @@ Commit and `git push` to `main` — GitHub Pages rebuilds in about a minute. Har
 - Interactive map: `.map__stage` is moved with `transform` (fly/zoom in `flyMap`), pins are counter-scaled by `--s`. Keep the SVG arcs viewBox at `0 0 2148 870` to match the map image.
 - Product cards ("Coming soon") scroll to the email field; only focus it for a real mouse click so the phone keyboard doesn't pop up.
 - Respect `prefers-reduced-motion` (`reduced` flag in main.js).
+
+## SEO / AI visibility (keep in sync)
+- Each page's static `<head>` holds the Arabic title/description, hreflang (ar = page.html, en = page.html?lang=en), Open Graph and JSON-LD. `SEO_PAGES` in `js/main.js` holds the same titles in both languages and updates them, the canonical and the URL when the language changes.
+- `sitemap.xml`, `robots.txt`, `llms.txt` (facts for AI assistants) live at the repo root. Update them when adding a page or changing key facts.
+- If a custom domain is added, replace `https://issaaltabbal.github.io/issa-altabbal/` everywhere (HTML heads, main.js `SITE_URL`, sitemap, robots, llms.txt).
