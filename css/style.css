@@ -1684,3 +1684,19 @@ html[dir] body #services > .container { position: relative; }
 /* Compare toggle: yellow down arrow, flips up when open (2026-12-12) */
 .compare summary i { display: inline-flex; line-height: 0; transition: transform .25s ease; }
 .compare[open] summary i { transform: rotate(180deg); }
+
+/* Entry cards: two-line summary + "show more" (2026-12-12) */
+.entry__d { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.entry__card:has(.entry__more[open]) .entry__d { -webkit-line-clamp: unset; display: block; }
+.entry__more { flex: 1; margin-top: 10px; }
+.entry__more summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: #111; padding: 4px 0; }
+.entry__more summary::-webkit-details-marker { display: none; }
+.entry__more summary i { display: inline-flex; line-height: 0; color: var(--yellow-deep); transition: transform .25s ease; }
+.entry__card--main .entry__more summary { color: #fff; }
+.entry__card--main .entry__more summary i { color: var(--yellow); }
+.entry__more[open] summary i { transform: rotate(180deg); }
+.entry__more ul { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+.entry__more li { position: relative; padding-inline-start: 16px; color: #555; }
+.entry__more li::before { content: ""; position: absolute; inset-inline-start: 0; top: .65em; width: 6px; height: 6px; background: var(--yellow); }
+.entry__card--main .entry__more li { color: #cfcfcf; }
+html[dir] body .entry__more summary, html[dir] body .entry__more li { font-size: var(--t-small); line-height: 1.65; }

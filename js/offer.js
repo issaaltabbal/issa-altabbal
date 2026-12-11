@@ -76,17 +76,21 @@ const OFFER = {
   },
   entry: {
     ar: { k: "قبل أن تقرر", t: "لست متأكدًا بعد؟ ابدأ بخطوة أصغر.", d: "ليست كل مشكلة تحتاج هوية جديدة. هذه الخدمات تحدد المشكلة الحقيقية وحجم التدخل المناسب قبل أن تنفق على الحل الخطأ." },
+    pay: {
+      ar: ["الدفع مقدّمًا بالكامل عند الحجز، عبر حوالة مصرفية أو واي باي أو إحدى طرق الدفع المتاحة.", "لا تُسترد القيمة إلا في حالة واحدة: إذا اعتذرتُ أنا عن تقديم {x}."],
+      en: ["Paid in full in advance when you book, by bank transfer or another available payment method.", "The fee is refunded in one case only: if I cancel {x}."],
+    },
     en: { k: "Before you decide", t: "Not sure yet? Start with a smaller step.", d: "Not every problem needs a new identity. These services define the real problem and the right size of intervention before you spend on the wrong solution." },
     list: [
       { id: "consult", main: true, price: { ar: "500 د.ل", en: "$250" },
-        ar: { t: "جلسة تشخيص العلامة", d: "جلسة ساعتين مع صاحب القرار، حضوريًا في طرابلس أو عبر الإنترنت، يتبعها تقرير من 4 إلى 6 صفحات خلال 5 أيام عمل.", plus: "تُخصم قيمتها كاملة من مشروع الهوية إذا وقّعت خلال 30 يومًا.", cta: "احجز جلسة تشخيص" },
-        en: { t: "Brand Diagnosis Session", d: "A two-hour session with the decision maker, in Tripoli or online, followed by a 4 to 6 page report within 5 working days.", plus: "Fully credited to your identity project if you sign within 30 days.", cta: "Book a diagnosis session" } },
+        ar: { n: "الجلسة", t: "جلسة تشخيص العلامة", d: "جلسة ساعتين مع صاحب القرار، حضوريًا في طرابلس أو عبر الإنترنت، يتبعها تقرير من 4 إلى 6 صفحات خلال 5 أيام عمل.", plus: "تُخصم قيمتها كاملة من مشروع الهوية إذا وقّعت خلال 30 يومًا.", cta: "احجز جلسة تشخيص" },
+        en: { n: "the session", t: "Brand Diagnosis Session", d: "A two-hour session with the decision maker, in Tripoli or online, followed by a 4 to 6 page report within 5 working days.", plus: "Fully credited to your identity project if you sign within 30 days.", cta: "Book a diagnosis session" } },
       { id: "audit", price: { ar: "1,200 د.ل", en: "$400" },
-        ar: { t: "مراجعة الهوية الحالية", d: "تقييم مكتوب لشعارك ونظامك البصري وحتى 5 نقاط تواصل، مع قائمة إصلاحات مرتبة حسب الأثر.", plus: "تقرير مصوّر من 8 إلى 15 صفحة خلال 7 أيام عمل.", cta: "اطلب مراجعة" },
-        en: { t: "Brand Audit", d: "A written review of your logo, visual system and up to 5 touchpoints, with a list of fixes ranked by impact.", plus: "An illustrated 8 to 15 page report within 7 working days.", cta: "Request an audit" } },
+        ar: { n: "المراجعة", t: "مراجعة الهوية الحالية", d: "تقييم مكتوب لشعارك ونظامك البصري وحتى 5 نقاط تواصل، مع قائمة إصلاحات مرتبة حسب الأثر.", plus: "تقرير مصوّر من 8 إلى 15 صفحة خلال 7 أيام عمل.", cta: "اطلب مراجعة" },
+        en: { n: "the audit", t: "Brand Audit", d: "A written review of your logo, visual system and up to 5 touchpoints, with a list of fixes ranked by impact.", plus: "An illustrated 8 to 15 page report within 7 working days.", cta: "Request an audit" } },
       { id: "workshop", price: { ar: "2,000 د.ل", en: "$650" },
-        ar: { t: "ورشة التموضع", d: "نصف يوم مع فريق القرار، تنتهي بجملة تموضع ورسائل أساسية متفق عليها.", plus: "وثيقة تموضع من 6 إلى 10 صفحات خلال 7 أيام عمل. اليوم الكامل بـ 3,500 د.ل.", cta: "اطلب الورشة" },
-        en: { t: "Positioning Workshop", d: "A half day with your decision team that ends with an agreed positioning statement and key messages.", plus: "A 6 to 10 page positioning document within 7 working days. Full day: $1,150.", cta: "Request the workshop" } },
+        ar: { n: "الورشة", t: "ورشة التموضع", d: "نصف يوم مع فريق القرار، تنتهي بجملة تموضع ورسائل أساسية متفق عليها.", plus: "وثيقة تموضع من 6 إلى 10 صفحات خلال 7 أيام عمل. اليوم الكامل بـ 3,500 د.ل.", cta: "اطلب الورشة" },
+        en: { n: "the workshop", t: "Positioning Workshop", d: "A half day with your decision team that ends with an agreed positioning statement and key messages.", plus: "A 6 to 10 page positioning document within 7 working days. Full day: $1,150.", cta: "Request the workshop" } },
     ],
   },
   terms: {
@@ -150,7 +154,7 @@ function renderOffer() {
       <tr class="compare__price"><th>${L === "ar" ? "السعر" : "Price"}</th>${pk.map((x) => `<td class="${x.rec ? "is-rec" : ""}">${esc(x.price[L])}</td>`).join("")}</tr></tbody></table></div></details></div>`);
 
   const e = o.entry;
-  set("offerEntry", `<div class="container">${head(e[L])}<div class="entry">${e.list.map((x) => { const c = x[L]; return `<article class="entry__card${x.main ? " entry__card--main" : ""}"><h3>${esc(c.t)}</h3><strong class="entry__price">${esc(x.price[L])}</strong><p>${esc(c.d)}</p><p class="entry__plus">${esc(c.plus)}</p><button class="btn ${x.main ? "btn--primary" : "btn--ghost"} btn--sm" data-open-contact="${x.id === "consult" ? "consult" : "project"}" data-preselect="${x.id === "consult" ? "consult" : "rebrand"}">${esc(c.cta)} <i class="arr">↗</i></button></article>`; }).join("")}</div></div>`);
+  set("offerEntry", `<div class="container">${head(e[L])}<div class="entry">${e.list.map((x) => { const c = x[L]; return `<article class="entry__card${x.main ? " entry__card--main" : ""}"><h3>${esc(c.t)}</h3><strong class="entry__price">${esc(x.price[L])}</strong><p class="entry__d">${esc(c.d)}</p><details class="entry__more"><summary>${L === "ar" ? "عرض المزيد" : "Show more"} <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 2v11M3 8.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></i></summary><ul><li>${esc(c.plus)}</li>${e.pay[L].map((t) => `<li>${esc(t.replace("{x}", c.n))}</li>`).join("")}</ul></details><button class="btn ${x.main ? "btn--primary" : "btn--ghost"} btn--sm" data-open-contact="${x.id === "consult" ? "consult" : "project"}" data-preselect="${x.id === "consult" ? "consult" : "rebrand"}">${esc(c.cta)} <i class="arr">↗</i></button></article>`; }).join("")}</div></div>`);
 
   const tm = o.terms[L], st2 = o.steps[L];
   set("offerTerms", `<div class="container offer__split"><div>${head(tm)}<dl class="terms">${tm.list.map((r) => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join("")}</dl></div>
