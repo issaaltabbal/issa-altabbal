@@ -734,11 +734,18 @@ function renderChain() {
     .join("");
 }
 
+const SERVICE_ICONS = {
+  identity: '<path d="M20 8 H44 L52 30 L32 58 L12 30 Z"/><circle cx="32" cy="30" r="4"/><path d="M32 34 V58"/><path d="M16 20 H48"/>',
+  rebrand: '<path d="M8 10 H56 V42 H8 Z"/><path d="M24 42 L18 57 M40 42 L46 57 M32 42 V50"/><path d="M16 34 L26 24 L33 29 L47 17"/><path d="M41 17 H47 V23"/>',
+  consult: '<path d="M6 10 H40 V34 H20 L12 42 V34 H6 Z"/><path d="M46 22 H58 V46 H52 V54 L44 46 H26 V40"/><path d="M14 19 H32 M14 26 H26"/>',
+  campaign: '<path d="M8 25 V39 H18 L42 51 V13 L18 25 Z"/><path d="M18 39 L22 54 H29 L26 41"/><path d="M50 32 H58 M49 22 L55 17 M49 42 L55 47"/>',
+};
 function renderPaths() {
   $("#pathsGrid").innerHTML = DATA.paths
     .map((p, i) => {
       const c = p[lang];
       return `<article class="path${p.main ? " path--main" : ""}" data-reveal data-delay="${i}">
+        ${SERVICE_ICONS[p.id] ? `<svg class="path__ic" viewBox="0 0 64 64" aria-hidden="true" focusable="false">${SERVICE_ICONS[p.id]}</svg>` : ""}
         <span class="path__k">${esc(c.k)}</span>
         <h3>${esc(c.t)}</h3>
         <p>${esc(c.d)}</p>

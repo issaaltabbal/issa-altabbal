@@ -1700,3 +1700,9 @@ html[dir] body #services > .container { position: relative; }
 .entry__more li::before { content: ""; position: absolute; inset-inline-start: 0; top: .65em; width: 6px; height: 6px; background: var(--yellow); }
 .entry__card--main .entry__more li { color: #cfcfcf; }
 html[dir] body .entry__more summary, html[dir] body .entry__more li { font-size: var(--t-small); line-height: 1.65; }
+
+/* Service icons from Issa's proposal deck (64-grid line icons, 2.5 stroke, square caps) */
+.path__ic { display: block; width: 44px; height: 44px; margin-bottom: 20px; stroke: #E2B33C; stroke-width: 2.5; fill: none; stroke-linecap: square; stroke-linejoin: miter; }
+@media (max-width: 680px) { .path__ic { width: 38px; height: 38px; margin-bottom: 16px; } }
+/* Arabic prices: spaces come from the Latin face and look too wide; tighten them */
+html[lang="ar"] body .path__price, html[lang="ar"] body .pkg__price, html[lang="ar"] body .entry__price { word-spacing: -.2em; }
