@@ -1706,3 +1706,18 @@ html[dir] body .entry__more summary, html[dir] body .entry__more li { font-size:
 @media (max-width: 680px) { .path__ic { width: 38px; height: 38px; margin-bottom: 16px; } }
 /* Arabic prices: spaces come from the Latin face and look too wide; tighten them */
 html[lang="ar"] body .path__price, html[lang="ar"] body .pkg__price, html[lang="ar"] body .entry__price { word-spacing: -.2em; }
+
+/* Arrows: open chevrons (two strokes, no stem), Issa 2026-12-12 */
+i.arr { display: inline-block; flex: none; font-style: normal; font-size: 1em; width: .46em; height: .46em; overflow: hidden; text-indent: 200%; white-space: nowrap; color: inherit;
+  border: 0 solid currentColor; border-top-width: .11em; border-right-width: .11em; vertical-align: .12em; margin-inline: .12em; transition: transform .45s var(--ease); }
+i.arr { transform: none; }
+html[dir="rtl"] i.arr { transform: scaleX(-1); }
+.btn:hover i.arr { transform: translate(2px, -2px); }
+html[dir="rtl"] .btn:hover i.arr { transform: scaleX(-1) translate(2px, -2px); }
+i.arr--down { border-top-width: 0; border-right-width: .11em; border-bottom-width: .11em; transform: rotate(45deg) !important; vertical-align: .28em; }
+.btn:hover i.arr--down { transform: translateY(2px) rotate(45deg) !important; }
+i.arr--up { border-top-width: .11em; border-right-width: 0; border-left-width: .11em; transform: rotate(45deg) !important; vertical-align: -.05em; }
+i.arr--back { border-top-width: 0; border-right-width: 0; border-bottom-width: .11em; border-left-width: .11em; transform: rotate(45deg); vertical-align: .08em; }
+html[dir="rtl"] i.arr--back { transform: scaleX(-1) rotate(45deg); }
+.to-top i.arr--up { width: 10px; height: 10px; border-width: 2px 0 0 2px; margin-top: 4px; }
+.to-top i.arr--up { position: relative; }

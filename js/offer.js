@@ -130,7 +130,7 @@ function renderOffer() {
 
   const i = o.intro[L];
   set("offerIntro", `<div class="container"><p class="eyebrow">${esc(i.k)}</p><h1 class="offer__title">${esc(i.t)}</h1><p class="lead offer__lead">${esc(i.d)}</p>
-    <div class="hero__actions"><a class="btn btn--primary" href="#packages">${esc(i.a)} <i class="arr">↓</i></a><button class="btn btn--ghost" data-open-contact="consult">${t("cta.diagnose")} <i class="arr">↗</i></button></div>
+    <div class="hero__actions"><a class="btn btn--primary" href="#packages">${esc(i.a)} <i class="arr arr--down">↓</i></a><button class="btn btn--ghost" data-open-contact="consult">${t("cta.diagnose")} <i class="arr">↗</i></button></div>
     <ul class="offer__proof">${i.proof.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div>`);
 
   const s = o.stages;
@@ -149,12 +149,12 @@ function renderOffer() {
       <button class="btn ${x.rec ? "btn--primary" : "btn--ghost"} btn--sm btn--block" data-open-contact="project" data-preselect="identity">${esc(pc.cta)} <i class="arr">↗</i></button>
     </article>`; }).join("")}</div>
     <p class="pkgs__note">${esc(pc.note)}</p>
-    <details class="compare"><summary>${esc(pc.more)} <i aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M8 2v11M3 8.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></i></summary><div class="compare__wrap"><table><thead><tr><th></th>${pk.map((x) => `<th class="${x.rec ? "is-rec" : ""}">${esc(x[L].t)}</th>`).join("")}</tr></thead><tbody>
+    <details class="compare"><summary>${esc(pc.more)} <i aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 5.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></i></summary><div class="compare__wrap"><table><thead><tr><th></th>${pk.map((x) => `<th class="${x.rec ? "is-rec" : ""}">${esc(x[L].t)}</th>`).join("")}</tr></thead><tbody>
       ${p.compare[L].map((r) => { const cells = L === "ar" ? [r[3], r[2], r[1]] : [r[1], r[2], r[3]]; const recIdx = pk.findIndex((x) => x.rec); return `<tr><th>${esc(r[0])}</th>${cells.map((v, n) => `<td class="${n === recIdx ? "is-rec" : ""}">${esc(v)}</td>`).join("")}</tr>`; }).join("")}
       <tr class="compare__price"><th>${L === "ar" ? "السعر" : "Price"}</th>${pk.map((x) => `<td class="${x.rec ? "is-rec" : ""}">${esc(x.price[L])}</td>`).join("")}</tr></tbody></table></div></details></div>`);
 
   const e = o.entry;
-  set("offerEntry", `<div class="container">${head(e[L])}<div class="entry">${e.list.map((x) => { const c = x[L]; return `<article class="entry__card${x.main ? " entry__card--main" : ""}"><h3>${esc(c.t)}</h3><strong class="entry__price">${esc(x.price[L])}</strong><p class="entry__d">${esc(c.d)}</p><details class="entry__more"><summary>${L === "ar" ? "عرض المزيد" : "Show more"} <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 2v11M3 8.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></i></summary><ul><li>${esc(c.plus)}</li>${e.pay[L].map((t) => `<li>${esc(t.replace("{x}", c.n))}</li>`).join("")}</ul></details><button class="btn ${x.main ? "btn--primary" : "btn--ghost"} btn--sm" data-open-contact="${x.id === "consult" ? "consult" : "project"}" data-preselect="${x.id === "consult" ? "consult" : "rebrand"}">${esc(c.cta)} <i class="arr">↗</i></button></article>`; }).join("")}</div></div>`);
+  set("offerEntry", `<div class="container">${head(e[L])}<div class="entry">${e.list.map((x) => { const c = x[L]; return `<article class="entry__card${x.main ? " entry__card--main" : ""}"><h3>${esc(c.t)}</h3><strong class="entry__price">${esc(x.price[L])}</strong><p class="entry__d">${esc(c.d)}</p><details class="entry__more"><summary>${L === "ar" ? "عرض المزيد" : "Show more"} <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 5.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></i></summary><ul><li>${esc(c.plus)}</li>${e.pay[L].map((t) => `<li>${esc(t.replace("{x}", c.n))}</li>`).join("")}</ul></details><button class="btn ${x.main ? "btn--primary" : "btn--ghost"} btn--sm" data-open-contact="${x.id === "consult" ? "consult" : "project"}" data-preselect="${x.id === "consult" ? "consult" : "rebrand"}">${esc(c.cta)} <i class="arr">↗</i></button></article>`; }).join("")}</div></div>`);
 
   const tm = o.terms[L], st2 = o.steps[L];
   set("offerTerms", `<div class="container offer__split"><div>${head(tm)}<dl class="terms">${tm.list.map((r) => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join("")}</dl></div>

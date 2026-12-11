@@ -305,7 +305,7 @@ const I18N = {
     "productsPage.title": "Digital products and courses, in preparation.",
     "productsPage.eyebrow": "PRODUCTS & COURSES",
     "cases.next": "MORE CASE STUDIES",
-    "cases.back": "← All work",
+    "cases.back": "All work",
     "cases.read": "Read the case study",
     "cases.homeTitle": "Three projects, up close.",
     "cases.after": "What changed",
@@ -411,7 +411,7 @@ const I18N = {
     "productsPage.title": "منتجات رقمية وكورسات، قيد الإعداد.",
     "productsPage.eyebrow": "المنتجات والكورسات",
     "cases.next": "دراسات حالة أخرى",
-    "cases.back": "→ كل الأعمال",
+    "cases.back": "كل الأعمال",
     "cases.read": "اقرأ دراسة الحالة",
     "cases.homeTitle": "ثلاثة مشاريع عن قرب.",
     "cases.after": "ما الذي تغيّر",
@@ -776,7 +776,7 @@ function renderCases() {
           <h3>${esc(c.t)}</h3>
           ${/iwings/i.test(c.c) ? "" : `<p class="case__client">${esc(c.c)}</p>`}
           <dl>${rows}</dl>
-          ${p.behance ? `<a class="pm__behance" href="${esc(p.behance)}" target="_blank" rel="noopener">${t("pm.behance")} ↗</a>` : ""}
+          ${p.behance ? `<a class="pm__behance" href="${esc(p.behance)}" target="_blank" rel="noopener">${t("pm.behance")} <i class="arr">↗</i></a>` : ""}
         </div>
       </article>`;
     })
