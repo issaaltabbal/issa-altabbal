@@ -1681,3 +1681,6 @@ html[dir] body #services > .container { position: relative; }
   html[dir] body .offer-intro::before,
   html[dir] body .services__glow { width: 620px; height: 620px; left: -330px; bottom: -330px; }
 }
+/* Compare toggle: yellow down arrow, flips up when open (2026-12-12) */
+.compare summary i { display: inline-flex; line-height: 0; transition: transform .25s ease; }
+.compare[open] summary i { transform: rotate(180deg); }
