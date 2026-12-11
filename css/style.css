@@ -1347,3 +1347,323 @@ img { height: auto; }
   .pm__behance { position: relative; }
   .pm__behance::before { content: ""; position: absolute; inset: -10px -4px; }
 }
+
+/* Hero type scale v2 (2026-12-11): one clear hierarchy, title > lead > eyebrow > meta.
+   Desktop ratio title:lead ≈ 3.3, phone ≈ 2.1; meta never larger than the lead. */
+html[dir] .hero .hero__title { font-size: clamp(2.25rem, 1rem + 3.6vw, 4.25rem); line-height: 1.06; letter-spacing: -.015em; margin-bottom: var(--sp-3); }
+html[dir][lang="ar"] .hero .hero__title { line-height: 1.32; letter-spacing: 0; }
+html[dir] .hero .hero__lead { font-size: clamp(1.0625rem, .75rem + .6vw, 1.25rem); line-height: 1.6; max-width: 38ch; }
+html[dir][lang="ar"] .hero .hero__lead { line-height: 1.75; }
+html[dir] .hero .hero__eyebrow { font-size: .875rem; letter-spacing: .16em; }
+html[dir][lang="ar"] .hero .hero__eyebrow { font-size: 1rem; letter-spacing: 0; }
+html[dir] .hero .status, html[dir] .hero .hero__role { font-size: .875rem; letter-spacing: .02em; }
+html[dir][lang="ar"] .hero .status, html[dir][lang="ar"] .hero .hero__role { font-size: .9375rem; letter-spacing: 0; }
+
+@media (max-width: 680px) {
+  html[dir] .hero .hero__title { font-size: clamp(1.75rem, 1rem + 4vw, 2.125rem); line-height: 1.12; margin-bottom: 14px; }
+  html[dir][lang="ar"] .hero .hero__title { font-size: clamp(1.875rem, 1.1rem + 4.2vw, 2.25rem); line-height: 1.38; }
+  html[dir] .hero .hero__lead { font-size: .9375rem; line-height: 1.6; max-width: 34ch; opacity: .88; }
+  html[dir][lang="ar"] .hero .hero__lead { font-size: 1rem; line-height: 1.75; }
+  html[dir] .hero .hero__eyebrow { font-size: .8125rem; margin-bottom: 10px; }
+  html[dir][lang="ar"] .hero .hero__eyebrow { font-size: .9375rem; }
+}
+@media (max-width: 680px) {
+  /* short phones: the portrait shrinks with the screen height so both buttons stay above the fold */
+  html[dir] .hero .hero__photo { width: auto; max-width: 100%; max-height: max(260px, calc(100svh - 400px)); }
+  html[dir="rtl"] .hero .hero__photo { transform: translateX(13%) !important; }
+  html[dir="ltr"] .hero .hero__photo { transform: translateX(-24%) !important; }
+}
+/* hero text: balanced line breaks, lead aligned with the title */
+html[dir] .hero .hero__title { text-wrap: balance; }
+html[dir] .hero .hero__lead { padding-inline-start: 0; text-wrap: pretty; }
+@media (max-width: 680px) { html[dir] .hero .hero__title { max-width: none; } }
+/* English headline is wider (semi-expanded Latin): smaller cap so it clears the portrait */
+@media (min-width: 681px) { html[dir="ltr"] .hero .hero__title { font-size: clamp(2.25rem, 1rem + 3vw, 3.6rem); } }
+/* Hero badge as live SVG text (2026-12-11): ring reads "Branding Specialist" */
+.hero__badge { height: auto; overflow: visible; }
+.hero__badge-ring { font-family: "Zalando Sans", "Zalando Fallback", sans-serif; font-stretch: semi-expanded; unicode-bidi: plaintext; }
+/* Desktop hero shorter (2026-12-11): ends above the fold so the next section peeks in */
+@media (min-width: 681px) {
+  .hero, .hero__inner { min-height: clamp(560px, 84svh, 820px); }
+  .hero__content { padding-bottom: 96px; }
+  .hero__bottom { bottom: 28px; }
+  .hero__photo { max-height: 88%; }
+}
+/* Hero meta (2026-12-11): "available" removed; the specialism sits at the start side, two small muted lines */
+.hero__bottom { justify-content: flex-start; padding-inline: 0; }
+html[dir] .hero .hero__role { font-size: .8125rem; font-weight: 400; line-height: 1.5; letter-spacing: .01em; color: rgba(255,255,255,.55); text-align: start; }
+html[dir][lang="ar"] .hero .hero__role { font-size: .875rem; line-height: 1.6; letter-spacing: 0; }
+html[dir] .hero .hero__role { white-space: nowrap; }
+
+/* =========================================================
+   Services offer (2026-12-11): intro, stages, packages, entry services, terms, steps, FAQ
+   ========================================================= */
+.offer-intro { padding-top: calc(var(--header-h) + clamp(48px, 7vw, 96px)); overflow: hidden; }
+.offer-intro::before { content: ""; position: absolute; left: -20%; bottom: -40%; width: 70%; height: 120%; background: radial-gradient(closest-side, rgba(249,198,47,.28), transparent 70%); pointer-events: none; }
+.offer-intro .container { position: relative; }
+.offer__title { font-size: clamp(2.1rem, 1rem + 3.4vw, 4rem); font-weight: 600; line-height: 1.1; letter-spacing: -.015em; max-width: 20ch; margin-bottom: var(--sp-3); text-wrap: balance; }
+html[lang="ar"] .offer__title { font-weight: 700; line-height: 1.35; letter-spacing: 0; }
+.offer__lead { max-width: 60ch; margin-top: 14px; }
+.section--dark .offer__lead { color: #cfcfcf; }
+.offer-intro .hero__actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+.offer__proof { list-style: none; padding: 0; margin: 56px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #262626; }
+.offer__proof li { padding: 18px 16px 0 0; font-size: .9rem; color: #bdbdbd; position: relative; padding-inline-start: 18px; }
+.offer__proof li::before { content: ""; position: absolute; inset-inline-start: 0; top: 25px; width: 8px; height: 8px; background: var(--yellow); border-radius: 1px; }
+
+.offer .h-lg { margin-bottom: 0; }
+/* stages */
+.stages { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 2px solid #111; }
+.stage { padding: 24px 20px 0 0; padding-inline: 0 24px; }
+.stage + .stage { border-inline-start: 1px solid #ddd; padding-inline-start: 24px; }
+.stage__n { font-size: .78rem; font-weight: 700; letter-spacing: .08em; color: var(--yellow-deep); }
+html[lang="ar"] .stage__n { letter-spacing: 0; font-size: .875rem; }
+.stage h3 { font-size: 1.3rem; font-weight: 600; margin: 8px 0 14px; }
+.stage ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.stage li { font-size: .92rem; color: #444; line-height: 1.5; }
+
+/* packages */
+.pkgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; align-items: stretch; }
+.pkg { position: relative; display: flex; flex-direction: column; border: 1px solid #333; border-radius: 2px; padding: 32px 28px 28px; background: #0b0b0b; }
+.pkg--rec { border-color: var(--yellow); background: #111; }
+.pkg__badge { position: absolute; top: -12px; inset-inline-start: 24px; background: var(--yellow); color: #111; font-size: .75rem; font-weight: 700; padding: 4px 10px; border-radius: 2px; }
+html[lang="ar"] .pkg__badge { font-size: .8125rem; }
+.pkg__t { font-size: 1.5rem; font-weight: 600; }
+.pkg__o { color: #bdbdbd; margin-top: 6px; font-size: .95rem; }
+.pkg__price { display: block; font-size: clamp(1.9rem, 1.2rem + 1.6vw, 2.6rem); font-weight: 600; margin: 22px 0 6px; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.pkg--rec .pkg__price { color: var(--yellow); }
+.pkg__who { color: #9a9a9a; font-size: .88rem; line-height: 1.55; padding-bottom: 20px; border-bottom: 1px solid #262626; }
+.pkg__inc { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 10px; flex: 1; }
+.pkg__inc li { position: relative; padding-inline-start: 22px; font-size: .93rem; color: #e6e6e6; line-height: 1.45; }
+.pkg__inc li::before { content: ""; position: absolute; inset-inline-start: 0; top: .45em; width: 10px; height: 6px; border-inline-start: 2px solid var(--yellow); border-bottom: 2px solid var(--yellow); transform: rotate(-45deg); }
+html[dir="rtl"] .pkg__inc li::before { transform: rotate(45deg) scaleX(-1); }
+.pkg__w { font-size: .85rem; color: #bdbdbd; margin-bottom: 18px; }
+.pkg__w span { color: #777; margin-inline-end: 6px; }
+.pkgs__note { margin-top: 18px; font-size: .85rem; color: #8a8a8a; }
+.compare { margin-top: 36px; border-top: 1px solid #262626; }
+.compare summary { list-style: none; cursor: pointer; padding: 18px 0; font-weight: 600; display: flex; align-items: center; gap: 10px; color: #e6e6e6; }
+.compare summary::-webkit-details-marker { display: none; }
+.compare summary i { font-style: normal; color: var(--yellow); font-size: 1.2rem; }
+.compare[open] summary i { transform: rotate(45deg); }
+.compare__wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.compare table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .92rem; }
+.compare th, .compare td { padding: 14px 12px; border-bottom: 1px solid #222; text-align: center; }
+.compare tbody th { text-align: start; color: #bdbdbd; font-weight: 400; }
+.compare thead th { font-weight: 600; font-size: 1rem; }
+.compare .is-rec { background: rgba(249,198,47,.08); color: #fff; }
+.compare thead .is-rec { color: var(--yellow); }
+.compare__price td { font-weight: 600; font-size: 1.05rem; }
+
+/* entry services */
+.entry { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 16px; margin-top: 48px; }
+.entry__card { display: flex; flex-direction: column; background: #fff; border: 1px solid #ddd; border-radius: 2px; padding: 28px; }
+.entry__card--main { background: #111; color: #fff; border-color: #111; }
+.entry__card h3 { font-size: 1.2rem; font-weight: 600; }
+.entry__price { display: block; font-size: 1.6rem; font-weight: 600; margin: 12px 0 14px; }
+.entry__card--main .entry__price { color: var(--yellow); }
+.entry__card p { font-size: .93rem; line-height: 1.6; color: #444; }
+.entry__card--main p { color: #cfcfcf; }
+.entry__plus { margin-top: 10px; font-size: .86rem !important; color: #777 !important; flex: 1; }
+.entry__card--main .entry__plus { color: #bdbdbd !important; }
+.entry__card .btn { margin-top: 22px; align-self: flex-start; }
+.entry__card:not(.entry__card--main) .btn--ghost { --fg: #111; --bd: #111; --fill: #111; color: #111; }
+.entry__card:not(.entry__card--main) .btn--ghost:hover { color: #fff; }
+
+/* terms + steps */
+.offer__split { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(40px, 6vw, 96px); }
+.terms { margin: 36px 0 0; display: grid; gap: 0; }
+.terms div { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid #d6d6d6; }
+.terms dt { font-weight: 600; }
+.terms dd { margin: 0; color: #444; line-height: 1.6; }
+.steps { list-style: none; padding: 0; margin: 36px 0 28px; display: grid; gap: 18px; }
+.steps li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; }
+.steps li > span { width: 44px; height: 44px; display: grid; place-items: center; background: #111; color: var(--yellow); font-weight: 600; border-radius: 2px; }
+.steps b { display: block; font-weight: 600; margin-bottom: 4px; }
+.steps p { color: #444; line-height: 1.6; font-size: .95rem; }
+
+/* FAQ */
+.faq { margin-top: 36px; border-top: 2px solid #111; max-width: 900px; }
+.faq details { border-bottom: 1px solid #d6d6d6; }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; font-weight: 600; font-size: 1.05rem; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary i { font-style: normal; color: var(--yellow-deep); font-size: 1.3rem; line-height: 1; transition: transform .2s; }
+.faq details[open] summary i { transform: rotate(45deg); }
+.faq details p { padding: 0 0 20px; color: #444; line-height: 1.7; max-width: 70ch; }
+
+@media (max-width: 1024px) {
+  .stages { grid-template-columns: repeat(2, 1fr); row-gap: 28px; }
+  .stage:nth-child(3) { border-inline-start: 0; padding-inline-start: 0; }
+  .entry { grid-template-columns: 1fr 1fr; }
+  .entry__card--main { grid-column: 1 / -1; }
+}
+@media (max-width: 860px) {
+  .pkgs { grid-template-columns: 1fr; gap: 24px; }
+  .pkg--rec { order: -1; }
+  .offer__split { grid-template-columns: 1fr; }
+  .offer__proof { grid-template-columns: 1fr 1fr; row-gap: 14px; }
+}
+@media (max-width: 680px) {
+  .offer-intro { padding-top: calc(var(--header-h) + 36px); }
+  .offer-intro .hero__actions .btn { flex: 1 1 100%; justify-content: center; }
+  .offer__proof { margin-top: 36px; grid-template-columns: 1fr; }
+  .offer__proof li { padding-top: 12px; }
+  .offer__proof li::before { top: 19px; }
+  .stages { grid-template-columns: 1fr; }
+  .stage, .stage + .stage { border-inline-start: 0; padding-inline: 0; border-bottom: 1px solid #ddd; padding-bottom: 20px; }
+  .pkg { padding: 28px 20px 22px; }
+  .entry { grid-template-columns: 1fr; }
+  .terms div { grid-template-columns: 1fr; gap: 4px; }
+}
+.pkg__inc li::before, html[dir="rtl"] .pkg__inc li::before { top: .55em; width: 6px; height: 6px; border: 0; background: var(--yellow); transform: none; border-radius: 1px; }
+
+/* Line-break rule (Issa, 2026-12-11): when text wraps, split it into lines as equal as possible,
+   with the upper line equal to or slightly longer than the lower one. */
+/* the balanced-lines script narrows text boxes, so card dividers live on full-width siblings */
+.pkg__who { border-bottom: 0; padding-bottom: 0; }
+.pkg__inc { border-top: 1px solid #262626; padding-top: 20px; }
+
+/* One heading scale (2026-12-11): the site had two section-title sizes (.h-xl 48px / .h-lg 37px)
+   used interchangeably. Now: page title (h1) > every section title (h2) the same size. */
+:root { --fs-section: clamp(1.75rem, 1.1rem + 2.2vw, 2.75rem); --fs-page: clamp(2.1rem, 1rem + 3.4vw, 4rem); }
+html[dir] main h2.h-xl, html[dir] main h2.h-lg { font-size: var(--fs-section); line-height: 1.2; }
+html[dir][lang="ar"] main h2.h-xl, html[dir][lang="ar"] main h2.h-lg { line-height: 1.4; }
+html[dir] main h1.h-lg, html[dir] main h1.case-page__title, html[dir] #about h2.h-xl { font-size: var(--fs-page); line-height: 1.12; }
+html[dir][lang="ar"] main h1.h-lg, html[dir][lang="ar"] main h1.case-page__title, html[dir][lang="ar"] #about h2.h-xl { line-height: 1.35; }
+
+/* =========================================================
+   TYPE SYSTEM v3 (2026-12-11) — one scale for the whole site
+   Principles: few sizes, two weights for text (400 / 600; Arabic headings 700 because Swissra
+   bold is the drawn heading weight), generous leading, tight Latin display tracking, quiet
+   labels. Fluid sizes: phone (390px) → desktop (1440px).
+     display  34 → 68   page titles, hero
+     h1       28 → 44   every section title
+     h2       22 → 30   large card titles, prices, modal titles
+     h3       18 → 20   card titles
+     lead     17 → 20   intro paragraphs
+     body     16        running text (Arabic 17)
+     small    14        secondary text, captions, notes (Arabic 15)
+     label    12.5      eyebrows, numbers, tags (Latin uppercase + tracking; Arabic 14, no tracking)
+     ui       15        buttons, navigation, form controls
+   ========================================================= */
+:root {
+  --t-display: clamp(2.125rem, 1rem + 3.6vw, 4.25rem);
+  --t-h1: clamp(1.75rem, 1.1rem + 2.2vw, 2.75rem);
+  --t-h2: clamp(1.375rem, 1.05rem + 0.9vw, 1.875rem);
+  --t-h3: clamp(1.125rem, 1.03rem + 0.25vw, 1.25rem);
+  --t-lead: clamp(1.0625rem, 0.95rem + 0.35vw, 1.25rem);
+  --t-body: 1rem;
+  --t-small: .875rem;
+  --t-label: .78rem;
+  --t-ui: .9375rem;
+  --fs-section: var(--t-h1); --fs-page: var(--t-display);
+}
+html[lang="ar"] { --t-body: 1.0625rem; --t-small: .9375rem; --t-label: .875rem; --t-ui: 1rem; }
+
+/* Display */
+html[dir] body .offer__title, html[dir] body main h1.h-lg, html[dir] body main h1.case-page__title, html[dir] body #about h2.h-xl {
+  font-size: var(--t-display); font-weight: 600; line-height: 1.08; letter-spacing: -.022em; }
+/* H1: section titles */
+html[dir] body main h2.h-xl, html[dir] body main h2.h-lg, html[dir] body .cta h2 {
+  font-size: var(--t-h1); font-weight: 600; line-height: 1.14; letter-spacing: -.018em; }
+/* H2 */
+html[dir] body .modal__title, html[dir] body .pkg__price, html[dir] body .entry__price, html[dir] body .crm-form__title {
+  font-size: var(--t-h2); font-weight: 600; line-height: 1.2; letter-spacing: -.012em; }
+/* H3 */
+html[dir] body main h3, html[dir] body .pkg__t, html[dir] body .modal h3 {
+  font-size: var(--t-h3); font-weight: 600; line-height: 1.3; letter-spacing: -.005em; }
+html[dir] body .reel__title, html[dir] body .quote__author strong { font-size: var(--t-body); font-weight: 600; line-height: 1.35; }
+/* Lead */
+html[dir] body .lead, html[dir] body .offer__lead, html[dir] body .hero__lead, html[dir] body .process__lead, html[dir] body .problem__lead,
+html[dir] body .page-intro__lead, html[dir] body .cases__lead, html[dir] body .ig__lead {
+  font-size: var(--t-lead); font-weight: 400; line-height: 1.6; letter-spacing: 0; }
+/* Body */
+html[dir] body main p, html[dir] body main li, html[dir] body main dd, html[dir] body main td, html[dir] body main th,
+html[dir] body .faq summary, html[dir] body .compare summary, html[dir] body .quote p, html[dir] body .quote blockquote p, html[dir] body .modal p, html[dir] body .modal li {
+  font-size: var(--t-body); font-weight: 400; line-height: 1.65; }
+html[dir] body .faq summary, html[dir] body .compare summary, html[dir] body main th, html[dir] body .terms dt, html[dir] body .steps b { font-weight: 600; }
+html[dir] body .quote p { line-height: 1.6; }
+/* Small */
+html[dir] body .pkg__who, html[dir] body .pkg__o, html[dir] body .pkg__w, html[dir] body .pkgs__note, html[dir] body .entry__plus, html[dir] body .stage li,
+html[dir] body .pcard p, html[dir] body .path p, html[dir] body .card__meta, html[dir] body .map__hint, html[dir] body .ig__cap, html[dir] body .quote__author span,
+html[dir] body .mini-stats > div > span, html[dir] body .offer__proof li, html[dir] body .hero__role, html[dir] body .footer p, html[dir] body .footer li, html[dir] body .footer a {
+  font-size: var(--t-small) !important; line-height: 1.6; }
+html[dir] body .entry__card p { font-size: var(--t-small); line-height: 1.65; }
+/* Label */
+html[dir] body .eyebrow, html[dir] body .eyebrow--sm, html[dir] body .hero__eyebrow, html[dir] body .path__k, html[dir] body .stage__n, html[dir] body .case__num,
+html[dir] body .pcard__num, html[dir] body .svc__num, html[dir] body .pkg__badge, html[dir] body .product__badge, html[dir] body .reel__tag, html[dir] body .tag, html[dir] body .map__badge {
+  font-size: var(--t-label) !important; font-weight: 600; line-height: 1.3; letter-spacing: .14em; text-transform: uppercase; }
+html[dir] body .pkg__badge, html[dir] body .product__badge, html[dir] body .reel__tag, html[dir] body .tag { letter-spacing: .06em; text-transform: none; font-weight: 500; }
+/* UI */
+html[dir] body .btn, html[dir] body .nav__link, html[dir] body .tabs__btn, html[dir] body .chip, html[dir] body input, html[dir] body select, html[dir] body textarea, html[dir] body .paths__toggle {
+  font-size: var(--t-ui); line-height: 1.3; }
+html[dir] body .btn { font-weight: 600; letter-spacing: .005em; }
+html[dir] body .nav__link, html[dir] body .chip { font-weight: 500; }
+html[dir] body .btn--sm { font-size: calc(var(--t-ui) - .0625rem); }
+/* Numbers: tabular figures for prices and stats */
+.pkg__price, .entry__price, .path__price, .stat__num, .mini-stats strong, .compare td, .step__num { font-variant-numeric: tabular-nums lining-nums; }
+
+/* Arabic: no letter-spacing ever, more leading, headings in Swissra bold */
+html[dir][lang="ar"] body * { letter-spacing: 0 !important; }
+html[dir][lang="ar"] body .eyebrow, html[dir][lang="ar"] body .eyebrow--sm, html[dir][lang="ar"] body .hero__eyebrow, html[dir][lang="ar"] body .path__k,
+html[dir][lang="ar"] body .stage__n, html[dir][lang="ar"] body .case__num, html[dir][lang="ar"] body .pcard__num { text-transform: none; font-weight: 500; }
+html[dir][lang="ar"] body .offer__title, html[dir][lang="ar"] body main h1.h-lg, html[dir][lang="ar"] body main h1.case-page__title, html[dir][lang="ar"] body #about h2.h-xl { font-weight: 700; line-height: 1.32; }
+html[dir][lang="ar"] body main h2.h-xl, html[dir][lang="ar"] body main h2.h-lg, html[dir][lang="ar"] body .cta h2 { font-weight: 700; line-height: 1.4; }
+html[dir][lang="ar"] body .modal__title, html[dir][lang="ar"] body main h3, html[dir][lang="ar"] body .pkg__t, html[dir][lang="ar"] body .crm-form__title { font-weight: 700; line-height: 1.45; }
+html[dir][lang="ar"] body .lead, html[dir][lang="ar"] body .offer__lead, html[dir][lang="ar"] body .hero__lead, html[dir][lang="ar"] body .process__lead,
+html[dir][lang="ar"] body .problem__lead, html[dir][lang="ar"] body .page-intro__lead, html[dir][lang="ar"] body .cases__lead, html[dir][lang="ar"] body .ig__lead { line-height: 1.8; }
+html[dir][lang="ar"] body main p, html[dir][lang="ar"] body main li, html[dir][lang="ar"] body main dd, html[dir][lang="ar"] body .faq summary, html[dir][lang="ar"] body .quote p, html[dir][lang="ar"] body .modal p { line-height: 1.85; }
+/* Prices stay Latin digits in Zalando, so they keep Latin tracking even on Arabic pages */
+html[dir][lang="ar"] body .pkg__price, html[dir][lang="ar"] body .entry__price { letter-spacing: -.012em !important; }
+
+/* Hero keeps its tuned sizes (title clears the portrait); only weight/leading follow the system */
+html[dir] body .hero .hero__title { font-weight: 600; }
+html[dir][lang="ar"] body .hero .hero__title { font-weight: 700; }
+/* type system v3: remaining stragglers mapped onto the scale */
+html[dir] body .path__price, html[dir] body .step__body h4 { font-size: var(--t-h3); font-weight: 600; }
+html[dir] body .lang__btn, html[dir] body .lang__btn span, html[dir] body .lang__menu button, html[dir] body .case-card__more, html[dir] body .map__chips button { font-size: var(--t-ui); }
+html[dir] body .field > span, html[dir] body .ritem span { font-size: var(--t-small); font-weight: 500; }
+html[dir] body .map__chips em, html[dir] body .terms dt + dd { font-size: inherit; }
+html[dir] body .map__chips em { font-size: var(--t-label); font-style: normal; }
+html[dir] body .terms dt { font-size: var(--t-body); }
+
+/* =========================================================
+   SPACING SYSTEM v2 (2026-12-11) — one rhythm for every section
+   8px base. Four fixed relationships, the same in every section:
+     section edge      72 → 120   (top and bottom padding of every section)
+     label → title     12 → 16
+     title → lead      16 → 20
+     header → content  32 → 56    (where the section's cards/grid/list starts)
+   Inside cards: 24 → 32 padding, 12–16 between items. Card grids: 16 → 20 gap.
+   ========================================================= */
+:root {
+  --s-section: clamp(4.5rem, 2.5rem + 5.5vw, 7.5rem);
+  --s-label: clamp(.75rem, .65rem + .4vw, 1rem);
+  --s-lead: clamp(1rem, .9rem + .4vw, 1.25rem);
+  --s-head: clamp(2rem, 1.2rem + 2.6vw, 3.5rem);
+  --s-gap: clamp(1rem, .9rem + .4vw, 1.25rem);
+}
+html[dir] body main > .section { padding-block: var(--s-section); }
+html[dir] body .offer-intro { padding-top: calc(var(--header-h) + var(--s-section) * .7); }
+/* label → title */
+html[dir] body main .eyebrow { margin-bottom: var(--s-label); }
+/* title → lead */
+html[dir] body main h2 { margin-bottom: 0; }
+html[dir] body main h2 + .lead, html[dir] body main h2 + .offer__lead, html[dir] body main h2 + p,
+html[dir] body main h2 + .services__head, html[dir] body main h2 + .work__head { margin-top: var(--s-lead); }
+html[dir] body .services__head, html[dir] body .work__head { margin-bottom: 0; }
+html[dir] body .services__head .lead, html[dir] body .work__head .lead { margin-top: 0; }
+html[dir] body .testimonials__head { margin-bottom: 0; align-items: end; }
+html[dir] body .testimonials__head .lead { margin-top: 0; }
+/* header → content */
+html[dir] body .problem__grid, html[dir] body .stages, html[dir] body .pkgs, html[dir] body .entry, html[dir] body .fit__grid,
+html[dir] body .faq, html[dir] body .terms, html[dir] body .steps, html[dir] body .case-cards, html[dir] body .ig__grid,
+html[dir] body .reel, html[dir] body .timeline, html[dir] body .testimonials .rail, html[dir] body #services .paths { margin-top: var(--s-head); }
+html[dir] body .impact .stats { margin-block: var(--s-head) calc(var(--s-head) * 1.4); }
+html[dir] body #services .container + .container { margin-top: 0; }
+html[dir] body .steps { margin-bottom: var(--s-head); }
+/* grids */
+html[dir] body .problem__grid, html[dir] body .pkgs, html[dir] body .entry, html[dir] body .fit__grid, html[dir] body .case-cards, html[dir] body .paths { gap: var(--s-gap); }
+/* card padding */
+html[dir] body .pkg, html[dir] body .entry__card, html[dir] body .path, html[dir] body .pcard { padding: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+html[dir] body .pkg { padding-top: clamp(1.75rem, 1.4rem + 1vw, 2.25rem); }
+@media (max-width: 860px) { html[dir] body .pkgs { gap: calc(var(--s-gap) * 1.5); } }
+@media (max-width: 900px) { html[dir] body .testimonials__head .lead { margin-top: var(--s-lead); } }

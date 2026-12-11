@@ -54,14 +54,15 @@ const DATA = {
   map: [
     { x: 51.6, y: 39.6, count: 100, home: true, en: ["Libya", "Home base · North Africa"], ar: ["ليبيا", "المقر الرئيسي · شمال أفريقيا"] },
     { x: 60.1, y: 44.5, count: 5, en: ["United Arab Emirates", "The Gulf"], ar: ["الإمارات", "الخليج العربي"] },
-    { x: 48.7, y: 27.3, count: 2, en: ["France", "Europe"], ar: ["فرنسا", "أوروبا"] },
-    { x: 18, y: 31.5, count: 3, en: ["United States", "North America"], ar: ["الولايات المتحدة", "أمريكا الشمالية"] },
+    { x: 48.7, y: 27.3, count: 1, en: ["France", "Europe"], ar: ["فرنسا", "أوروبا"] },
+    { x: 18, y: 31.5, count: 2, en: ["United States", "North America"], ar: ["الولايات المتحدة", "أمريكا الشمالية"] },
     // Added 2026-12-01 from Issa's list. No project count given yet: leave count out (the card then shows the country only).
-    { x: 46.8, y: 31.2, en: ["Spain", "Europe"], ar: ["إسبانيا", "أوروبا"] },
-    { x: 47.4, y: 23.6, en: ["United Kingdom", "Europe"], ar: ["بريطانيا", "أوروبا"] },
+    { x: 46.8, y: 31.2, count: 1, en: ["Spain", "Europe"], ar: ["إسبانيا", "أوروبا"] },
+    { x: 47.4, y: 23.6, count: 2, en: ["United Kingdom", "Europe"], ar: ["بريطانيا", "أوروبا"] },
     { x: 57.8, y: 35.6, en: ["Iraq", "Middle East"], ar: ["العراق", "الشرق الأوسط"] },
     { x: 19.5, y: 20.5, en: ["Canada", "North America"], ar: ["كندا", "أمريكا الشمالية"] },
     { x: 51.2, y: 17.5, count: 1, en: ["Sweden", "Europe"], ar: ["السويد", "أوروبا"] },
+    { x: 52.6, y: 33.3, count: 2, en: ["Malta", "Europe"], ar: ["مالطا", "أوروبا"] },
   ],
   clients: ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9"],
   partners: [
@@ -87,8 +88,8 @@ chain: [
 // Main service paths. Prices: Arabic version = Libya (LYD), English version = international (USD).
 paths: [
   { id: "identity", main: true,
-    en: { k: "You’re starting something new", t: "Build a New Brand", d: "I build your brand on clear decisions: strategy, visual identity and a system that grows with you.", price: "From $1,500" },
-    ar: { k: "تبدأ مشروعاً جديداً", t: "بناء علامة جديدة", d: "أبني علامتك على قرارات واضحة: استراتيجية، وهوية بصرية، ونظام يكبر مع مشروعك.", price: "تبدأ من 4,500 د.ل" } },
+    en: { k: "You’re starting something new", t: "Build a New Brand", d: "I build your brand on clear decisions: strategy, visual identity and a system that grows with you.", price: "From $1,600" },
+    ar: { k: "تبدأ مشروعاً جديداً", t: "بناء علامة جديدة", d: "أبني علامتك على قرارات واضحة: استراتيجية، وهوية بصرية، ونظام يكبر مع مشروعك.", price: "تبدأ من 7,250 د.ل" } },
   { id: "rebrand", main: true,
     en: { k: "Your business outgrew its brand", t: "Develop an Existing Brand", d: "I keep what people already recognise and fix what holds you back: audit, repositioning and a rebuilt identity.", price: "Custom scope & quote" },
     ar: { k: "مشروعك سبق علامته", t: "تطوير علامة قائمة", d: "أحافظ على ما يعرفه الناس عنك، وأصلح ما يعيقك: تدقيق، وإعادة تموضع، وإعادة بناء للهوية.", price: "نطاق وسعر مخصّصان" } },
@@ -314,13 +315,13 @@ const I18N = {
     "cases.title": "Three projects, up close.",
     "cases.eyebrow": "CASE STUDIES",
     "about.eyebrow": "ABOUT",
-    "impact.title": "Nine years of building brands, across nine countries.",
+    "impact.title": "Nine years of building brands, across ten countries.",
     "cta.seeWork": "See the work",
     "nav.contact": "Contact",
     "nav.home": "Home", "nav.about": "About", "nav.services": "Services", "nav.work": "My Work", "nav.collab": "Collaborations", "nav.impact": "Impact", "nav.process": "Method", "nav.products": "Products",
     "hero.name": "ISSA  ALTABBAL", "hero.title": "I start with the problem,<br/>not the logo.",
     "hero.lead": "I build brand strategy and visual identity for companies that want to be clearly understood.",
-    "hero.available": "Available For Work", "hero.role": "Branding Specialist",
+    "hero.available": "Available For Work", "hero.role": "Branding Specialist", "hero.role2": "Brand building &amp; development specialist",
     "cta.start": "Start Your Project", "cta.book": "Book A Consultation", "cta.diagnose": "Book A Diagnosis Session",
     "problem.eyebrow": "THE REAL PROBLEM", "problem.title": "When a business outgrows its brand.",
     "problem.lead": "Most strong businesses don’t have a design problem. They have a gap between what they really are and how they look.",
@@ -330,7 +331,7 @@ const I18N = {
     "impact.eyebrow": "IMPACT & TRUST",
     "fit.eyebrow": "BEFORE WE TALK", "fit.title": "When I’m the right partner.", "fit.yesTitle": "I’m a good fit if you…", "fit.noTitle": "I’m probably not the right fit if you…",
     "case.problem": "The problem", "case.decision": "The decision", "case.result": "The result",
-    "form.b1": "$1,500 – $3,000", "form.b2": "$3,000 – $6,000", "form.b3": "$6,000+", "form.b4": "$6,000+",
+    "form.b1": "$1,600 – $3,500", "form.b2": "$3,500 – $5,000", "form.b3": "$5,000+", "form.b4": "$5,000+",
     "about.title": "Issa Altabbal. Starting where the problem starts.",
     "about.p1": "A branding specialist, designing since 2017. My work combines strategic thinking, business understanding and visual identity design, to help businesses build brands that reflect their real value.",
     "about.p2": "A brand is not a logo. So I don’t start with design: I start by understanding your business and its real problem, then build the brand on clear decisions.",
@@ -371,7 +372,7 @@ const I18N = {
     "footer.rights": "All rights reserved.", "footer.top": "Back to top",
     "form.titleProject": "Tell me about your project", "form.titleConsult": "Book a consultation session",
     "form.name": "Full name", "form.email": "Email", "form.phone": "Phone / WhatsApp", "form.company": "Your business or brand name",
-    "form.service": "What do you need?", "form.budget": "Estimated budget (from $1,500)", "form.timeline": "Timeline", "form.choose": "Select…",
+    "form.service": "What do you need?", "form.budget": "Estimated budget (from $1,600)", "form.timeline": "Timeline", "form.choose": "Select…",
     "form.t1": "As soon as possible", "form.t2": "1 – 2 months", "form.t3": "3+ months",
     "form.date": "When suits you?", "form.format": "Session format", "form.online": "Online (video call)", "form.inperson": "In person",
     "form.message": "Message", "form.send": "Send Request", "form.req": "This field is required", "form.emailErr": "Please enter a valid email",
@@ -420,13 +421,13 @@ const I18N = {
     "cases.title": "ثلاثة مشاريع عن قرب.",
     "cases.eyebrow": "دراسات حالة",
     "about.eyebrow": "عن عيسى",
-    "impact.title": "تسع سنوات في بناء العلامات، عبر تسع دول.",
+    "impact.title": "تسع سنوات في بناء العلامات، عبر عشر دول.",
     "cta.seeWork": "شاهد الأعمال",
     "nav.contact": "تواصل",
     "nav.home": "الرئيسية", "nav.about": "عن عيسى", "nav.services": "الخدمات", "nav.work": "أعمالي", "nav.collab": "الشراكات", "nav.impact": "الأثر", "nav.process": "المنهج", "nav.products": "المنتجات",
     "hero.name": "عيسى الطبال", "hero.title": "أبدأ بالمشكلة،<br/>لا بالشعار.",
     "hero.lead": "أبني استراتيجية العلامة والهوية البصرية للشركات التي تريد أن تُفهم بوضوح.",
-    "hero.available": "متاح للعمل", "hero.role": "متخصص في بناء وتطوير العلامات التجارية",
+    "hero.available": "متاح للعمل", "hero.role": "متخصص في بناء وتطوير العلامات التجارية", "hero.role2": "متخصص في بناء وتطوير العلامات التجارية",
     "cta.start": "ابدأ مشروعك", "cta.book": "احجز استشارة", "cta.diagnose": "احجز جلسة تشخيص",
     "problem.eyebrow": "المشكلة الحقيقية", "problem.title": "حين يكبر المشروع أسرع من علامته.",
     "problem.lead": "أغلب المشاريع القوية لا تعاني من مشكلة في التصميم، بل من فجوة بين حقيقتها والطريقة التي تظهر بها.",
@@ -436,7 +437,7 @@ const I18N = {
     "impact.eyebrow": "أثر وثقة",
     "fit.eyebrow": "قبل أن نتحدث", "fit.title": "متى أكون الشريك المناسب لك.", "fit.yesTitle": "أنا مناسب لك إذا كنت…", "fit.noTitle": "غالباً لست الخيار المناسب إذا كنت…",
     "case.problem": "المشكلة", "case.decision": "القرار", "case.result": "النتيجة",
-    "form.b1": "4,500 – 8,000 د.ل", "form.b2": "8,000 – 15,000 د.ل", "form.b3": "أكثر من 15,000 د.ل", "form.b4": "أكثر من 15,000 د.ل",
+    "form.b1": "7,250 – 16,000 د.ل", "form.b2": "16,000 – 22,000 د.ل", "form.b3": "أكثر من 22,000 د.ل", "form.b4": "أكثر من 22,000 د.ل",
     "about.title": "عيسى الطبال. أبدأ من حيث تبدأ المشكلة.",
     "about.p1": "متخصص في بناء وتطوير العلامات التجارية، وأصمم منذ 2017. أجمع بين التفكير الاستراتيجي وفهم الأعمال وتصميم الهوية البصرية، لأساعد المشاريع على بناء علامات تعكس قيمتها الحقيقية.",
     "about.p2": "العلامة ليست الشعار. لذلك لا أبدأ بالتصميم، بل بفهم مشروعك ومشكلته الحقيقية، ثم أبني العلامة على قرارات واضحة.",
@@ -477,7 +478,7 @@ const I18N = {
     "footer.rights": "جميع الحقوق محفوظة.", "footer.top": "للأعلى",
     "form.titleProject": "حدّثني عن مشروعك", "form.titleConsult": "احجز جلسة استشارية",
     "form.name": "الاسم الكامل", "form.email": "البريد الإلكتروني", "form.phone": "الهاتف / واتساب", "form.company": "اسم مشروعك أو علامتك التجارية",
-    "form.service": "ماذا تحتاج؟", "form.budget": "الميزانية التقديرية (تبدأ من 4,500 د.ل)", "form.timeline": "المدة الزمنية", "form.choose": "اختر…",
+    "form.service": "ماذا تحتاج؟", "form.budget": "الميزانية التقديرية (تبدأ من 7,250 د.ل)", "form.timeline": "المدة الزمنية", "form.choose": "اختر…",
     "form.t1": "بأسرع وقت", "form.t2": "١ – ٢ شهر", "form.t3": "٣ أشهر أو أكثر",
     "form.date": "متى يناسبك؟", "form.format": "نوع الجلسة", "form.online": "أونلاين (مكالمة فيديو)", "form.inperson": "حضورياً",
     "form.message": "رسالتك", "form.send": "إرسال الطلب", "form.req": "هذا الحقل مطلوب", "form.emailErr": "يرجى إدخال بريد صحيح",
@@ -1161,6 +1162,7 @@ function applyLang(next, first = false) {
   renderProblems();
   renderChain();
   renderPaths();
+  if (typeof renderOffer === "function") renderOffer();
   renderFit();
   renderValues();
   renderCases();

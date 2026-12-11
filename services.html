@@ -52,13 +52,13 @@
     ]
   }
   </script>
-  <link rel="icon" href="assets/img/badge.png" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" /><link rel="icon" href="assets/img/favicon-48.png" sizes="48x48" type="image/png" /><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Zalando+Sans:wdth,wght@112.5,300;112.5,400;112.5,500;112.5,600;112.5,700&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="preload" href="assets/fonts/swissra-normal.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="assets/fonts/swissra-bold.ttf" as="font" type="font/ttf" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=20261202a" />
+  <link rel="stylesheet" href="css/style.css?v=20261211u" />
 </head>
 <body class="is-loading" data-page="services">
 
@@ -114,6 +114,9 @@
   </div>
 
   <main>
+    <!-- OFFER: intro -->
+    <section class="offer-intro section section--dark" id="offerIntro"></section>
+
     <!-- 4. PROBLEM -->
     <section class="problem section section--grey" id="problem">
       <div class="container">
@@ -127,6 +130,11 @@
         </div>
       </div>
     </section>
+
+    <!-- OFFER: stages, packages, entry services -->
+    <section class="offer section" id="offerStages"></section>
+    <section class="offer offer--pkgs section section--dark" id="packages"></section>
+    <section class="offer section section--grey" id="offerEntry"></section>
 
     <!-- 5. SERVICES (as situations) -->
     <section class="services section section--dark" id="services">
@@ -151,6 +159,9 @@
       <div class="rail rail--collapsed" id="servicesTrack"></div>
     </section>
 
+    <!-- OFFER: terms + how to start -->
+    <section class="offer section section--grey" id="offerTerms"></section>
+
     <!-- 9. FIT -->
     <section class="fit section section--dark" id="fit">
       <div class="container">
@@ -162,6 +173,9 @@
         </div>
       </div>
     </section>
+
+    <!-- OFFER: FAQ -->
+    <section class="offer section section--grey" id="offerFaq"></section>
 
     <!-- 11. FINAL CTA -->
     <section class="cta" id="contact">
@@ -292,6 +306,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=20261202a"></script>
+  <script src="js/main.js?v=20261211u"></script>
+  <script src="js/linebreak.js?v=20261211u"></script>
+  <script src="js/offer.js?v=20261211u"></script>
 </body>
 </html>
