@@ -817,7 +817,7 @@ function renderCaseDetail() {
       <dl>${caseRows(cs[lang])}</dl>
       <div class="case-page__side">
         ${c.d ? `<p>${esc(c.d)}</p>` : ""}
-        ${p.behance ? `<a class="pm__behance" href="${esc(p.behance)}" target="_blank" rel="noopener">${t("pm.behance")} ↗</a>` : ""}
+        ${p.behance ? `<a class="pm__behance" href="${esc(p.behance)}" target="_blank" rel="noopener">${t("pm.behance")} <i class="arr">↗</i></a>` : ""}
       </div>
     </div>`;
   $("#caseNext").innerHTML = `<p class="eyebrow eyebrow--sm">${t("cases.next")}</p><div class="case-page__links">` +
