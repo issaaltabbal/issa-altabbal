@@ -459,6 +459,9 @@ html[dir="rtl"] .consult__content { padding: clamp(60px, 8vw, 110px) max(24px, c
 .product::before { content: ""; position: absolute; width: 260px; height: 260px; border-radius: 50%; inset-inline-end: -120px; top: -120px; background: radial-gradient(circle, rgba(249,198,47,.35), transparent 70%); transition: transform .8s var(--ease); }
 .product:hover { border-color: #111; transform: translateY(-6px); }
 .product:hover::before { transform: scale(1.6); }
+.product--free { display: block; color: inherit; text-decoration: none; }
+.product--free .product__badge { background: var(--yellow); color: #111; }
+.product__cta { display: table; position: relative; margin-top: 14px; font-weight: 700; border-bottom: 2px solid var(--yellow); padding-bottom: 2px; }
 .product__badge { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: #111; color: var(--yellow); padding: 5px 10px; border-radius: 6px; position: relative; }
 .product h3 { font-size: 1.3rem; margin: 22px 0 10px; position: relative; }
 .product p { color: #555; font-size: .95rem; position: relative; }
