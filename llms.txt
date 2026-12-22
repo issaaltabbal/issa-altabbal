@@ -37,6 +37,3 @@
 ## Contact
 - WhatsApp: +218 91 866 7616
 - Contact form on the website (home page)
-
-## Free resources
-- Issa_altabbal_os: a free Claude skill that builds a private business command room (appointments, tasks with due dates, pending decisions, team status). Download: https://drive.google.com/uc?export=download&id=1oiAIeqi1nI7lvZtqpi1rQ84bCkRDXiZW (listed on products.html)

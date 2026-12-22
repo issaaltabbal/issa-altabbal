@@ -269,10 +269,6 @@ testimonials: [
     en: "The visual identity for Itizan was a true reflection of our mission to raise awareness about mental health. The design captured our vision and ideas professionally, expressing emotions and their effect on people. The choice of colours and the creative touches added a special character that reflects the spirit of Itizan and strengthened our connection with our audience. We are very grateful for your effort and creativity in making a real difference to our visual identity." },
 ],
   products: [
-    { free: true, href: "https://drive.google.com/uc?export=download&id=1oiAIeqi1nI7lvZtqpi1rQ84bCkRDXiZW",
-      icon: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 13h4M8 16h7"/></svg>',
-      en: ["Issa_altabbal_os: your business command room in Claude", "A free skill you add to Claude. It builds one dashboard where you see your appointments, tasks with due dates, decisions waiting for you and what your team is working on."],
-      ar: ["Issa_altabbal_os: غرفة قيادة أعمالك داخل Claude", "مهارة مجانية تضيفها إلى Claude، فتبني لك لوحة واحدة ترى فيها مواعيدك، ومهامك بتواريخها، والقرارات التي تنتظرك، وما يعمل عليه فريقك."] },
     { icon: '<svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5M16 4v4h4"/></svg>',
       en: ["Brand Guidelines Template", "A ready-to-fill guidelines template to document your logo, colors, and typography professionally."],
       ar: ["قالب دليل الهوية", "قالب جاهز لتوثيق الشعار والألوان والخطوط باحترافية."] },
@@ -370,7 +366,7 @@ const I18N = {
     "ig.eyebrow": "INSTAGRAM", "ig.title": "Notes on brands and business.", "ig.lead": "Short notes on brands, business and better decisions. The latest from Instagram.", "ig.follow": "Follow on Instagram", "ig.empty": "I share thoughts on branding and business on Instagram.",
     "products.eyebrow": "Products", "products.title": "Branding Tools & Resources",
     "products.lead": "Practical tools for founders who want to think clearly about their brand before hiring anyone. Launching soon. Leave your email for early access.",
-    "products.ph": "Your email address", "products.notify": "Notify Me", "products.soon": "Coming Soon", "products.free": "Free", "products.download": "Free download",
+    "products.ph": "Your email address", "products.notify": "Notify Me", "products.soon": "Coming Soon",
     "products.thanks": "You’re on the list! I’ll let you know when it launches.", "products.click": "Coming soon — leave your email below to get early access.",
     "cta.title": "Step one:<br/>a diagnosis session.", "cta.lead": "Tell me where your business is today and where you want it to go. I’ll find the real gap with you first, then build the brand that closes it.",
     "footer.rights": "All rights reserved.", "footer.top": "Back to top",
@@ -476,7 +472,7 @@ const I18N = {
     "ig.eyebrow": "إنستغرام", "ig.title": "ملاحظات عن العلامات والأعمال.", "ig.lead": "ملاحظات قصيرة عن العلامات والأعمال والقرارات الأفضل. آخر ما نشرته على إنستغرام.", "ig.follow": "تابعني على إنستغرام", "ig.empty": "أشارك أفكاري عن العلامات التجارية والأعمال على إنستغرام.",
     "products.eyebrow": "المنتجات", "products.title": "أدوات وموارد لبناء العلامات",
     "products.lead": "أدوات عملية لأصحاب المشاريع الذين يريدون التفكير في علامتهم بوضوح قبل التعاقد مع أي مصمم. قريباً، اترك بريدك لتحصل على وصول مبكر.",
-    "products.ph": "بريدك الإلكتروني", "products.notify": "أبلغني", "products.soon": "قريباً", "products.free": "مجاني", "products.download": "تحميل مجاني",
+    "products.ph": "بريدك الإلكتروني", "products.notify": "أبلغني", "products.soon": "قريباً",
     "products.thanks": "تم تسجيلك! سأبلغك عند الإطلاق.", "products.click": "قريباً — اترك بريدك بالأسفل لتحصل على وصول مبكر.",
     "cta.title": "الخطوة الأولى:<br/>جلسة تشخيص.", "cta.lead": "أخبرني أين يقف مشروعك اليوم، وإلى أين تريد أن يصل. أحدد معك الفجوة الحقيقية أولاً، ثم أبني العلامة التي تسدّها.",
     "footer.rights": "جميع الحقوق محفوظة.", "footer.top": "للأعلى",
@@ -999,13 +995,7 @@ function renderTestimonials() {
 
 function renderProducts() {
   $("#productsGrid").innerHTML = DATA.products
-    .map((p, i) => p.free
-      ? `<a class="product product--free" href="${p.href}" target="_blank" rel="noopener" data-reveal data-delay="${i}">
-        <span class="product__badge">${t("products.free")}</span>
-        <h3>${esc(p[lang][0])}</h3><p>${esc(p[lang][1])}</p>${p.icon}
-        <span class="product__cta">${t("products.download")}</span>
-      </a>`
-      : `<article class="product" data-reveal data-delay="${i}" data-product>
+    .map((p, i) => `<article class="product" data-reveal data-delay="${i}" data-product>
         <span class="product__badge">${t("products.soon")}</span>
         <h3>${esc(p[lang][0])}</h3><p>${esc(p[lang][1])}</p>${p.icon}
       </article>`)
